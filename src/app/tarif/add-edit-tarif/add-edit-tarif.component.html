@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>{{data?.tarif ? 'Modifier' : 'Ajouter'}} Tarif</h2>
+<mat-dialog-content>
+    <form [formGroup]="tarifForm">
+        <!-- Sélection de la méthode -->
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Méthode</mat-label>
+            <mat-select formControlName="methodId" required>
+                <mat-option *ngFor="let method of methods" [value]="method.id">
+                    {{method.name}}
+                </mat-option>
+            </mat-select>
+            <mat-error>Ce champ est obligatoire</mat-error>
+        </mat-form-field>
+
+        <!-- Checkbox Article -->
+        <mat-checkbox formControlName="isArticle" (change)="onIsArticleChange()">
+            Tarif par article spécifique
+        </mat-checkbox>
+
+        <!-- Sélection d'article (conditionnel) -->
+        <mat-form-field appearance="fill" class="w-full" *ngIf="showArticleField">
+            <mat-label>Article</mat-label>
+            <mat-select formControlName="articleId">
+                <mat-option *ngFor="let article of articles" [value]="article.id">
+                    {{article.name}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Type de critère -->
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Type de critère</mat-label>
+           
+            <mat-select formControlName="criterionType"  required>
+          <mat-option *ngFor="let t of critere" [value]="t.fieldName">
+            {{ t.fieldName }}
+          </mat-option>
+        </mat-select>
+            <mat-error>Ce champ est obligatoire</mat-error>
+        </mat-form-field>
+
+        <!-- Plage de valeurs -->
+        <div class="flex gap-4">
+            <mat-form-field appearance="fill" class="w-full">
+                <mat-label>Valeur minimale</mat-label>
+                <input matInput type="number" formControlName="minValue" required>
+                <mat-error>Valeur invalide</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-full">
+                <mat-label>Valeur maximale</mat-label>
+                <input matInput type="number" formControlName="maxValue" required>
+                <mat-error>Valeur invalide</mat-error>
+            </mat-form-field>
+        </div>
+
+        <!-- Prix -->
+        <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Prix (DT)</mat-label>
+            <input matInput type="number" formControlName="price" required>
+            <mat-error>Prix invalide</mat-error>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Annuler</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="tarifForm.invalid">
+        {{data?.tarif ? 'Modifier' : 'Ajouter'}}
+    </button>
+</mat-dialog-actions>

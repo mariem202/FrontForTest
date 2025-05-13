@@ -1,0 +1,55 @@
+
+.container {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+
+
+table {
+    width: 100%;
+}
+
+.mat-icon {
+    cursor: pointer;
+}
+
+.search-field {
+    width: 300px;
+    // height: 50px 
+    /* Ajuste la largeur selon ton besoin */
+}
+
+.search-field .mat-form-field-wrapper {
+    padding-bottom: 0px;
+    /* Réduit l'espace interne */
+}
+
+
+.search-field .mat-form-field-flex {
+    height: 20px !important;
+    /* Ajuste la hauteur globale */
+    align-items: center;
+}
+
+.search-field input {
+    height: 18px !important;
+    /* Ajuste la hauteur de l'input */
+    padding: 4px 10px !important;
+    /* Ajuste l'espacement interne */
+    font-size: 14px;
+    /* Ajuste la taille du texte */
+}
+
+.search-field .mat-icon {
+    font-size: 18px;
+    /* Ajuste la taille de l'icône */
+}

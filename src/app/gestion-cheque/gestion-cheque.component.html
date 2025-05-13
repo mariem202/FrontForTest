@@ -1,0 +1,167 @@
+<!-- ============================================================== -->
+<!-- Fixed height Card Grid-->
+<!-- ============================================================== -->
+
+<!-- ============================================================== -->
+<!-- List with selection-->
+<!-- ============================================================== -->
+<!-- <div class="row">
+    <div class="col-lg-6">
+        <mat-card>
+            <mat-card-content>
+                <mat-card-title>List with selection</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+                <mat-selection-list #shoes>
+                    <mat-list-option *ngFor="let shoe of typesOfShoes">
+                        {{shoe}}
+                    </mat-list-option>
+                </mat-selection-list>
+                <p>
+                    Options selected: {{shoes.selectedOptions.selected.length}}
+                </p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-lg-6">
+        <mat-card>
+            <mat-card-content>
+                <mat-card-title>Multiline lists</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+                <mat-list>
+                    <mat-list-item *ngFor="let user of users">
+                        <h3 matListItemTitle>{{user.cname}}</h3>
+                        <p matListItemLine>{{user.cemail}}</p>
+                        <p matListItemLine class="demo-2">{{user.cname}}</p>
+                    </mat-list-item>
+                </mat-list>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div> -->
+<!-- ============================================================== -->
+<!-- List with icons selection-->
+<!-- ============================================================== -->
+<!-- <div id="filters" class="col-lg-9 col-md-9 col-sm-12">
+    <label for="rib_tire">Recherche par RIB_TIRE:</label>
+    <input type="text" id="rib_tire" placeholder="Entrer RIB_TIRE" [(ngModel)]="ribTireFilter"
+        (input)="filterCheques()">
+
+    <label for="date">Recherche par Date:</label>
+    <input type="date" id="date" [(ngModel)]="dateFilter" (change)="filterCheques()">
+
+    <label for="verification">Vérification:</label>
+    <select id="verification" [(ngModel)]="verificationFilter" (change)="filterCheques()">
+        <option value="all">Tous</option>
+        <option value="verified">Vérifié</option>
+        <option value="not_verified">Non Vérifié</option>
+    </select>
+</div> -->
+
+<mat-card>
+    <mat-card-content>
+        <mat-card-title>Liste des chèques</mat-card-title>
+        <table mat-table [dataSource]="filteredCheques" class="mat-elevation-z8">
+            <ng-container matColumnDef="DATE_JOURNEE">
+                <th mat-header-cell *matHeaderCellDef> DATE_JOURNEE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.DATE_JOURNEE}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="CODE_AGENCE">
+                <th mat-header-cell *matHeaderCellDef> CODE_AGENCE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.CODE_AGENCE}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="NUM_LOT">
+                <th mat-header-cell *matHeaderCellDef> NUM_LOT </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.NUM_LOT}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="NUM_LIGNE">
+                <th mat-header-cell *matHeaderCellDef> NUM_LIGNE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.NUM_LIGNE}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="RIB_TIRE">
+                <th mat-header-cell *matHeaderCellDef> RIB_TIRE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.RIB_TIRE}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="NUM_CREANCE">
+                <th mat-header-cell *matHeaderCellDef> NUM_CREANCE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.NUM_CREANCE}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="DATE_EMISSION">
+                <th mat-header-cell *matHeaderCellDef> DATE_EMISSION </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.DATE_EMISSION}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="MONTANT">
+                <th mat-header-cell *matHeaderCellDef> MONTANT </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.MONTANT}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="Details">
+                <th mat-header-cell *matHeaderCellDef> Details </th>
+                <td mat-cell *matCellDef="let cheque">
+                    <button mat-button (click)="showDetails(cheque)">Details</button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        
+    </mat-card-content>
+</mat-card>
+<mat-card  *ngIf="selectedCheque">
+    <mat-card-content>
+        <div>
+            <h3>Details for Cheque ID: {{selectedCheque.NUM_LIGNE}}</h3>
+            <div>
+                <img [src]="'data:image/png;base64,' + selectedCheque.CHQ" alt="Cheque Image" width="300">
+                <img [src]="'data:image/png;base64,' + selectedCheque.SPECIMEN_SIGN" alt="Specimen Sign Image" width="300">
+            </div>
+            <div>
+                <p>Validité: {{ selectedCheque.VERIFIER ? 'Vérifié' : 'Non vérifié' }}</p>
+                <button mat-button [disabled]="selectedCheque.VERIFIER" (click)="verifyCheque(selectedCheque.ID_CHQ)">
+                    Valider
+                </button>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+
+<!-- ============================================================== -->
+<!-- List with icons selection-->
+<!-- ============================================================== -->
+<!-- <div class="row">
+    <div class="col-12">
+        <mat-card>
+            <mat-card-content class="p-b-0 m-b-0">
+                <mat-card-title>List with sections</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+            </mat-card-content>
+            <mat-list>
+                <div mat-subheader>Folders</div>
+                <mat-list-item *ngFor="let folder of folders">
+                    <mat-icon matListItemIcon>folder</mat-icon>
+                    <div matListItemTitle>{{folder.name}}</div>
+                    <div matListItemLine>{{folder.updated | date}}</div>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+                <div mat-subheader>Notes</div>
+                <mat-list-item *ngFor="let note of notes">
+                    <mat-icon matListItemIcon>note</mat-icon>
+                    <div matListItemTitle>{{note.name}}</div>
+                    <div matListItemLine>{{note.updated | date}}</div>
+                </mat-list-item>
+            </mat-list>
+        </mat-card>
+    </div>
+</div> -->

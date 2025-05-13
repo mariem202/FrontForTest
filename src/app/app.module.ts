@@ -1,0 +1,125 @@
+
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { LocationStrategy, PathLocationStrategy } from '@angular/common';
+import { AppRoutes } from './app.routing';
+import { AppComponent } from './app.component';
+import { ToastModule } from 'primeng/toast';
+
+
+import { FullComponent } from './layouts/full/full.component';
+import { AppHeaderComponent } from './layouts/full/header/header.component';
+import { AppSidebarComponent } from './layouts/full/sidebar/sidebar.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { DemoMaterialModule } from './demo-material-module';
+
+import { SharedModule } from './shared/shared.module';
+import { SpinnerComponent } from './shared/spinner.component';
+import { LoginComponent } from './login/login.component';
+import { UsersComponent } from './users/users.component';
+import { GestionChequeComponent } from './gestion-cheque/gestion-cheque.component';
+import { GestionEffetComponent } from './gestion-effet/gestion-effet.component';
+import { MatTableModule } from '@angular/material/table';
+import { ModulesComponent } from './modules/modules.component';
+import { PosteffetComponent } from './posteffet/posteffet.component';
+import { PostChequeComponent } from './post-cheque/post-cheque.component';
+import { GestionVoitureComponent } from './gestion-voiture/gestion-voiture.component';
+import { GestionCategoriesComponent } from './gestion-categories/gestion-categories.component';
+import { ActiverFilialComponent } from './activer-filial/activer-filial.component';
+import { AddFilialeDialogComponentComponent } from './activer-filial/add-filiale-dialog-component/add-filiale-dialog-component.component';
+import { AddEditCategoriesComponent } from './gestion-categories/add-edit-categories/add-edit-categories.component';
+import { MessageService } from 'primeng/api';
+import { DistanceComponent } from './distance/distance.component';
+import { AddDistanceComponent } from './distance/add-distance/add-distance.component';
+import { AddEditvoitureComponent } from './gestion-voiture/add-editvoiture/add-editvoiture.component';
+import { MapComponent } from './distance/map/map.component';
+import { TransporteurComponent } from './transporteur/transporteur.component';
+import { AddTransporteurComponent } from './transporteur/add-transporteur/add-transporteur.component';
+import { RouteComponent } from './route/route.component';
+import { SafePipe } from './pipes/safe.pipe';
+import { ArticleComponent } from './article/article.component';
+import { AddArticleComponent } from './article/add-article/add-article.component';
+import { FildsComponent } from './filds/filds.component';
+import { MethodComponent } from './method/method.component';
+import { AddFildsComponent } from './filds/add-filds/add-filds.component';
+import { AdMethodeComponent } from './method/ad-methode/ad-methode.component';
+import { EditMethodeComponent } from './method/edit-methode/edit-methode.component';
+import { FieldsDialogComponentComponent } from './method/fields-dialog-component/fields-dialog-component.component';
+import { TarifComponent } from './tarif/tarif.component';
+import { AddEditTarifComponent } from './tarif/add-edit-tarif/add-edit-tarif.component';
+import { ConfigComponent } from './gestion-voiture/config/config.component';
+import { FactureComponent } from './route/facture/facture.component';
+import { VoituresTransporteurComponent } from './transporteur/voitures-transporteur/voitures-transporteur.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
+@NgModule({
+  declarations: [
+
+    AppComponent,
+    FullComponent,
+    AppHeaderComponent,
+    SpinnerComponent,
+    LoginComponent,
+    UsersComponent,
+    GestionChequeComponent,
+    GestionEffetComponent,
+    ModulesComponent,
+    GestionVoitureComponent,
+    GestionCategoriesComponent,
+    ActiverFilialComponent,
+    AddFilialeDialogComponentComponent,
+    AddEditCategoriesComponent,
+    DistanceComponent,
+    AddDistanceComponent,
+    AddEditvoitureComponent,
+    MapComponent,
+    TransporteurComponent,
+    AddTransporteurComponent,
+    RouteComponent,
+    SafePipe,
+    ArticleComponent,
+    AddArticleComponent,
+    FildsComponent,
+    MethodComponent,
+    AddFildsComponent,
+    AdMethodeComponent,
+    EditMethodeComponent,
+    FieldsDialogComponentComponent,
+    TarifComponent,
+    AddEditTarifComponent,
+    ConfigComponent,
+    FactureComponent,
+    VoituresTransporteurComponent
+    //PostChequeComponent,
+    //PosteffetComponent,
+    
+  ],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    DemoMaterialModule,
+    MatSnackBarModule,
+    ReactiveFormsModule,
+    FormsModule,
+    HttpClientModule,
+    SharedModule,
+    RouterModule.forRoot(AppRoutes),
+    AppSidebarComponent,
+    MatTableModule,
+    ToastModule
+
+  ],
+  providers: [
+    {
+      provide: LocationStrategy,
+      useClass: PathLocationStrategy,
+      
+    },
+    MessageService
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}

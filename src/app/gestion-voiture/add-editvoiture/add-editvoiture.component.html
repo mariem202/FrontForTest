@@ -1,0 +1,74 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifier' : 'Ajouter' }} une voiture</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="voitureForm">
+        <!-- Marque -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Marque</mat-label>
+            <input matInput formControlName="marque" required />
+        </mat-form-field>
+
+        <!-- Modèle -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Modèle</mat-label>
+            <input matInput formControlName="modele" required />
+        </mat-form-field>
+        <!-- Type de Matricule -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Type de matricule</mat-label>
+            <mat-select formControlName="typeMatricule" (selectionChange)="onTypeChange()">
+                <mat-option value="TN">TN - Standard</mat-option>
+                <mat-option value="RS">RS - Régime Spécial</mat-option>
+                <mat-option value="CD">CD - Diplomatique</mat-option>
+                <mat-option value="ADMIN">ADMIN - Administratif</mat-option>
+                <mat-option value="MILITAIRE">Militaire</mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+        <!-- Matricule -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Matricule</mat-label>
+            <input matInput formControlName="matriculeCar" [placeholder]="matriculePlaceholder" required />
+            <mat-error *ngIf="voitureForm.get('matriculeCar')?.invalid">Matricule invalide</mat-error>
+        </mat-form-field>
+
+        <!-- Transporteur -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Transporteur</mat-label>
+            <mat-select formControlName="transporteurId" required>
+                <mat-option *ngFor="let t of transporteurs" [value]="t.id">
+                    {{ t.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Catégorie -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Catégorie</mat-label>
+            <mat-select formControlName="categorieId" required>
+                <mat-option *ngFor="let c of categories" [value]="c.id">
+                    {{ c.nom }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close color="warn">Annuler</button>
+    <button mat-raised-button color="primary" (click)="submitVoiture()" [disabled]="voitureForm.invalid">
+        {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+    </button>
+</mat-dialog-actions>
+
+<!-- Success Message -->
+<div *ngIf="successMessage" class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <span>{{ successMessage }}</span>
+</div>
+
+<!-- Error Message -->
+<div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-octagon-fill me-2"></i>
+    <span>{{ errorMessage }}</span>
+</div>

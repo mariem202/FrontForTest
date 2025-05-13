@@ -1,0 +1,103 @@
+<!-- ============================================================== -->
+<!-- Fixed height Card Grid-->
+<!-- ============================================================== -->
+
+<!-- ============================================================== -->
+<!-- List with selection-->
+<!-- ============================================================== -->
+<!-- <div class="row">
+    <div class="col-lg-6">
+        <mat-card>
+            <mat-card-content>
+                <mat-card-title>List with selection</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+                <mat-selection-list #shoes>
+                    <mat-list-option *ngFor="let shoe of typesOfShoes">
+                        {{shoe}}
+                    </mat-list-option>
+                </mat-selection-list>
+                <p>
+                    Options selected: {{shoes.selectedOptions.selected.length}}
+                </p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-lg-6">
+        <mat-card>
+            <mat-card-content>
+                <mat-card-title>Multiline lists</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+                <mat-list>
+                    <mat-list-item *ngFor="let user of users">
+                        <h3 matListItemTitle>{{user.cname}}</h3>
+                        <p matListItemLine>{{user.cemail}}</p>
+                        <p matListItemLine class="demo-2">{{user.cname}}</p>
+                    </mat-list-item>
+                </mat-list>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div> -->
+<!-- ============================================================== -->
+<!-- List with icons selection-->
+<!-- ============================================================== -->
+ <div class="row">
+    <div class="col-12">
+        <mat-card>
+            <mat-card-content>
+                <mat-card-title>Liste des utilisateurs </mat-card-title>
+                
+                <mat-list>
+                    <mat-list-item *ngFor="let user of users">
+                        <h3 matListItemTitle>{{user.cname}}</h3>
+                        <p matListItemLine>
+                            <span>{{user.cemail}}</span>
+                            <span class="demo-2"> -- {{ getUserStatus(user.bexpert) }}</span>
+                       </p>
+                        <p class="bt_tog" matListItemLine>
+                  
+                    
+                    <button mat-button (click)="activateUser(user.iduser)">Activé</button>
+                    <button mat-button color="warn" (click)="deactivateUser(user.iduser)">Décativé</button>
+                    <!-- <button mat-mini-fab color="accent">Acc</button>
+                    <span></span>
+                    <button mat-mini-fab color="warn">Warn</button> -->
+                    </p>
+                    </mat-list-item>
+                </mat-list>
+        
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div> 
+<!-- ============================================================== -->
+<!-- List with icons selection-->
+<!-- ============================================================== -->
+<!-- <div class="row">
+    <div class="col-12">
+        <mat-card>
+            <mat-card-content class="p-b-0 m-b-0">
+                <mat-card-title>List with sections</mat-card-title>
+                <mat-card-subtitle>A selection list provides an interface for selecting values, where each list item is
+                    an option.</mat-card-subtitle>
+            </mat-card-content>
+            <mat-list>
+                <div mat-subheader>Folders</div>
+                <mat-list-item *ngFor="let folder of folders">
+                    <mat-icon matListItemIcon>folder</mat-icon>
+                    <div matListItemTitle>{{folder.name}}</div>
+                    <div matListItemLine>{{folder.updated | date}}</div>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+                <div mat-subheader>Notes</div>
+                <mat-list-item *ngFor="let note of notes">
+                    <mat-icon matListItemIcon>note</mat-icon>
+                    <div matListItemTitle>{{note.name}}</div>
+                    <div matListItemLine>{{note.updated | date}}</div>
+                </mat-list-item>
+            </mat-list>
+        </mat-card>
+    </div>
+</div> -->

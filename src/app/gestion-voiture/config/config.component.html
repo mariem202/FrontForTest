@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>
+    {{ data.hasExistingConfig ? 'Méthodes associées à cette voiture' : 'Aucune méthode associée - Configurer' }}
+</h2>
+
+<mat-dialog-content>
+    <div *ngIf="data.hasExistingConfig; else configMode">
+        <p>Cette voiture a déjà des méthodes de paiement configurées :</p>
+        <mat-list>
+            <mat-list-item *ngFor="let method of data.paymentMethods">
+                <mat-icon mat-list-icon>check_circle</mat-icon>
+                <div mat-line>{{ method.name }}</div>
+                <div *ngIf="method.description" mat-line class="description">{{ method.description }}</div>
+            </mat-list-item>
+        </mat-list>
+    </div>
+
+    <ng-template #configMode>
+        <p>Sélectionnez les méthodes de paiement à associer :</p>
+        <mat-selection-list>
+            <mat-list-option *ngFor="let method of data.paymentMethods" [selected]="method.selected"
+                (click)="method.selected = !method.selected">
+                {{ method.name }}
+                <span *ngIf="method.description" class="description"> - {{ method.description }}</span>
+            </mat-list-option>
+        </mat-selection-list>
+    </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Fermer</button>
+    <button *ngIf="!data.hasExistingConfig" mat-raised-button color="primary" (click)="addMethods()">
+        Ajouter configuration
+    </button>
+</mat-dialog-actions>

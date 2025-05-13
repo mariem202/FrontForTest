@@ -1,0 +1,67 @@
+<!-- payment-method-wizard.component.html -->
+<mat-horizontal-stepper [linear]="true" #stepper>
+    <!-- Étape 1: Informations de base -->
+    <mat-step [stepControl]="basicInfoForm">
+        <ng-template matStepLabel>Informations de base</ng-template>
+
+        <form [formGroup]="basicInfoForm">
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Nom de la méthode</mat-label>
+                <input matInput formControlName="name" required>
+                <mat-error>Ce champ est obligatoire</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Description</mat-label>
+                <textarea matInput formControlName="description" rows="3"></textarea>
+            </mat-form-field>
+        </form>
+
+        <div class="step-actions">
+            <button mat-button matStepperNext [disabled]="!basicInfoForm.valid">Suivant</button>
+        </div>
+    </mat-step>
+
+    <!-- Étape 2: Sélection des champs -->
+    <!-- Étape 2: Sélection des champs -->
+    <mat-step>
+        <ng-template matStepLabel>Champs associés</ng-template>
+    
+        <form [formGroup]="fieldsForm">
+            <div class="fields-selection">
+                <h3>Champs disponibles</h3>
+                <div class="available-fields">
+                    <mat-selection-list #fields [multiple]="true" formControlName="selectedFields"
+                        (selectionChange)="onFieldsSelectionChange(fields.selectedOptions.selected)">
+                        <mat-list-option *ngFor="let field of availableFields" [value]="field">
+                            {{field.fieldName}} ({{getTypeDisplay(field.fieldType)}})
+                        </mat-list-option>
+                    </mat-selection-list>
+                    <mat-error *ngIf="fieldsForm.get('selectedFields')?.hasError('required')">
+                        Vous devez sélectionner au moins un champ
+                    </mat-error>
+                </div>
+    
+                <div class="selected-fields">
+                    <h3>Champs sélectionnés (ordre d'affichage)</h3>
+                    <div  class="fields-list" >
+                        <div class="field-item" *ngFor="let field of selectedFields" cdkDrag>
+                            <mat-icon cdkDragHandle>drag_indicator</mat-icon>
+                            <span>{{field.fieldName}} ({{getTypeDisplay(field.fieldType)}})</span>
+                            <button mat-icon-button (click)="removeField(field)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="step-actions">
+                <button mat-button matStepperPrevious>Précédent</button>
+                <button mat-button (click)="saveMethod()" color="primary" [disabled]="fieldsForm.invalid">
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </mat-step>
+</mat-horizontal-stepper>

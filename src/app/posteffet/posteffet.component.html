@@ -1,0 +1,109 @@
+<mat-card>
+    <mat-card-content>
+        <mat-card-title>Ajouter un Effet</mat-card-title>
+        <mat-card-subtitle>Veuillez remplir les informations ci-dessous pour ajouter un effet.</mat-card-subtitle>
+
+        <!-- ID_LDC Selection -->
+        <mat-form-field appearance="fill">
+            <mat-label>ID LDC</mat-label>
+            <mat-select>
+                <mat-option *ngFor="let id of idLdcOptions" [value]="id">{{ id }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- NUM Selection -->
+        <mat-form-field appearance="fill">
+            <mat-label>Numéro lot</mat-label>
+            <mat-select>
+                <mat-option *ngFor="let num of numOptions" [value]="num">{{ num }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- NBRLIG Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Code remettant</mat-label>
+            <input matInput placeholder="Code remettant" [(ngModel)]="codeRemettant">
+        </mat-form-field>
+        <!-- Code Enregistrement Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Code enregistrement</mat-label>
+            <input matInput placeholder="Code enregistrement" [(ngModel)]="codeEnregistrement">
+        </mat-form-field>
+        <!-- Code Devise Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Code devise</mat-label>
+            <input matInput placeholder="Code devise" [(ngModel)]="codeDevise">
+        </mat-form-field>
+        <!-- Montant Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Montant</mat-label>
+            <input matInput placeholder="Montant" [(ngModel)]="montant">
+        </mat-form-field>
+        <!-- Montant INTERET Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Montant INTERET</mat-label>
+            <input matInput placeholder="Montant INTERET" [(ngModel)]="montantInteret">
+        </mat-form-field>
+        <!-- RIB TIRE Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>RIB TIRE</mat-label>
+            <input matInput placeholder="RIB TIRE" [(ngModel)]="ribTire">
+        </mat-form-field>
+        <!-- CODE INSTITUTION Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>CODE INSTITUTION</mat-label>
+            <input matInput placeholder="CODE INSTITUTION" [(ngModel)]="codeInstitution">
+        </mat-form-field>
+
+        <!-- Date Journée -->
+        <mat-form-field appearance="fill">
+            <mat-label>Date Journée</mat-label>
+            <input matInput [matDatepicker]="picker1" placeholder="Choisissez une date" [(ngModel)]="dateJournee">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+        <!-- Date Creation -->
+        <mat-form-field appearance="fill">
+            <mat-label>Date Creation</mat-label>
+            <input matInput [matDatepicker]="picker2" placeholder="Choisissez une date" [(ngModel)]="dateCreation">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+        <!-- Date Echéance -->
+        <mat-form-field appearance="fill">
+            <mat-label>Date Echéance</mat-label>
+            <input matInput [matDatepicker]="picker3" placeholder="Choisissez une date" [(ngModel)]="dateEcheance">
+            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+            <mat-datepicker #picker3></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Code Agence Selection -->
+        <mat-form-field appearance="fill">
+            <mat-label>Code Agence</mat-label>
+            <mat-select>
+                <mat-option *ngFor="let codeAgence of codeAgenceOptions" [value]="codeAgence">{{ codeAgence
+                    }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Numéro Ligne Input -->
+        <mat-form-field appearance="fill">
+            <mat-label>Numéro Ligne</mat-label>
+            <input matInput placeholder="Numéro Ligne" [(ngModel)]="numLigne">
+        </mat-form-field>
+
+       
+            <!-- Image Upload -->
+            <mat-label>Ajouter une image LDC</mat-label>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*">
+            
+            <!-- Image Preview -->
+            <div *ngIf="selectedImage">
+                <mat-card-subtitle>Aperçu de l'image :</mat-card-subtitle>
+                <img [src]="selectedImage" alt="Aperçu de l'image" width="200">
+            </div>
+
+        <!-- SnackBar Trigger -->
+        <button mat-raised-button color="primary" (click)="openSnackBar('Effet ajouté avec succès!', 'Fermer')">Ajouter Effet</button>
+    </mat-card-content>
+</mat-card>

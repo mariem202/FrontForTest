@@ -1,0 +1,312 @@
+
+<mat-accordion>
+  <mat-expansion-panel expanded>
+    <mat-expansion-panel-header >
+      <mat-panel-title>
+        Saisir feuille de route 
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+<!-- feuille-route.component.html -->
+<mat-horizontal-stepper [linear]="true" #stepper>
+  <!-- Étape 1: Sélection transporteur et voiture -->
+  <mat-step label="Transporteur et véhicule">
+    <form [formGroup]="feuilleRouteForm">
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Transporteur</mat-label>
+        <mat-select formControlName="transporteurId" (selectionChange)="onTransporteurChange()" required>
+          <mat-option *ngFor="let t of transporteurs" [value]="t.id">
+            {{ t.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full" *ngIf="voitures.length > 0">
+        <mat-label>Véhicule</mat-label>
+        <mat-select formControlName="voitureId" required>
+          <mat-option *ngFor="let v of voitures" [value]="v.matricule" (click)="onVoitureSelect()">
+            {{ v.matriculeCar }} - {{ v.marque }} {{ v.modele }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </form>
+    <div class="step-actions">
+      <button mat-button matStepperNext [disabled]="!feuilleRouteForm.get('voitureId')?.value">
+        Suivant
+      </button>
+    </div>
+  </mat-step>
+
+  <!-- Étape 2: Détails trajet -->
+  <mat-step label="Détails du trajet">
+    <form [formGroup]="feuilleRouteForm">
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <mat-form-field appearance="fill">
+          <mat-label>Matricule</mat-label>
+          <input matInput formControlName="matricule">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Modèle</mat-label>
+          <input matInput formControlName="modele">
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <mat-form-field appearance="fill">
+          <mat-label>Filiale départ</mat-label>
+          <mat-select formControlName="filialeDepart" required>
+            <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+              {{ f.filialName }} - {{ f.entityCode }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Filiale arrivée</mat-label>
+          <mat-select formControlName="filialeArrivee" required (selectionChange)="onFilialeChange()">
+            <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+              {{ f.filialName }} - {{ f.entityCode }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- Champ Distance avec gestion conditionnelle -->
+      <div *ngIf="distanceAvailable; else distanceNotAvailable">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Distance (km)</mat-label>
+          <input matInput type="number" formControlName="distance" required [disabled]="true">
+          <span matSuffix>km</span>
+        </mat-form-field>
+      </div>
+
+      <ng-template #distanceNotAvailable>
+        <div class="distance-message">
+          <mat-icon>warning</mat-icon>
+          <span>Cette distance n'est pas disponible. Veuillez l'ajouter.</span>
+          <button mat-raised-button color="primary" (click)="openAddDistanceDialog()">
+            <mat-icon>add</mat-icon> Ajouter Distance
+          </button>
+        </div>
+      </ng-template>
+
+      <div class="flex justify-between mt-4">
+        <button mat-button (click)="prevStep()">Retour</button>
+        <button mat-button color="primary" matStepperNext>Suivant</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <!-- Étape 3: À compléter selon vos besoins -->
+
+  <!-- Étape 3 : Paiement -->
+  <mat-step label="Paiement">
+    <form [formGroup]="feuilleRouteForm">
+      <!-- Ajout de l'affichage des méthodes configurées -->
+      <div class="methods-container" *ngIf="paymentMethods && paymentMethods.length > 0">
+        <h3>Méthodes de paiement configurées :</h3>
+        <div class="methods-list">
+          <mat-chip-listbox>
+            <mat-chip *ngFor="let method of paymentMethods">
+              {{ method.name }}
+
+            </mat-chip>
+          </mat-chip-listbox>
+        </div>
+      </div>
+      <div class="fields-container">
+        <ng-container *ngIf="allPaymentFields.length > 0">
+          <div *ngFor="let field of allPaymentFields" class="field-row">
+            <mat-form-field appearance="fill">
+              <mat-label>{{ field.label }}</mat-label>
+              <!-- Dans votre template (étape 3) -->
+              <div *ngIf="distanceAvailable && field.label === 'Distance'">
+
+                <input matInput type="number" formControlName="distance" [disabled]="true">
+                <span matSuffix>km</span>
+
+              </div>
+              <div *ngIf="field.label === 'Poids'">
+                <mat-form-field appearance="fill">
+                  <mat-label>Poids (kg)</mat-label>
+                  <input matInput type="number" formControlName="poids">
+                </mat-form-field>
+              </div>
+              <!-- Autres champs -->
+              <div *ngIf="field.label !== 'Poids' && field.label !== 'Article' && field.label !== 'Distance'">
+                <mat-form-field appearance="fill">
+                  <mat-label>{{ field.label }}</mat-label>
+
+                  <input *ngIf="field.type === 'number'" matInput type="number" formControlName="autreValueInt">
+
+                  <input *ngIf="field.type === 'text'" matInput type="text" formControlName="autreValueString">
+                </mat-form-field>
+              </div>
+
+              <!-- Select pour les articles -->
+              <mat-select *ngIf="field.label === 'Article'" formControlName="articleId">
+                <mat-option *ngFor="let article of articles" [value]="article.id">
+                  {{ article.name }}
+                </mat-option>
+              </mat-select>
+
+            </mat-form-field>
+            <!-- Champ Distance avec gestion conditionnelle -->
+            <div *ngIf="field.label === 'Article'">
+              <mat-form-field appearance="fill" class="w-full">
+                <mat-label>Nombre d'article </mat-label>
+                <input matInput type="number" formControlName="nbArticle" required>
+
+              </mat-form-field>
+            </div>
+          </div>
+        </ng-container>
+
+        <div *ngIf="allPaymentFields.length === 0" class="no-fields">
+          Aucun champ de paiement à afficher
+        </div>
+      </div>
+
+      <!-- Afficher le détail des calculs -->
+
+
+      <div *ngIf="calculatedPrice !== null" class="price-summary">
+        <h4>Détail du calcul :</h4>
+
+        <div *ngFor="let method of paymentMethods" class="method-calculation">
+          <div class="method-header">
+            <mat-icon>{{ getMethodIcon(method) }}</mat-icon>
+            <span class="method-name">{{ method.name }}</span>
+          </div>
+
+          <div *ngIf="currentTarifs[method.paymentMethodId]?.length > 0" class="tarif-details">
+            <div *ngFor="let tarif of currentTarifs[method.paymentMethodId]" class="tarif-row">
+              <span class="tarif-type">{{ tarif.criterionType }}</span>
+              <span class="tarif-value">
+                {{ tarif.price }} DT
+                <span *ngIf="tarif.criterionType === 'Article'">× {{ nbArticles }} articles = {{ tarif.price *
+                  nbArticles |
+                  number:'1.2-2' }} DT</span>
+                <span *ngIf="tarif.criterionType === 'Poids'">× {{ poids }} kg = {{ tarif.price * poids | number:'1.2-2'
+                  }}
+                  DT</span>
+                <span *ngIf="tarif.criterionType === 'Autre'">× {{ autreInt }} = {{ tarif.price * autreInt |
+                  number:'1.2-2' }}
+                  DT</span>
+                <span *ngIf="tarif.criterionType === 'Distance'">= {{ tarif.price | number:'1.2-2' }} DT</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="total-section">
+          <mat-divider></mat-divider>
+          <div class="total-row">
+            <span class="total-label">Total à payer :</span>
+            <span class="total-price">{{ calculatedPrice | number:'1.2-2' }} DT</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="actions">
+        <button mat-button (click)="prevStep()">Retour</button>
+        <button mat-raised-button color="primary" (click)="submitFR();generateFacture()">Valider</button>
+      </div>
+    </form>
+  </mat-step>
+</mat-horizontal-stepper>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        Tout les feuilles de routes 
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    
+    
+    <div class="fr-list-container">
+      <!-- Filtres -->
+      <div class="filter-section">
+        <!-- <mat-form-field appearance="fill">
+          <mat-label>Filtrer par date</mat-label>
+          <input matInput [matDatepicker]="picker" >
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field> -->
+    
+        <!-- <mat-form-field appearance="fill">
+          <mat-label>Filtrer par transporteur</mat-label>
+          <mat-select (selectionChange)="filterByTransporteur($event.value)">
+            <mat-option value="">Tous</mat-option>
+            <mat-option *ngFor="let t of transporteurs" [value]="t.id">{{t.name}}</mat-option>
+          </mat-select>
+        </mat-form-field> -->
+      </div>
+    
+      <!-- Liste -->
+      
+    <table mat-table [dataSource]="FRoutes" matSort class="mat-elevation-z8">
+      <!-- Index Column -->
+      <!-- Nom -->
+      <ng-container matColumnDef="matricule">
+        <th mat-header-cell *matHeaderCellDef>Matricule</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.matriculeCar }}</td>
+      </ng-container>
+      <!-- Modèle -->
+      <ng-container matColumnDef="distance">poids
+        <th mat-header-cell *matHeaderCellDef>Distance</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.distanceKm }} Km</td>
+      </ng-container>
+    
+    
+      <!-- Modèle -->
+      <ng-container matColumnDef="article">
+        <th mat-header-cell *matHeaderCellDef>Article</th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.articleName)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="nbArticle">
+        <th mat-header-cell *matHeaderCellDef>Nombre d'article</th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.nbArticle)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="poids">
+        <th mat-header-cell *matHeaderCellDef>Charge </th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.poids)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="critere">
+        <th mat-header-cell *matHeaderCellDef>Autre critére </th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.autre}}--{{ voiture.autreValueInt}}</td>
+      </ng-container>
+      <ng-container matColumnDef="cout">
+        <th mat-header-cell *matHeaderCellDef>Prix</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.coutTotal }} Dt</td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let voiture">
+          <button mat-icon-button color="primary">
+            <mat-icon>check_circle_outline</mat-icon>
+          </button>
+    
+    
+        </td>
+      </ng-container>
+    
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+      <!-- Pagination -->
+      <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+
+  </mat-expansion-panel>
+  <app-facture *ngIf="showFacture" [factureData]="factureData">
+  </app-facture>
+
+  
+</mat-accordion>

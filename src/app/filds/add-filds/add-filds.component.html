@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifier' : 'Ajouter' }} un champ</h2>
+<mat-dialog-content>
+    <form [formGroup]="fieldForm">
+        <mat-form-field appearance="fill">
+            <mat-label>Nom du champ</mat-label>
+            <input matInput formControlName="fieldName" required>
+            <mat-error *ngIf="fieldForm.get('fieldName')?.hasError('required')">
+                Le nom du champ est obligatoire
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Type du champ</mat-label>
+            <mat-select formControlName="fieldType" required>
+                <mat-option value="string">Texte</mat-option>
+                <mat-option value="int">Nombre entier</mat-option>
+                <mat-option value="float">Nombre décimal</mat-option>
+                <mat-option value="boolean">Booléen</mat-option>
+                <mat-option value="date">Date</mat-option>
+            </mat-select>
+            <mat-error *ngIf="fieldForm.get('fieldType')?.hasError('required')">
+                Le type du champ est obligatoire
+            </mat-error>
+        </mat-form-field>
+
+      
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Annuler</button>
+    <button mat-button color="primary" (click)="submitField()" [disabled]="!fieldForm.valid">
+         {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+    </button>
+</mat-dialog-actions>

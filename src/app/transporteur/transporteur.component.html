@@ -1,0 +1,165 @@
+
+
+<mat-accordion>
+    <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                Activer transporteur
+            </mat-panel-title>
+        </mat-expansion-panel-header>
+        
+            <div class="header">
+                <mat-form-field class="search-field" appearance="outline">
+                    <mat-label>Rechercher un transporteur</mat-label>
+                    <input matInput class="inputsearch">
+                    <mat-icon matSuffix>search</mat-icon>
+                </mat-form-field>
+                <div class="bulk-actions">
+                    <button mat-raised-button color="primary" (click)="activateSelected()" [disabled]="selection.selected.length === 0">
+                        Activer les sélectionnés 
+                    </button>
+                </div>
+                
+            </div>
+    
+            <table mat-table [dataSource]="transporteurs" matSort class="mat-elevation-z8">
+            <!-- Checkbox -->
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="selection.hasValue() && isAllSelected()"
+                        [indeterminate]="selection.hasValue() && !isAllSelected()">
+                    </mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                        [checked]="selection.isSelected(row)">
+                    </mat-checkbox>
+                </td>
+            </ng-container>
+                <!-- Nom -->
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef>Nom</th>
+                    <td mat-cell *matCellDef="let transporteur">{{ transporteur.name }}</td>
+                </ng-container>
+            
+                <!-- Email -->
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef>Email</th>
+                    <td mat-cell *matCellDef="let transporteur">{{ transporteur.email }}</td>
+                </ng-container>
+            
+                <!-- Téléphone -->
+                <ng-container matColumnDef="telephone">
+                    <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+                    <td mat-cell *matCellDef="let transporteur">{{ transporteur.telephone }}</td>
+                </ng-container>
+            
+                <!-- Statut -->
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef>Statut</th>
+                    <td mat-cell *matCellDef="let transporteur">
+                        <mat-chip class="badge-status {{isActive(transporteur) ? 'active' : 'inactive'}}" selected>
+                            {{ isActive(transporteur) ? 'Actif' : 'Inactif' }}
+                        </mat-chip>
+                    </td>
+                </ng-container>
+            
+                <!-- Actions -->
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>Action</th>
+                    <td mat-cell *matCellDef="let transporteur">
+                        
+            
+                        <!-- Bouton Activer (visible seulement si inactif) -->
+                        <button mat-icon-button color="accent" (click)="toggleActivation(transporteur)"
+                            *ngIf="!isActive(transporteur)" matTooltip="Activer le transporteur">
+                            <mat-icon>check_circle_outline</mat-icon>
+                        </button>
+            
+                        <!-- Bouton Désactiver (visible seulement si actif) -->
+                      
+                    </td>
+                </ng-container>
+            
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+            <!-- Bouton d'activation multiple -->
+            
+        
+  
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                Tout les transporteurs active
+            </mat-panel-title>
+        </mat-expansion-panel-header>
+            <div class="fr-list-container">
+                <!-- Filtres -->
+                <div class="filter-section">
+                    <!-- <mat-form-field appearance="fill">
+                      <mat-label>Filtrer par date</mat-label>
+                      <input matInput [matDatepicker]="picker" >
+                      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                      <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field> -->
+            
+                    <!-- <mat-form-field appearance="fill">
+                      <mat-label>Filtrer par transporteur</mat-label>
+                      <mat-select (selectionChange)="filterByTransporteur($event.value)">
+                        <mat-option value="">Tous</mat-option>
+                        <mat-option *ngFor="let t of transporteurs" [value]="t.id">{{t.name}}</mat-option>
+                      </mat-select>
+                    </mat-form-field> -->
+                </div>
+            <button mat-raised-button color="primary" (click)="openAddDialog()">Ajouter Transporteur</button>
+                <!-- Liste -->
+            
+                <table mat-table [dataSource]="  transloc" matSort class="mat-elevation-z8">
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>Nom</th>
+                        <td mat-cell *matCellDef="let transporteur">{{ transporteur.name }}</td>
+                    </ng-container>
+                    
+                    
+                    <!-- Email -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>Email</th>
+                        <td mat-cell *matCellDef="let transporteur">{{ transporteur.email }}</td>
+                    </ng-container>
+                    
+                    <!-- Téléphone -->
+                    <ng-container matColumnDef="telephone">
+                        <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+                        <td mat-cell *matCellDef="let transporteur">{{ transporteur.telephone }}</td>
+                    </ng-container>
+                    
+                    <!-- Actions -->
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef>Action</th>
+                        <td mat-cell *matCellDef="let transporteur">
+                            <!-- Bouton Voir -->
+                            <button mat-icon-button color="primary" matTooltip="Voir détails" (click)="openVoituresDialog(transporteur.id)">
+                                <mat-icon>remove_red_eye</mat-icon>
+                            </button>
+                            
+                            <button mat-icon-button color="warn" (click)="desactivTrans(transporteur.id)">
+                                <mat-icon>highlight_off</mat-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+                    
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns2"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns2;"></tr>
+                </table>
+                
+            </div>
+               
+        
+
+    </mat-expansion-panel>
+
+
+</mat-accordion>

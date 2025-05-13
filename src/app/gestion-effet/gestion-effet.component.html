@@ -1,0 +1,74 @@
+<mat-card>
+    <mat-card-content>
+        <mat-card-title>Liste des effets</mat-card-title>
+        <table mat-table [dataSource]="effets" class="mat-elevation-z8">
+            <ng-container matColumnDef="DATE_JOURNEE">
+                <th mat-header-cell *matHeaderCellDef> DATE_JOURNEE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.dateJournee}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="CODE_AGENCE">
+                <th mat-header-cell *matHeaderCellDef> CODE_AGENCE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.codeAgence}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="NUM_LOT">
+                <th mat-header-cell *matHeaderCellDef> NUM_LOT </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.numLot}} </td>
+            </ng-container>
+
+            <!-- <ng-container matColumnDef="NUM_LIGNE">
+                <th mat-header-cell *matHeaderCellDef> NUM_LIGNE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.numLigne}} </td>
+            </ng-container> -->
+
+            <ng-container matColumnDef="RIB_TIRE">
+                <th mat-header-cell *matHeaderCellDef> RIB_TIRE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.ribTire}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="NUM_CREANCE">
+                <th mat-header-cell *matHeaderCellDef> NUM_CREANCE </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.codeValeur}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="DATE_EMISSION">
+                <th mat-header-cell *matHeaderCellDef> DATE_EMISSION </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.dateEcheance}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="MONTANT">
+                <th mat-header-cell *matHeaderCellDef> MONTANT </th>
+                <td mat-cell *matCellDef="let cheque"> {{cheque.montant}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="Details">
+                <th mat-header-cell *matHeaderCellDef> Details </th>
+                <td mat-cell *matCellDef="let cheque">
+                    <button mat-button (click)="showDetails(cheque)">Details</button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </mat-card-content>
+</mat-card>
+<mat-card *ngIf="selectedCheque">
+    <mat-card-content>
+        <div >
+            <h3>verification d'effet </h3>
+            <div>
+                <img [src]="'data:image/png;base64,' + selectedCheque.ldc" alt="Cheque Image" width="500">
+                <img [src]="'data:image/png;base64,' + selectedCheque.specimenSign" alt="Specimen Sign Image"
+                    width="200">
+            </div>
+            <div>
+                <!-- <p>Validité: {{ selectedCheque.VERIFIER ? 'Vérifié' : 'Non vérifié' }}</p>
+                <button mat-button [disabled]="selectedCheque.VERIFIER" (click)="verifyCheque(selectedCheque.ID_CHQ)">
+                    Valider
+                </button> -->
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>

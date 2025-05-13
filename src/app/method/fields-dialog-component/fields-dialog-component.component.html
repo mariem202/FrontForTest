@@ -1,0 +1,14 @@
+<h2 mat-dialog-title *ngIf="data.hasFields">Champs associés à cette méthode</h2>
+<h2 mat-dialog-title *ngIf="!data.hasFields">Aucun champ associé. Ajouter des champs :</h2>
+
+<mat-dialog-content>
+    <div *ngFor="let field of data.fields">
+        <mat-checkbox [disabled]="data.hasFields" [(ngModel)]="field.selected">
+            {{ field.fieldName }}
+        </mat-checkbox>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" *ngIf="!data.hasFields">
+    <button mat-raised-button color="primary" (click)="addFields()">Ajouter</button>
+</mat-dialog-actions>

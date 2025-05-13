@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Ajouter une nouvelle filiale</h2>
+<mat-dialog-content>
+    <form [formGroup]="filialeForm">
+        <mat-form-field appearance="fill">
+            <mat-label>Nom de la filiale</mat-label>
+            <input matInput formControlName="filialName" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Code</mat-label>
+            <input matInput formControlName="entityCode" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+            <mat-label>PoleName</mat-label>
+            <input matInput formControlName="poleName" required>
+        </mat-form-field>
+
+        <div>
+            <label for="logoUpload">Logo:</label>
+            <input class="form-control" type="file" id="logoUpload" (change)="onFileSelected($event)" accept="image/*">
+        </div>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button (click)="onCancel()">Annuler</button>
+    <button mat-button color="primary" (click)="onSubmit()" [disabled]="!filialeForm.valid">Ajouter</button>
+</mat-dialog-actions>

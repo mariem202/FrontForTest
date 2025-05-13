@@ -1,0 +1,78 @@
+.container {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+}
+
+.mat-icon {
+    cursor: pointer;
+}
+
+.search-field {
+    width: 300px;
+}
+
+.search-field .mat-form-field-wrapper {
+    padding-bottom: 0px;
+}
+
+.search-field .mat-form-field-flex {
+    height: 20px !important;
+    align-items: center;
+}
+
+.search-field input {
+    height: 18px !important;
+    padding: 4px 10px !important;
+    font-size: 14px;
+}
+
+.search-field .mat-icon {
+    font-size: 18px;
+}
+/* Style pour le badge Actif */
+
+
+
+
+
+
+/* Style pour le badge INACTIF */
+.badge-status.inactive{
+    background-color: #e3f2fd;
+    color: #316396;
+}
+
+.badge-status.active{
+    background-color: #cdecd0;
+    color: #18411a;
+}
+
+/* Icône à gauche du texte */
+.badge-status mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+    margin-right: 4px;
+}
+/* Ajoutez à votre fichier CSS */
+.mat-chip {
+    font-size: 0.75rem;
+    padding: 0 8px;
+    min-height: 20px;
+}
+
+/* Espacement entre les boutons */
+.mat-cell button {
+    margin: 0 4px;
+}

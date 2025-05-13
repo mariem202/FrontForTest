@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifier' : 'Ajouter' }} une catégorie</h2>
+<mat-dialog-content>
+    <form [formGroup]="CategorieForm">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="nom" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description de categorie</mat-label>
+            <input matInput formControlName="description" required>
+        </mat-form-field>
+
+        <!-- Ajoutez les autres champs nécessaires -->
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close color="warn">Annuler</button>
+    <!-- <button mat-raised-button color="primary" [disabled]="!CategorieForm.valid"  (click)="submitCategory()">
+        Ajouter
+    </button> -->
+    <button mat-raised-button color="primary" (click)="submitCategory()" [disabled]="CategorieForm.invalid">
+        {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+    </button>
+</mat-dialog-actions>
+<div *ngIf="successMessage" class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <span> {{ successMessage }} </span>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-octagon-fill me-2"></i>
+    <span> {{ errorMessage }} </span>
+</div>

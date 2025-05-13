@@ -1,0 +1,66 @@
+<mat-card class="container">
+    <mat-card-content>
+        <div class="header">
+
+            <mat-form-field class="search-field" appearance="outline">
+                <mat-label>Rechercher une voiture</mat-label>
+                <input matInput (keyup)="applyFilter()" class ="inputsearch">
+                <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+            <button mat-raised-button color="primary"  (click)="openAddDialog()">Ajouter Voiture</button>
+        </div>
+        
+        <table mat-table [dataSource]="voitures" matSort class="mat-elevation-z8">
+           
+
+        <!-- Marque -->
+        <ng-container matColumnDef="marque">
+            <th mat-header-cell *matHeaderCellDef>Marque</th>
+            <td mat-cell *matCellDef="let voiture">{{ voiture.marque }}</td>
+        </ng-container>
+        
+        <!-- Modèle -->
+        <ng-container matColumnDef="modele">
+            <th mat-header-cell *matHeaderCellDef>Modèle</th>
+            <td mat-cell *matCellDef="let voiture">{{ voiture.modele }}</td>
+        </ng-container>
+        
+        <!-- Transporteur -->
+        <ng-container matColumnDef="transporteurName">
+            <th mat-header-cell *matHeaderCellDef>Transporteur</th>
+            <td mat-cell *matCellDef="let voiture">{{ voiture.transporteurName }}</td>
+        </ng-container>
+        
+        <!-- Catégorie -->
+        <ng-container matColumnDef="categorieNom">
+            <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+            <td mat-cell *matCellDef="let voiture">{{ voiture.categorieNom }}</td>
+        </ng-container>
+        <!-- Transporteur -->
+        <ng-container matColumnDef="matriculeCar">
+            <th mat-header-cell *matHeaderCellDef>Matricule</th>
+            <td mat-cell *matCellDef="let voiture">{{ voiture.matriculeCar }}</td>
+        </ng-container>
+
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Action</th>
+                <td mat-cell *matCellDef="let voiture">
+                    <button mat-icon-button color="accent" (click)="openEditDialog(voiture)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="deleteCategory(voiture.matricule)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                    <button mat-icon-button color="primary" matTooltip="Voir détails" (click)="viewDetails(voiture.matricule)">
+                        <mat-icon>remove_red_eye</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </mat-card-content>
+</mat-card>

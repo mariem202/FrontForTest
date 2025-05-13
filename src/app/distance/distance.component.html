@@ -1,0 +1,75 @@
+<!-- ============================================================== -->
+<!-- Simple four boxes Row -->
+<!-- ============================================================== -->
+<div class="row">
+  <!-- column -->
+  <div class="col-lg-8 col-sm-12">
+    <app-map [from]="fromAddress"
+    [to]="toAddress"
+    (onDistanceCalculated)="handleDistanceCalculated($event)"></app-map>
+  </div>
+  <!-- column -->
+  <!-- column -->
+  <div class="col-lg-4 col-sm-12">
+    <!-- <app-our-visiter></app-our-visiter> -->
+    <app-add-distance #addDistanceForm (filialeChanged)="handleFilialeChange($event)"></app-add-distance>
+  </div>
+  <!-- column -->
+</div>
+
+<mat-accordion>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        voir tout les  les distance 
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="fr-list-container">
+
+      <table mat-table [dataSource]="  distances" matSort class="mat-elevation-z8">
+        <ng-container matColumnDef="filialNamedepart">
+          <th mat-header-cell *matHeaderCellDef>De filiale</th>
+          <td mat-cell *matCellDef="let transporteur">{{ transporteur.filialNamedepart }}</td>
+        </ng-container>
+
+
+        <!-- Email -->
+        <ng-container matColumnDef="filialNameArrive">
+          <th mat-header-cell *matHeaderCellDef>A filiale</th>
+          <td mat-cell *matCellDef="let transporteur">{{ transporteur.filialNameArrive }}</td>
+        </ng-container>
+
+        <!-- Téléphone -->
+        <ng-container matColumnDef="distanceKm">
+          <th mat-header-cell *matHeaderCellDef>distance en Km</th>
+          <td mat-cell *matCellDef="let transporteur">{{ transporteur.distanceKm }}</td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Action</th>
+          <td mat-cell *matCellDef="let transporteur">
+            <!-- Bouton Voir -->
+            <button mat-icon-button color="primary" matTooltip="Voir détails"
+              >
+              <mat-icon>remove_red_eye</mat-icon>
+            </button>
+
+            <button mat-icon-button color="warn" >
+              <mat-icon>highlight_off</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+    </div>
+
+
+
+  </mat-expansion-panel>
+
+
+</mat-accordion>

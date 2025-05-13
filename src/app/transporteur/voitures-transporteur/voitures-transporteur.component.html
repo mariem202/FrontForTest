@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Voitures du transporteur</h2>
+<mat-dialog-content>
+    <mat-list>
+        <mat-list-item *ngFor="let voiture of data.voitures">
+            {{ voiture.marque }} {{ voiture.modele }} ({{ voiture.matriculeCar }})
+        </mat-list-item>
+    </mat-list>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button mat-dialog-close>Fermer</button>
+</mat-dialog-actions>

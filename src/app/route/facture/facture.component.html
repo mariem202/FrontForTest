@@ -1,0 +1,25 @@
+<div class="facture-container" *ngIf="factureData">
+    <h2>Facture</h2>
+
+    <p><strong>Transporteur :</strong> {{ factureData.transporteur }}</p>
+    <p><strong>Voiture :</strong> {{ factureData.voiture }}</p>
+
+    <h3>Trajet</h3>
+    <p>Départ : {{ factureData.trajet.depart }}</p>
+    <p>Arrivée : {{ factureData.trajet.arrivee }}</p>
+    <p>Distance : {{ factureData.trajet.distance }} km</p>
+
+    <h3>Articles & Paiement</h3>
+    <p>Article : {{ factureData.paiement.article }}</p>
+    <p>Poids : {{ factureData.paiement.poids }}</p>
+    <p>Nombre d'articles : {{ factureData.paiement.nbArticle }}</p>
+    <p>Autre valeur : {{ factureData.paiement.autreValueString }}</p>
+    <p><strong>Total : {{ factureData.paiement.total }} TND</strong></p>
+
+    <h4>Détails tarifaires :</h4>
+    <ul>
+        <li *ngFor="let detail of factureData.paiement.details">
+            {{ detail.label }} : {{ detail.value }}
+        </li>
+    </ul>
+</div>

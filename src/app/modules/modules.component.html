@@ -1,0 +1,44 @@
+<head>
+    <!-- Bootstrap CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <section class="vh-100">
+        <div class="ag-format-container">
+            <div class="ag-courses_box">
+                <!-- Dynamically generate cards for each module -->
+                <div class="ag-courses_item" *ngFor="let module of modules">
+                    <a href="#" class="ag-courses-item_link">
+                        <div class="ag-courses-item_bg"></div>
+
+                        <div class="ag-courses-item_title">
+                            {{ module.lib }}
+                        </div>
+
+                        <div class="ag-courses-item_date-box">
+                            Code Module:
+                            <span class="ag-courses-item_date">
+                                {{ module.codeModule }}
+                            </span>
+                        </div>
+
+                        <div class="ag-courses-item_date-box">
+                            Fournisseur:
+                            <span class="ag-courses-item_date">
+                                {{ module.fournisseur }}
+                            </span>
+                        </div>
+
+                        <div *ngIf="module.imgB64" class="ag-courses-item_image">
+                            <img [src]="'data:image/png;base64,' + module.imgB64" alt="{{ module.lib }}">
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MDB UI Kit JS -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.10.2/mdb.min.js"></script>
+</body>
