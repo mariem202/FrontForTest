@@ -715,43 +715,105 @@ onFilialeChange2(segmentIndex: number): void {
 }
 
 // Adaptez votre méthode checkDistance
+// checkDistance3(departureId: string, arrivalId: string, segmentIndex: number): void {
+//   this.distanceService.getDistanceByFiliales(departureId, arrivalId).subscribe({
+//     next: (res) => {
+//       if (res && res.distanceKm) {
+//         if (segmentIndex === 0) {
+//           this.selectedDistanceId = res.id;
+//           this.feuilleRouteForm.patchValue({ distance: res.distanceKm });
+//           this.distanceAvailable = true;
+//         } else {
+//           this.segmentsSupplementaires[segmentIndex - 1].distance = res.distanceKm;
+//           this.segmentsSupplementaires[segmentIndex - 1].distanceId=res.id;
+//           this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = true;
+//           this.distanceAvailable = true;
+//           console.log("diiiiiiiiiist",this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable )
+//         }
+//       } else {
+//         if (segmentIndex === 0) {
+//           this.feuilleRouteForm.get('distance')?.reset();
+//           this.distanceAvailable = false;
+//         } else {
+//           this.segmentsSupplementaires[segmentIndex - 1].distance = null;
+//           this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
+//           this.distanceAvailable = false;
+//         }
+        
+//       }
+//       console.log("avaibe", this.distanceAvailable )
+//     },
+//     error: () => {
+//       if (segmentIndex === 0) {
+//         this.distanceAvailable = false;
+//       } else {
+//         this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
+//       }
+//     }
+//   });
+// }
+
 checkDistance3(departureId: string, arrivalId: string, segmentIndex: number): void {
   this.distanceService.getDistanceByFiliales(departureId, arrivalId).subscribe({
     next: (res) => {
       if (res && res.distanceKm) {
-        if (segmentIndex === 0) {
-          this.selectedDistanceId = res.id;
-          this.feuilleRouteForm.patchValue({ distance: res.distanceKm });
-          this.distanceAvailable = true;
-        } else {
-          this.segmentsSupplementaires[segmentIndex - 1].distance = res.distanceKm;
-          this.segmentsSupplementaires[segmentIndex - 1].distanceId=res.id;
-          this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = true;
-          this.distanceAvailable = true;
-          console.log("diiiiiiiiiist",this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable )
-        }
+        this.applyDistanceResult(res, segmentIndex);
       } else {
-        if (segmentIndex === 0) {
-          this.feuilleRouteForm.get('distance')?.reset();
-          this.distanceAvailable = false;
-        } else {
-          this.segmentsSupplementaires[segmentIndex - 1].distance = null;
-          this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
-          this.distanceAvailable = false;
-        }
-        
+        // Si pas trouvé, on essaie dans l’autre sens
+        this.distanceService.getDistanceByFiliales(arrivalId, departureId).subscribe({
+          next: (res2) => {
+            if (res2 && res2.distanceKm) {
+              this.applyDistanceResult(res2, segmentIndex);
+            } else {
+              this.resetDistance(segmentIndex);
+            }
+          },
+          error: () => this.resetDistance(segmentIndex)
+        });
       }
-      console.log("avaibe", this.distanceAvailable )
     },
     error: () => {
-      if (segmentIndex === 0) {
-        this.distanceAvailable = false;
-      } else {
-        this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
-      }
+      // En cas d'erreur initiale, on tente dans l'autre sens
+      this.distanceService.getDistanceByFiliales(arrivalId, departureId).subscribe({
+        next: (res2) => {
+          if (res2 && res2.distanceKm) {
+            this.applyDistanceResult(res2, segmentIndex);
+          } else {
+            this.resetDistance(segmentIndex);
+          }
+        },
+        error: () => this.resetDistance(segmentIndex)
+      });
     }
   });
 }
+
+private applyDistanceResult(res: any, segmentIndex: number): void {
+  if (segmentIndex === 0) {
+    this.selectedDistanceId = res.id;
+    this.feuilleRouteForm.patchValue({ distance: res.distanceKm });
+    this.distanceAvailable = true;
+  } else {
+    this.segmentsSupplementaires[segmentIndex - 1].distance = res.distanceKm;
+    this.segmentsSupplementaires[segmentIndex - 1].distanceId = res.id;
+    this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = true;
+    this.distanceAvailable = true;
+  }
+}
+
+private resetDistance(segmentIndex: number): void {
+  if (segmentIndex === 0) {
+    this.feuilleRouteForm.get('distance')?.reset();
+    this.distanceAvailable = false;
+  } else {
+    this.segmentsSupplementaires[segmentIndex - 1].distance = null;
+    this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
+    this.distanceAvailable = false;
+  }
+}
+
+
+
 
 // Ajoutez cette méthode pour ajouter des segments
 // ajouterSegment2(): void {
@@ -798,6 +860,25 @@ ajouterSegment2(): void {
 openAddDistanceDialog(segmentIndex: number): void {
   // Redirection vers le composant Distance avec les paramètres nécessaires
   this.router.navigate(['/Dist'])
+}
+
+getTotalDistance(): number {
+  let total = 0;
+  
+  // Ajouter la distance principale
+  const mainDistance = this.feuilleRouteForm.get('distance')?.value;
+  if (mainDistance) {
+    total += parseFloat(mainDistance);
+  }
+  
+  // Ajouter les distances des segments supplémentaires
+  this.segmentsSupplementaires.forEach(segment => {
+    if (segment.distance) {
+      total += parseFloat(segment.distance);
+    }
+  });
+  
+  return total;
 }
 
 }

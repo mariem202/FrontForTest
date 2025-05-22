@@ -180,6 +180,7 @@
   <!-- Étape 3 : Paiement -->
   <mat-step label="Paiement">
     <form [formGroup]="feuilleRouteForm">
+      
       <!-- Ajout de l'affichage des méthodes configurées -->
       <div class="methods-container" *ngIf="paymentMethods && paymentMethods.length > 0">
         <h3>Méthodes de paiement configurées :</h3>
@@ -192,58 +193,55 @@
           </mat-chip-listbox>
         </div>
       </div>
+      <!-- Distance totale -->
+      <div class="total-distance">
+        <mat-form-field appearance="fill">
+          <mat-label>Distance Totale</mat-label>
+          <input matInput type="number" [value]="getTotalDistance()" disabled>
+          <span matSuffix>km</span>
+        </mat-form-field>
+      </div>
       <div class="fields-container">
         <ng-container *ngIf="allPaymentFields.length > 0">
           <div *ngFor="let field of allPaymentFields" class="field-row">
-            <mat-form-field appearance="fill">
-              <mat-label>{{ field.label }}</mat-label>
-              <!-- Dans votre template (étape 3) -->
-              <div *ngIf="distanceAvailable && field.label === 'Distance'">
-
-                <input matInput type="number" formControlName="distance" [disabled]="true">
-                <span matSuffix>km</span>
-
-              </div>
-              <div *ngIf="field.label === 'Poids'">
-                <mat-form-field appearance="fill">
-                  <mat-label>Poids (kg)</mat-label>
+            <!-- Ne pas afficher le champ Distance -->
+            <ng-container *ngIf="field.label !== 'Distance'">
+              <mat-form-field appearance="fill">
+                <mat-label>{{ field.label }}</mat-label>
+      
+                <!-- Champ Poids -->
+                <div *ngIf="field.label === 'Poids'">
                   <input matInput type="number" formControlName="poids">
-                </mat-form-field>
-              </div>
-              <!-- Autres champs -->
-              <div *ngIf="field.label !== 'Poids' && field.label !== 'Article' && field.label !== 'Distance'">
-                <mat-form-field appearance="fill">
-                  <mat-label>{{ field.label }}</mat-label>
-
+                </div>
+      
+                <!-- Autres champs -->
+                <div *ngIf="field.label !== 'Poids' && field.label !== 'Article'">
                   <input *ngIf="field.type === 'number'" matInput type="number" formControlName="autreValueInt">
-
                   <input *ngIf="field.type === 'text'" matInput type="text" formControlName="autreValueString">
-                </mat-form-field>
-              </div>
-
-              <!-- Select pour les articles -->
-              <mat-select *ngIf="field.label === 'Article'" formControlName="articleId">
-                <mat-option *ngFor="let article of articles" [value]="article.id">
-                  {{ article.name }}
-                </mat-option>
-              </mat-select>
-
-            </mat-form-field>
-            <!-- Champ Distance avec gestion conditionnelle -->
+                </div>
+      
+                <!-- Select pour les articles -->
+                <mat-select *ngIf="field.label === 'Article'" formControlName="articleId">
+                  <mat-option *ngFor="let article of articles" [value]="article.id">
+                    {{ article.name }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </ng-container>
+      
+            <!-- Champ Nombre d'articles -->
             <div *ngIf="field.label === 'Article'">
               <mat-form-field appearance="fill" class="w-full">
-                <mat-label>Nombre d'article </mat-label>
+                <mat-label>Nombre d'article</mat-label>
                 <input matInput type="number" formControlName="nbArticle" required>
-
               </mat-form-field>
             </div>
           </div>
         </ng-container>
-
+      
         <div *ngIf="allPaymentFields.length === 0" class="no-fields">
           Aucun champ de paiement à afficher
-        </div>
-      </div>
+        </div></div>
 
       <!-- Afficher le détail des calculs -->
 
