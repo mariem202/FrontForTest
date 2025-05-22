@@ -12,6 +12,7 @@ import { FilialesService } from 'src/app/Services/filiales.service';
 })
 export class AddDistanceComponent {
   @Output() filialeChanged = new EventEmitter<{ from: string, to: string }>();
+  @Output() distanceAdded = new EventEmitter<void>();
 
   filialeForm: FormGroup;
     filiales: any[] = [];
@@ -76,6 +77,7 @@ constructor(
     next: () => {
       alert("Distance ajoutée avec succès !");
       this.filialeForm.reset();
+      this.distanceAdded.emit(); 
     },
     error: (err) => {
       console.error("Erreur détaillée:", err);

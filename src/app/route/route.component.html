@@ -52,7 +52,7 @@
         </mat-form-field>
       </div>
 
-      <div class="grid grid-cols-2 gap-4">
+      <!-- <div class="grid grid-cols-2 gap-4">
         <mat-form-field appearance="fill">
           <mat-label>Filiale départ</mat-label>
           <mat-select formControlName="filialeDepart" required>
@@ -72,6 +72,36 @@
         </mat-form-field>
       </div>
       <!-- Champ Distance avec gestion conditionnelle -->
+    <!--<div *ngIf="distanceAvailable; else distanceNotAvailable">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Distance (km)</mat-label>
+          <input matInput type="number" formControlName="distance" required [disabled]="true">
+          <span matSuffix>km</span>
+        </mat-form-field>
+      </div> -->
+      <!-- Votre formulaire existant -->
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Premier segment -->
+        <mat-form-field appearance="fill">
+          <mat-label>Filiale départ</mat-label>
+          <mat-select formControlName="filialeDepart" required>
+            <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+              {{ f.filialName }} - {{ f.entityCode }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      
+        <mat-form-field appearance="fill">
+          <mat-label>Filiale arrivée</mat-label>
+          <mat-select formControlName="filialeArrivee" required (selectionChange)="onFilialeChange2(0)">
+            <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+              {{ f.filialName }} - {{ f.entityCode }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      
+      <!-- Distance du premier segment -->
       <div *ngIf="distanceAvailable; else distanceNotAvailable">
         <mat-form-field appearance="fill" class="w-full">
           <mat-label>Distance (km)</mat-label>
@@ -79,23 +109,71 @@
           <span matSuffix>km</span>
         </mat-form-field>
       </div>
-
+      
       <ng-template #distanceNotAvailable>
         <div class="distance-message">
           <mat-icon>warning</mat-icon>
           <span>Cette distance n'est pas disponible. Veuillez l'ajouter.</span>
-          <button mat-raised-button color="primary" (click)="openAddDistanceDialog()">
+          <button mat-raised-button color="primary" (click)="openAddDistanceDialog(0)">
             <mat-icon>add</mat-icon> Ajouter Distance
           </button>
         </div>
       </ng-template>
+      
+      <!-- Bouton pour ajouter un nouveau segment -->
+      <button mat-button color="primary" (click)="ajouterSegment2()" class="mb-4">
+        <mat-icon>add</mat-icon> Ajouter une déstination
+      </button>
+      
+      <!-- Segments supplémentaires -->
+      <div *ngFor="let segment of segmentsSupplementaires; let i = index" class="segment-container">
+        <div class="grid grid-cols-2 gap-4">
+          <mat-form-field appearance="fill">
+            <mat-label>Étape {{i+1}} - Départ</mat-label>
+            <mat-select [(ngModel)]="segment.depart" [ngModelOptions]="{standalone: true}" required required [disabled]="i > 0">
+              <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+                {{ f.filialName }} - {{ f.entityCode }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+      
+          <mat-form-field appearance="fill">
+            <mat-label>Étape {{i+1}} - Arrivée</mat-label>
+            <mat-select [(ngModel)]="segment.arrivee" [ngModelOptions]="{standalone: true}" required
+              (selectionChange)="onFilialeChange2(i+1)">
+              <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+                {{ f.filialName }} - {{ f.entityCode }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      
+        <!-- Distance du segment supplémentaire -->
+        <div *ngIf="segment.distanceAvailable; else distanceNotAvailableSegment">
+          <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Distance (km)</mat-label>
+            <input matInput type="number" [(ngModel)]="segment.distance" [ngModelOptions]="{standalone: true}" required
+              [disabled]="true">
+            <span matSuffix>km</span>
+          </mat-form-field>
+        </div>
+      
+        <ng-template #distanceNotAvailableSegment>
+          <div class="distance-message">
+            <mat-icon>warning</mat-icon>
+            <span>Cette distance n'est pas disponible. Veuillez l'ajouter.</span>
+            <button mat-raised-button color="primary" (click)="openAddDistanceDialog(i+1)">
+              <mat-icon>add</mat-icon> Ajouter Distance
+            </button>
+          </div>
+        </ng-template></div>
 
       <div class="flex justify-between mt-4">
         <button mat-button (click)="prevStep()">Retour</button>
         <button mat-button color="primary" matStepperNext>Suivant</button>
       </div>
     </form>
-  </mat-step>
+  </mat-step> 
 
   <!-- Étape 3: À compléter selon vos besoins -->
 

@@ -54,6 +54,9 @@ distances:any []=[]
       }
     });
   }
+  handleDistanceAdded() {
+    this.loadDistances(); // Recharge la liste des distances
+  }
 
 
 }

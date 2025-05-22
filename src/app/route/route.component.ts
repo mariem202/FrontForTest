@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CategoriesService } from '../Services/categories.service';
@@ -16,6 +16,7 @@ import { FRouteService } from '../Services/froute.service';
 import { TarifService } from '../Services/tarif.service';
 import { PageEvent } from '@angular/material/paginator';
 import jsPDF from 'jspdf';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -34,8 +35,11 @@ currentStep = 1;
   transporteurs: any[] = [];
   voitures: any[] = [];
   filiales: any[] = [];
+  articles: any[] = [];
 
-  constructor(private fb: FormBuilder, private transportService: User8serviceService, private   articleService : ArticleService ,private feuilleRouteService: FRouteService,private voitureService: VoitureServiceService, private filialeService: FilialesService,private distanceService : DistanceService,public dialog: MatDialog,private paymentService : MethodeService, private tarifService:TarifService ) {
+  FRoutes: any[] = [];
+
+  constructor(private fb: FormBuilder,private router: Router, private transportService: User8serviceService, private   articleService : ArticleService ,private feuilleRouteService: FRouteService,private voitureService: VoitureServiceService, private filialeService: FilialesService,private distanceService : DistanceService,public dialog: MatDialog,private paymentService : MethodeService, private tarifService:TarifService ) {
     this.feuilleRouteForm = this.fb.group({
       // Étape 1
       transporteurId: ['', Validators.required],
@@ -47,6 +51,9 @@ currentStep = 1;
       filialeDepart: ['', Validators.required],
       filialeArrivee: ['', Validators.required],
       distance: ['', [Validators.required, Validators.min(1)]],
+     // trajetSegments: this.fb.array([this.creerSegment()]),
+     trajetSegments: this.fb.array([]),
+      distanceTotale: [0],
       
       // Étape 3 (à compléter)
        articleId: [null],
@@ -68,9 +75,7 @@ currentStep = 1;
     return article || 'Non spécifié';
   }
 
-  articles: any[] = [];
 
-  FRoutes: any[] = [];
 
 // Méthode pour charger les articles
 loadArticles(): void {
@@ -193,21 +198,8 @@ checkDistance(departureId: string, arrivalId: string): void {
 }
 
 
-openAddDistanceDialog(): void {
-  // // const dialogRef = this.dialog.open(DistanceComponent, {
-  // //   width: '500px',
-  // //   // data: {
-  // //   //   filialeDepart: this.feuilleRouteForm.get('filialeDepart')?.value,
-  // //   //   filialeArrivee: this.feuilleRouteForm.get('filialeArrivee')?.value
-  // //   // }
-  // // });
+openAddDistanceDialog2(): void {
 
-  // dialogRef.afterClosed().subscribe(result => {
-  //   if (result) {
-  //     // Recharge la distance après ajout
-  //    // this.checkDistance();
-  //   }
-  // });
 }
 // Méthode pour vérifier la distance
 checkDistance2(): void {
@@ -319,43 +311,8 @@ generateAllFormFields(): void {
 
     return validators;
   }
- // Ajoutez ces méthodes à votre composant
-// submitFR() {
-//   console.log("froute add")
-  
-//     // Récupération des valeurs brutes du formulaire
-//     const formValues = this.feuilleRouteForm.getRawValue();
-//     console.log("froute add2")
-//     // Construction de l'objet à envoyer
-//     const payload = {
-//       matriculeVoiture: formValues.voitureId,
-//       distanceId: this.selectedDistanceId, // À définir lors de la sélection de la distance
-//       // Champs de la 3ème étape
-//       ArticleId: formValues.articleId,
-//       nbArticle: formValues.nbArticle,
-//       poids: formValues.poids,
-//       autre: formValues.autre,
-//       autreValueInt: formValues.autreValueInt,
-//       autreValuestring: formValues.autreValueString,
-//       CoutTotal: this.calculateTotal() // Méthode à implémenter
-//     };
-//      console.log("FR",payload)
 
-//     // Suppression des champs null/undefined
-//     const cleanPayload = Object.fromEntries(
-//       Object.entries(payload).filter(([_, v]) => v != null)
-//     );
-
-//     this.feuilleRouteService.addFRoute(cleanPayload).subscribe({
-//       next: (response) => {
-//         console.log('Feuille de route créée:', response);
-//         //this.stepper.reset();
-//       },
-//       error: (err) => console.error('Erreur:', err)
-//     });
-  
-// }
-async submitFR() {
+/*async submitFR() {
    await this.calculateTotalCost(); 
   console.log('prix this.calculatedPrice',this.calculatedPrice)
   const formValue = this.feuilleRouteForm.getRawValue();
@@ -411,139 +368,81 @@ async submitFR() {
   //   paiement: this.currentTarifs,
   //   total: this.calculatedPrice
   // };
+}*/
+
+
+async submitFR() {
+  await this.calculateTotalCost(); 
+  console.log('prix this.calculatedPrice', this.calculatedPrice);
+  
+  const formValue = this.feuilleRouteForm.getRawValue();
+  
+  // Préparer le payload de base
+  const payload: any = {
+    MatriculeVoiture: formValue.voitureId,
+    CoutTotal: this.calculatedPrice,
+    distancesSegment: [] // Initialiser le tableau des segments
+  };
+
+  // Ajouter le segment principal (première étape)
+  if (this.selectedDistanceId) {
+    payload.distancesSegment.push({
+      distanceId: this.selectedDistanceId
+    });
+  }
+
+  // Ajouter les segments supplémentaires
+  this.segmentsSupplementaires.forEach(segment => {
+    if (segment.distanceId) { // Assurez-vous que segment.distanceId est défini dans votre composant
+      payload.distancesSegment.push({
+        distanceId: segment.distanceId
+      });
+    }
+  });
+
+  // Gestion des différents types de champs
+  this.allPaymentFields.forEach(field => {
+    const value = this.feuilleRouteForm.get(field.name)?.value;
+    
+    if (field.label === 'Poids') {
+      payload.poids = formValue.poids;
+    } 
+    else if (field.label === 'Article') {
+      payload.ArticleId = formValue.articleId;
+      payload.nbArticle = formValue.nbArticle;
+    }
+    else {
+      if (field.label !== 'Distance') {
+        payload.autre = field.label;
+        
+        if (field.type === 'number') {
+          payload.autreValueInt = formValue.autreValueInt;
+          payload.autreValuestring = null;
+        } else {
+          payload.autreValuestring = formValue.autreValueString;
+          payload.autreValueInt = null;
+        }
+      }
+    }
+  });
+
+  console.log("FR Payload:", payload);
+
+  this.feuilleRouteService.addFRoute(payload).subscribe({
+    next: (res) => {
+      console.log('Succès', res);
+      this.generateFacture();
+    },
+    error: (err) => console.error('Erreur', err)
+  });
 }
 
-
-// private calculateTotal(): number {
-//   const formValues = this.feuilleRouteForm.getRawValue();
-//   let total = 0;
-  
-//   // Calcul basé sur la distance
-//   if (formValues.distance) {
-//     total += formValues.distance * 100; // Exemple: 100 par km
-//   }
-  
-//   // Calcul basé sur les articles
-//   if (formValues.articleId && formValues.nbArticle) {
-//     total += formValues.nbArticle * 50; // Exemple: 50 par article
-//   }
-  
-//   // Calcul basé sur le poids
-//   if (formValues.poids) {
-//     total += formValues.poids * 20; // Exemple: 20 par kg
-//   }
-  
-//   return total;
-// }
-
-// Ajoutez cette propriété pour stocker les tarifs
-// currentTarifs: {[methodId: string]: any} = {};
-
-// Méthode pour calculer le coût total
-// calculateTotalCost(): void {
-//   const distance = this.feuilleRouteForm.get('distance').value;
-//   const nbArticles = this.feuilleRouteForm.get('nbArticle').value || 1;
-//   const poids = this.feuilleRouteForm.get('poids').value || 1;
-//   const autreInt = this.feuilleRouteForm.get('autreValueInt') || 1;
-  
-//   if (!distance || this.paymentMethods.length === 0) {
-//     this.calculatedPrice = null;
-//     return;
-//   }
-
-//   let totalCost = 0;
-//   let pendingRequests = this.paymentMethods.length;
-
-//   this.paymentMethods.forEach(method => {
-//     this.tarifService.getAllTarifsParmethode(method.id, distance).subscribe({
-//       next: (tarifs) => {
-//         const applicableTarif = tarifs.find(t => 
-//           distance >= t.minValue && distance <= t.maxValue
-//         );
-
-//         if (applicableTarif) {
-//           // Stocker le tarif pour affichage
-//           this.currentTarifs[method.id] = applicableTarif;
-          
-//           // Calcul selon le critère
-//           let methodCost = applicableTarif.price;
-          
-//           if (applicableTarif.criterionType === 'Article') {
-//             methodCost *= nbArticles;
-//           } 
-//           else if (applicableTarif.criterionType === 'Poids') {
-//             methodCost *= poids;
-//           }
-//           else if (applicableTarif.criterionType === 'Distance') {
-//             methodCost = methodCost;
-//           }
-//           else
-//           {
-//             methodCost *= autreInt
-//           }
-//           // Pour 'Distance' et autres, on garde le prix direct
-          
-//           totalCost += methodCost;
-//         }
-
-//         pendingRequests--;
-//         if (pendingRequests === 0) {
-//           this.calculatedPrice = totalCost;
-//           this.feuilleRouteForm.patchValue({
-//             prix: totalCost
-//           });
-//         }
-//       },
-//       error: (err) => {
-//         console.error(`Erreur tarif méthode ${method.name}`, err);
-//         pendingRequests--;
-//       }
-//     });
-//   });
-// }
 
 // Ajoutez ces propriétés dans votre classe component
 currentTarifs: {[methodId: string]: any} = {};
 calculatedPrice: number | null = null;
 allTarifs: Tarif[] = [];
-// calculateTotalCost(): void {
-//   // Récupération des valeurs avec vérification de null
-//   const distance = this.feuilleRouteForm.get('distance')?.value;
-//   const nbArticles = this.feuilleRouteForm.get('nbArticle')?.value || 1;
-//   const poids = this.feuilleRouteForm.get('poids')?.value || 1;
-//   const autreInt = this.feuilleRouteForm.get('autreValueInt')?.value || 1;
-  
-//   // Vérification des valeurs requises
-//   if (!distance || this.paymentMethods?.length === 0) {
-//     this.calculatedPrice = null;
-//     return;
-//   }
 
-//   let totalCost = 0;
-
-//   this.paymentMethods.forEach(method => {
-//   console.log("methodId", method.paymentMethodId, "distance", distance);
-  
-//   this.tarifService.getAllTarifsParmethode(method.paymentMethodId, distance).subscribe({
-//     next: (tarifs) => {
-//       // Exemple : stocker les tarifs dans une map par methodId
-//       this.currentTarifs[method.paymentMethodId] = tarifs;
-//       console.log("Tarifs reçus du backend pour", method.paymentMethodId, tarifs); 
-//       // Ou bien concaténer dans un tableau général
-//       // this.allTarifs.push(...tarifs);
-      
-//       console.log(`Tarifs pour la méthode ${method.paymentMethodId}:`, tarifs);
-//     },
-//     error: (err) => {
-//       console.error(`Erreur lors de la récupération des tarifs pour la méthode ${method.paymentMethodId}`, err);
-//     }
-//   });
-// });
-
-// }
-
-
-// Dans votre composant
 async calculateTotalCost(): Promise<void> {
   return new Promise<void>((resolvePromise) => {  // Renommez le paramètre
     const distance = this.feuilleRouteForm.get('distance')?.value;
@@ -556,29 +455,7 @@ async calculateTotalCost(): Promise<void> {
       resolvePromise();  // Utilisez le nouveau nom
       return;
     }
-  //   //structurer les données pour facturer 
-  //    const factureData: FactureData = {
-  //   transporteur: {
-  //     id: this.feuilleRouteForm.value.transporteurId,
-  //     name: this.transporteurs.find(t => t.id === this.feuilleRouteForm.value.transporteurId)?.name || ''
-  //   },
-  //   vehicule: {
-  //     matricule: this.feuilleRouteForm.value.voitureId,
-  //     marque: this.voitures.find(v => v.matricule === this.feuilleRouteForm.value.voitureId)?.marque || '',
-  //     modele: this.voitures.find(v => v.matricule === this.feuilleRouteForm.value.voitureId)?.modele || ''
-  //   },
-  //   trajet: {
-  //     depart: this.filiales.find(f => f.filialeid === this.feuilleRouteForm.value.filialeDepart)?.filialName || '',
-  //     arrivee: this.filiales.find(f => f.filialeid === this.feuilleRouteForm.value.filialeArrivee)?.filialName || '',
-  //     distance: this.feuilleRouteForm.value.distance,
-  //     dateDepart: new Date()
-  //   },
-  //   paiement: {
-  //     methodes: this.paymentMethods,
-  //     detailsCalcul: this.prepareCalculationDetails(),
-  //     total: this.calculatedPrice
-  //   }
-  // };
+
 
     let totalCost = 0;
     let methodsProcessed = 0;
@@ -675,11 +552,7 @@ loadFeuillesRoute() {
   });
 }
 
-// Méthodes de filtrage
-// filterByDate(date: Date) {
-//   this.currentFilters.date = date;
-//   this.applyFilters();
-// }
+
 
 filterByTransporteur(id: string) {
   this.currentFilters.transporteurId = id;
@@ -719,35 +592,7 @@ viewDetails(id: string) {
   // Implémentez la navigation ou l'affichage des détails
 }
 
-// getRecapitulatif() {
-//   const formValue = this.feuilleRouteForm.value;
 
-//   const selectedTransporteur = this.transporteurs.find(t => t.id === formValue.transporteurId);
-//   const selectedVoiture = this.voitures.find(v => v.matricule === formValue.voitureId);
-//   const selectedFilialeDepart = this.filiales.find(f => f.filialeid === formValue.filialeDepart);
-//   const selectedFilialeArrivee = this.filiales.find(f => f.filialeid === formValue.filialeArrivee);
-//   const selectedArticle = this.articles.find(a => a.id === formValue.articleId);
-
-//   const recap = {
-//     transporteurNom: selectedTransporteur?.name || 'N/A',
-//     voitureMatricule: selectedVoiture?.matriculeCar || 'N/A',
-//     voitureModele: selectedVoiture?.modele || 'N/A',
-//     filialeDepart: selectedFilialeDepart ? `${selectedFilialeDepart.filialName} - ${selectedFilialeDepart.entityCode}` : 'N/A',
-//     filialeArrivee: selectedFilialeArrivee ? `${selectedFilialeArrivee.filialName} - ${selectedFilialeArrivee.entityCode}` : 'N/A',
-//     distance: formValue.distance,
-//     poids: formValue.poids,
-//     article: selectedArticle?.name || '',
-//     nbArticle: formValue.nbArticle,
-//     autreInt: formValue.autreValueInt,
-//     autreString: formValue.autreValueString,
-//     total: this.calculatedPrice,
-//     details: this.currentTarifs
-//   };
-
-//   console.table(recap); // Affichage console
-
-//   return recap;
-// }
 
 showFacture: boolean = false;
 
@@ -798,9 +643,165 @@ downloadPDF(): void {
   //   callback: (pdf) => {
   //     pdf.save(`facture-${this.factureNumber}.pdf`);
   //   }
-  // });
+  //
+  // 
+  //  });
+
+ 
 }
+// segments: any[] = [];
+// distances: number[] = [];
+// distanceTotale = 0;
+
+// ajouterSegment(): void {
+//   this.segments.push({
+//     depart: '',
+//     arrivee: ''
+//   });
+// }
+// calculerDistance(index: number): void {
+//   let departId, arriveeId;
+
+//   if (index === 0) {
+//     // Premier segment (formulaire principal)
+//     departId = this.feuilleRouteForm.get('filialeDepart')?.value;
+//     arriveeId = this.feuilleRouteForm.get('filialeArrivee')?.value;
+//   } else {
+//     // Segments supplémentaires
+//     departId = this.segments[index-1].depart;
+//     arriveeId = this.segments[index-1].arrivee;
+//   }
+
+//   if (departId && arriveeId) {
+//     this.distanceService.getDistanceByFiliales(departId, arriveeId).subscribe({
+//       next: (distance) => {
+//         this.distances[index] = distance;
+//         this.calculerDistanceTotale();
+//       },
+//       error: () => {
+//        // this.openAddDistanceDialog(index);
+//       }
+//     });
+//   }
+// }
+
+// calculerDistanceTotale(): void {
+//   this.distanceTotale = this.distances.reduce((total, distance) => total + (distance || 0), 0);
+// }
+
+// Ajoutez cette propriété à votre composant
+segmentsSupplementaires: any[] = [];
+
+// Modifiez votre méthode onFilialeChange
+onFilialeChange2(segmentIndex: number): void {
+  let departureId, arrivalId;
+ 
+
+  if (segmentIndex === 0) {
+    // Premier segment (formulaire principal)
+    departureId = this.feuilleRouteForm.get('filialeDepart')?.value;
+    arrivalId = this.feuilleRouteForm.get('filialeArrivee')?.value;
+  } else {
+    // Segments supplémentaires
+    const segment = this.segmentsSupplementaires[segmentIndex - 1];
+    departureId = segment.depart;
+    arrivalId = segment.arrivee;
+  }
+
+
+  if (departureId && arrivalId) {
+    this.checkDistance3(departureId, arrivalId, segmentIndex);
+  }
 }
+
+// Adaptez votre méthode checkDistance
+checkDistance3(departureId: string, arrivalId: string, segmentIndex: number): void {
+  this.distanceService.getDistanceByFiliales(departureId, arrivalId).subscribe({
+    next: (res) => {
+      if (res && res.distanceKm) {
+        if (segmentIndex === 0) {
+          this.selectedDistanceId = res.id;
+          this.feuilleRouteForm.patchValue({ distance: res.distanceKm });
+          this.distanceAvailable = true;
+        } else {
+          this.segmentsSupplementaires[segmentIndex - 1].distance = res.distanceKm;
+          this.segmentsSupplementaires[segmentIndex - 1].distanceId=res.id;
+          this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = true;
+          this.distanceAvailable = true;
+          console.log("diiiiiiiiiist",this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable )
+        }
+      } else {
+        if (segmentIndex === 0) {
+          this.feuilleRouteForm.get('distance')?.reset();
+          this.distanceAvailable = false;
+        } else {
+          this.segmentsSupplementaires[segmentIndex - 1].distance = null;
+          this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
+          this.distanceAvailable = false;
+        }
+        
+      }
+      console.log("avaibe", this.distanceAvailable )
+    },
+    error: () => {
+      if (segmentIndex === 0) {
+        this.distanceAvailable = false;
+      } else {
+        this.segmentsSupplementaires[segmentIndex - 1].distanceAvailable = false;
+      }
+    }
+  });
+}
+
+// Ajoutez cette méthode pour ajouter des segments
+// ajouterSegment2(): void {
+//     // Récupérer la dernière filiale d'arrivée
+//   this.segmentsSupplementaires.push({
+//     depart: '',
+//     arrivee: '',
+//     distance: null,
+//     distanceAvailable: true
+//   });
+// }
+ajouterSegment2(): void {
+  // Récupérer la dernière filiale d'arrivée
+  let derniereArrivee: string;
+
+  if (this.segmentsSupplementaires.length === 0) {
+    // Si c'est le premier segment supplémentaire, prendre l'arrivée du formulaire principal
+    derniereArrivee = this.feuilleRouteForm.get('filialeArrivee')?.value;
+  } else {
+    // Sinon prendre l'arrivée du dernier segment supplémentaire
+    derniereArrivee = this.segmentsSupplementaires[this.segmentsSupplementaires.length - 1].arrivee;
+  }
+
+  // Vérifier qu'il y a bien une filiale d'arrivée
+  if (!derniereArrivee) {
+    // this.snackBar.open('Veuillez d\'abord sélectionner la filiale d\'arrivée du segment précédent', 'OK', {
+    //   duration: 3000
+    // });
+    return;
+  }
+
+  // Ajouter le nouveau segment avec la filiale de départ pré-remplie
+  this.segmentsSupplementaires.push({
+    depart: derniereArrivee,
+    arrivee: '',
+    distance: null,
+    distanceAvailable: true,
+    distanceId:''
+
+  });
+}
+
+// Adaptez votre méthode openAddDistanceDialog
+openAddDistanceDialog(segmentIndex: number): void {
+  // Redirection vers le composant Distance avec les paramètres nécessaires
+  this.router.navigate(['/Dist'])
+}
+
+}
+
 
 interface PaymentMethod {
   id: string;

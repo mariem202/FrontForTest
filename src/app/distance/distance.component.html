@@ -12,7 +12,7 @@
   <!-- column -->
   <div class="col-lg-4 col-sm-12">
     <!-- <app-our-visiter></app-our-visiter> -->
-    <app-add-distance #addDistanceForm (filialeChanged)="handleFilialeChange($event)"></app-add-distance>
+    <app-add-distance #addDistanceForm (filialeChanged)="handleFilialeChange($event)" (distanceAdded)="handleDistanceAdded()" ></app-add-distance>
   </div>
   <!-- column -->
 </div>
