@@ -15,6 +15,6 @@ export class FRouteService {
           return this.http.get<any[]>(`${this.api}/GetAllFeuilleRoute`);
         }
         addFRoute(Voiture: any): Observable<any> {
-        return this.http.post(`${this.api}`, Voiture,{ responseType: 'text' });
+        return this.http.post(`${this.api}/Create`, Voiture,{ responseType: 'text' });
       }
 }

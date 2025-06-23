@@ -1,0 +1,129 @@
+<form class="regular-command-form">
+    <mat-stepper linear #stepper>
+        <!-- Étape 1: Configuration -->
+        <mat-step [stepControl]="firstFormGroup">
+            <form [formGroup]="firstFormGroup">
+                <ng-template matStepLabel>Configuration</ng-template>
+
+                <h2>Planification</h2>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Fréquence</mat-label>
+                    <mat-select formControlName="frequence">
+                        <mat-option value="quotidien">Quotidienne</mat-option>
+                        <mat-option value="hebdomadaire">Hebdomadaire</mat-option>
+                        <mat-option value="mensuel">Mensuelle</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <div *ngIf="frequenceValue === 'hebdomadaire'" class="days-selection">
+                    <h4>Jours de livraison</h4>
+                    <mat-selection-list formControlName="joursLivraison">
+                        <mat-list-option value="1">Lundi</mat-list-option>
+                        <mat-list-option value="2">Mardi</mat-list-option>
+                        <mat-list-option value="3">Mercredi</mat-list-option>
+                        <mat-list-option value="4">Jeudi</mat-list-option>
+                        <mat-list-option value="5">Vendredi</mat-list-option>
+                    </mat-selection-list>
+                </div>
+
+                <h4>Distances</h4>
+                <mat-selection-list formControlName="selectedDistances">
+                    <mat-list-option *ngFor="let distance of mockDistances" [value]="distance.id">
+                        {{distance.name}} - {{distance.description}}
+                    </mat-list-option>
+                </mat-selection-list>
+
+                <div class="stepper-actions">
+                    <button mat-button matStepperNext>Suivant</button>
+                </div>
+            </form>
+        </mat-step>
+
+        <!-- Étape 2: Article -->
+        <!-- Étape 2: Article/Poids -->
+        <mat-step [stepControl]="secondFormGroup">
+            <form [formGroup]="secondFormGroup">
+                <ng-template matStepLabel>Contenu</ng-template>
+                <h2>Contenu de la commande</h2>
+        
+                <mat-radio-group formControlName="commandType" class="command-type-radio">
+                    <mat-radio-button value="article">Article</mat-radio-button>
+                    <mat-radio-button value="poids">Poids</mat-radio-button>
+                </mat-radio-group>
+        
+                <!-- Option Article -->
+                <div *ngIf="secondFormGroup.get('commandType')?.value === 'article'" class="option-section">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Article</mat-label>
+                        <mat-select formControlName="selectedArticle">
+                            <mat-option *ngFor="let article of articles" [value]="article.id">
+                                {{article.name}}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="secondFormGroup.get('selectedArticle')?.invalid">
+                            Veuillez sélectionner un article
+                        </mat-error>
+                    </mat-form-field>
+        
+                    <mat-form-field appearance="fill">
+                        <mat-label>Quantité</mat-label>
+                        <input matInput type="number" formControlName="articleQuantity" min="1">
+                        <mat-error *ngIf="secondFormGroup.get('articleQuantity')?.invalid">
+                            Quantité invalide (min 1)
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+        
+                <!-- Option Poids -->
+                <div *ngIf="secondFormGroup.get('commandType')?.value === 'poids'" class="option-section">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Poids (kg)</mat-label>
+                        <input matInput type="number" formControlName="poids" min="0.1" step="0.1">
+                        <span matSuffix>kg</span>
+                        <mat-error *ngIf="secondFormGroup.get('poids')?.invalid">
+                            Poids invalide (min 0.1 kg)
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+        
+                <div class="stepper-actions">
+                    <button mat-button matStepperPrevious>Retour</button>
+                    <button mat-button matStepperNext [disabled]="secondFormGroup.invalid">Suivant</button>
+                </div>
+            </form>
+            </mat-step>
+
+        <!-- Étape 3: Validation -->
+        <mat-step>
+            <ng-template matStepLabel>Validation</ng-template>
+            <h2>Récapitulatif</h2>
+
+            <div class="summary">
+                <h3>Type: <span>Commande Cotidienne</span></h3>
+                <h3>Fréquence: <span>{{frequenceValue}}</span></h3>
+
+                <div *ngIf="frequenceValue === 'hebdomadaire'">
+                    <h3>Jours: <span>{{getSelectedDays()}}</span></h3>
+                </div>
+
+                <h3>Distances sélectionnées:</h3>
+                <ul>
+                    <li *ngFor="let distanceId of firstFormGroup.get('selectedDistances')?.value">
+                        {{ getDistanceName(distanceId) }}
+                    </li>
+                </ul>
+
+                <h3>Article sélectionné:</h3>
+                <p>{{ getArticleName(secondFormGroup.get('selectedArticle')?.value) }}</p>
+            </div>
+
+            <div class="actions">
+                <button mat-button matStepperPrevious>Retour</button>
+                <button mat-raised-button color="primary" (click)="submitCommand()">
+                    <mat-icon>check</mat-icon> Valider la commande
+                </button>
+            </div>
+        </mat-step>
+    </mat-stepper>
+    </form>

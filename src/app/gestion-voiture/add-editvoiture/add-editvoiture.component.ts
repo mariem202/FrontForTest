@@ -84,7 +84,7 @@ export class AddEditvoitureComponent {
   }
 
   loadTransporteurs() {
-  this.transporteurService.getusers().subscribe({
+  this.transporteurService.getlocalusers().subscribe({
     next: res => {
       console.log('Transporteurs chargés :', res); // 👈 Ajoute ça pour voir la réponse
       this.transporteurs = res;

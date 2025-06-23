@@ -1,0 +1,29 @@
+<!-- commandes.component.html -->
+<div class="command-container">
+    <h1>Nouvelle Commande</h1>
+
+    <!-- Sélection du type de commande -->
+    <div class="command-type-selector">
+        <mat-card (click)="selectCommandType('cotidienne')" [class.selected]="selectedType === 'cotidienne'">
+            <mat-icon>event_repeat</mat-icon>
+            <h3>Commande Cotidienne</h3>
+            <p>Planification régulière</p>
+        </mat-card>
+
+        <mat-card (click)="selectCommandType('jour-meme')" [class.selected]="selectedType === 'jour-meme'"
+            class="urgent">
+            <mat-icon>flash_on</mat-icon>
+            <h3>Commande Jour-même</h3>
+            <p>Besoin urgent pour aujourd'hui</p>
+        </mat-card>
+    </div>
+
+    <!-- Formulaire selon le type sélectionné -->
+    <div *ngIf="selectedType === 'cotidienne'">
+        <app-commande-cotidienne></app-commande-cotidienne>
+    </div>
+
+    <div *ngIf="selectedType === 'jour-meme'">
+        <app-commande-jour-meme></app-commande-jour-meme>
+    </div>
+    </div>

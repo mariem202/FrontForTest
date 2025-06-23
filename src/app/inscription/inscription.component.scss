@@ -1,0 +1,267 @@
+/* Styles généraux */
+.register-page {
+    display: flex;
+    height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Section image */
+.register-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    position: relative;
+    color: white;
+    overflow: hidden;
+}
+
+.register-image img.illustration {
+    max-width: 70%;
+    height: auto;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.register-image:hover img.illustration {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    max-width: 400px;
+}
+
+.image-overlay h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.image-overlay p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Section formulaire */
+.register-form {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register-card:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.register-header .logo {
+    height: 50px;
+    margin-bottom: 1rem;
+}
+
+.register-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.register-subtitle {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* Champs de formulaire */
+.mat-form-field {
+    width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+    color: rgba(0, 0, 0, 0.1);
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: #1976d2;
+}
+
+.mat-input-element {
+    caret-color: #1976d2;
+}
+
+/* Options de rôle */
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Bouton */
+.register-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+/* Pied de page */
+.register-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.login-link {
+    color: #1976d2;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-link:hover {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+.terms {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+.terms a {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+/* Indicateur de force mot de passe */
+.password-strength {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.password-strength span {
+    font-weight: 500;
+}
+
+.password-strength .weak {
+    color: #e74c3c;
+}
+
+.password-strength .medium {
+    color: #f39c12;
+}
+
+.password-strength .strong {
+    color: #2ecc71;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mat-error {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .register-page {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .register-image {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .image-overlay {
+        position: static;
+        max-width: 100%;
+        margin-top: 1rem;
+    }
+
+    .register-form {
+        padding: 2rem 1rem;
+    }
+
+    .register-card {
+        padding: 1.5rem;
+    }
+}
+.password-fields-container {
+    display: flex;
+    gap: 16px;
+    /* Espace entre les deux champs */
+    width: 100%;
+}
+
+.password-field {
+    flex: 1;
+    /* Les champs prennent chacun la moitié de l'espace */
+    min-width: 0;
+    /* Empêche le débordement */
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 600px) {
+    .password-fields-container {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .password-field {
+        width: 100%;
+    } }

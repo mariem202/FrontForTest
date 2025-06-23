@@ -18,7 +18,9 @@ const MENUITEMS = [
   { state: 'Articles', type: 'link', name: 'Articles', icon: 'view_list' },
   { state: 'Filds', type: 'link', name: 'Filds', icon: 'view_list' },
   { state: 'Facturation', type: 'link', name: 'Facturation', icon: 'view_list' },
-    { state: 'Tarif', type: 'link', name: 'Tarif', icon: 'view_list' },
+  { state: 'Tarif', type: 'link', name: 'Tarif', icon: 'view_list' },
+  { state: 'Order', type: 'link', name: 'Filiale.Order', icon: 'view_list' },
+  { state: 'TRFR', type: 'link', name: 'Transportor.FR', icon: 'view_list' }
 
   // { state: 'button', type: 'link', name: 'Buttons', icon: 'crop_7_5' },
   // { state: 'grid', type: 'link', name: 'Grid List', icon: 'view_comfy' },

@@ -1,0 +1,46 @@
+<mat-dialog-content>
+  <h2>Validation de feuille de route</h2>
+
+  <div class="validation-grid">
+    <!-- Section Informations -->
+    <div class="info-section">
+      <h3>Informations</h3>
+      <p><strong>Matricule:</strong> {{data.matriculeCar}}</p>
+      <p><strong>Transporteur:</strong> {{data.transporteurName}}</p>
+      <p><strong>Date:</strong> {{data.dateCeation | date:'fullDate'}}</p>
+    </div>
+    <!-- Section Distances -->
+    <div class="distance-section">
+      <h3>Parcours</h3>
+      <div *ngFor="let distance of data.distances; let i = index">
+        <p><strong>Segment {{i+1}}:</strong></p>
+        <p>De <strong>{{distance.filialNamedepart}}</strong> à <strong>{{distance.filialNameArrive}}</strong></p>
+        <p>Distance: {{distance.distanceKm | number:'1.2-2'}} Km</p>
+        <mat-divider *ngIf="i < data.distances.length - 1"></mat-divider>
+      </div>
+      <p><strong>Distance totale:</strong> {{data.distanceTotal | number:'1.2-2'}} Km</p>
+    </div>
+    <!-- Section Carte -->
+    <!-- <div class="map-section">
+      <h3>Parcours sur carte</h3>
+      <div leaflet style="height: 300px; width: 100%;" [leafletOptions]="mapOptions" [leafletLayers]="mapLayers"
+        (leafletMapReady)="onMapReady($event)">
+      </div>
+    </div> -->
+
+    <!-- Section Paiement -->
+    <div class="payment-section">
+      <h3>Détails financiers</h3>
+      <p><strong>Montant total:</strong> {{data.coutTotal | currency:'DT ':'symbol':'1.2-2'}}</p>
+      <p><strong>Articles transportés:</strong> {{data.nbArticle}}</p>
+      <p><strong>Poids total:</strong> {{data.poids}} kg</p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Annuler</button>
+  <button mat-raised-button color="primary" (click)="validate()" [disabled]="data.validation">
+    {{data.validation ? 'Déjà validé' : 'Valider'}}
+  </button>
+</mat-dialog-actions>

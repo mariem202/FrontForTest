@@ -1,48 +1,45 @@
-<head>
-    <!-- Bootstrap CSS -->
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-avatar">
+        <mat-icon class="avatar-icon">account_circle</mat-icon>
+      </div>
 
-    <!-- FontAwesome CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+      <h2 class="login-title">Sign In</h2>
 
-    <!-- MDB UI Kit CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.10.2/mdb.min.css" rel="stylesheet">
-</head>
+      <mat-form-field appearance="outline" class="login-input" floatLabel="auto">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput formControlName="email" placeholder="Enter your email">
+      </mat-form-field>
 
-<body>
-    <!-- Votre contenu HTML ici -->
-    <section class="vh-100">
-        <div class="container-fluid h-custom">
-            <div class="row d-flex justify-content-center align-items-center h-100">
-                <div class="col-md-9 col-lg-6 col-xl-5">
-                    <img src="../../assets/images/data-rafiki.png" class="img-fluid" alt="Sample image">
-                </div>
-                <div class="wrapper">
-                    <div class="logo">
-                        <img src="../../assets/images/image.png"
-                            alt="">
-                    </div>
-                    <div class="text-center mt-4 name">
-                        Se Connecter
-                    </div>
-                    <form class="p-3 mt-3" (ngSubmit)="login()">
-                        <div class="form-field d-flex align-items-center">
-                            <span class="far fa-user"></span>
-                            <input type="text" name="username" [(ngModel)]="username" id="username"
-                                placeholder="Username">
-                        </div>
-                        <div class="form-field d-flex align-items-center">
-                            <span class="fas fa-key"></span>
-                            <input type="password" name="password" [(ngModel)]="password" id="pwd"
-                                placeholder="Password">
-                        </div>
-                        <button class="btn mt-3" type="submit">Login</button>
-                    </form>
-                </div>
-            </div>
+      <mat-form-field appearance="outline" class="login-input" floatLabel="auto">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password"
+          placeholder="Enter your password">
+        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()"
+          [attr.aria-label]="'Toggle password visibility'">
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" class="login-button" type="submit">
+        <mat-icon>login</mat-icon>&nbsp;&nbsp;Se connecter
+      </button>
+
+      <div class="login-links">
+        <div class="create-account-inline">
+          <span>Vous n'avez pas de compte ?</span>
+          <a href="#">
+            <span>Créer un compte</span>
+          </a>
         </div>
-    </section>
-
-    <!-- MDB UI Kit JS -->
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.10.2/mdb.min.js"></script>
-</body>
+        <a href="#" class="login-link">
+          <mat-icon>lock_open</mat-icon>
+          <span>Mot de passe oublié ?</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</form>

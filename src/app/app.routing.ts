@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { FullComponent } from './layouts/full/full.component';
-import { LoginComponent } from './login/login.component';
+import { AuthComponent } from './auth/auth.component';
 import { GestionVoitureComponent } from './gestion-voiture/gestion-voiture.component';
 import { GestionCategoriesComponent } from './gestion-categories/gestion-categories.component';
 import { ActiverFilialComponent } from './activer-filial/activer-filial.component';
@@ -12,6 +12,9 @@ import { ArticleComponent } from './article/article.component';
 import { FildsComponent } from './filds/filds.component';
 import { MethodComponent } from './method/method.component';
 import { TarifComponent } from './tarif/tarif.component';
+import { FilialeCommandeComponent } from './filiale-commande/filiale-commande.component';
+import { FRTransporterComponent } from './frtransporter/frtransporter.component';
+import { InscriptionComponent } from './inscription/inscription.component';
 
 export const AppRoutes: Routes = [
   {
@@ -73,12 +76,22 @@ export const AppRoutes: Routes = [
       {
         path: 'Categories',
         component: GestionCategoriesComponent // Ajoutez cette ligne pour la route Users
-      }
+      },
+      {
+        path: 'Order',
+        component: FilialeCommandeComponent // Ajoutez cette ligne pour la route Users
+      },{
+        path: 'TRFR',
+        component: FRTransporterComponent // Ajoutez cette ligne pour la route Users
+      },
     ]
   },
   {
-    path: 'login',
-    component: LoginComponent // Ajoutez cette ligne pour le chemin de connexion
+    path: 'auth',
+    component: AuthComponent // Ajoutez cette ligne pour le chemin de connexion
+  },{
+    path: 'inscription',
+    component: InscriptionComponent // Ajoutez cette ligne pour le chemin de connexion
   },
 
 ];

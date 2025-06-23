@@ -1,0 +1,20 @@
+.full-width {
+    width: 100%;
+}
+
+.summary {
+    ul {
+        padding-left: 20px;
+
+        li {
+            margin-bottom: 5px;
+        }
+    }
+}
+
+.stepper-actions,
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px; }

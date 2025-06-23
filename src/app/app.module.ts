@@ -54,6 +54,27 @@ import { ConfigComponent } from './gestion-voiture/config/config.component';
 import { FactureComponent } from './route/facture/facture.component';
 import { VoituresTransporteurComponent } from './transporteur/voitures-transporteur/voitures-transporteur.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { FilialeCommandeComponent } from './filiale-commande/filiale-commande.component';
+import { CommandeCotidienneComponent } from './filiale-commande/commande-cotidienne/commande-cotidienne.component';
+import { CommandeJourMemeComponent } from './filiale-commande/commande-jour-meme/commande-jour-meme.component';
+import { FRTransporterComponent } from './frtransporter/frtransporter.component';
+import { ValidationPopupComponent } from './route/validation-popup/validation-popup.component';
+import { InscriptionComponent } from './inscription/inscription.component';
+import { AuthComponent } from './auth/auth.component';
+import { RegisterComponent } from './auth/register/register.component';
+
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatListModule } from '@angular/material/list';
+import { MatCardModule } from '@angular/material/card';
+import { MatSortModule } from '@angular/material/sort';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 @NgModule({
   declarations: [
@@ -92,7 +113,15 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     AddEditTarifComponent,
     ConfigComponent,
     FactureComponent,
-    VoituresTransporteurComponent
+    VoituresTransporteurComponent,
+    FilialeCommandeComponent,
+    CommandeCotidienneComponent,
+    CommandeJourMemeComponent,
+    FRTransporterComponent,
+    ValidationPopupComponent,
+    InscriptionComponent,
+    AuthComponent,
+    RegisterComponent
     //PostChequeComponent,
     //PosteffetComponent,
     
@@ -104,6 +133,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatSnackBarModule,
     ReactiveFormsModule,
     FormsModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     HttpClientModule,
     SharedModule,
     RouterModule.forRoot(AppRoutes),

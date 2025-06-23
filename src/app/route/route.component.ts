@@ -1,15 +1,11 @@
 import { Component } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { DomSanitizer } from '@angular/platform-browser';
-import { CategoriesService } from '../Services/categories.service';
 import { VoitureServiceService } from '../Services/voiture-service.service';
 import { FilialesService } from '../Services/filiales.service';
 import { DistanceService } from '../Services/distance.service';
 import { User8serviceService } from '../Services/user8service.service';
 import { DistanceComponent } from '../distance/distance.component';
 import { MatDialog } from '@angular/material/dialog';
-import { MethodComponent } from '../method/method.component';
 import { MethodeService } from '../Services/methode.service';
 import { ArticleService } from '../Services/article.service';
 import { FRouteService } from '../Services/froute.service';
@@ -17,6 +13,8 @@ import { TarifService } from '../Services/tarif.service';
 import { PageEvent } from '@angular/material/paginator';
 import jsPDF from 'jspdf';
 import { Router } from '@angular/router';
+import { MatTableDataSource } from '@angular/material/table';
+import { ValidationPopupComponent } from './validation-popup/validation-popup.component';
 
 
 @Component({
@@ -28,8 +26,8 @@ import { Router } from '@angular/router';
 
 export class RouteComponent {
  //displayedColumns: string[] = ['matricule','distance' , 'article', 'cout', 'actions'];
- displayedColumns: string[] = ['matricule','distance' , 'article','nbArticle','poids','critere', 'cout', 'actions'];
-
+ displayedColumns: string[] = ['matricule','transporteurName','distance' , 'article','nbArticle','poids','critere', 'cout','DateC','validationStatus', 'actions'];
+ filterStatus: 'all' | 'validated' | 'notValidated' = 'all';
 currentStep = 1;
   feuilleRouteForm: FormGroup;
   transporteurs: any[] = [];
@@ -66,11 +64,23 @@ currentStep = 1;
   }
 
   ngOnInit(): void {
+    // Initialiser avec la date du jour
+    this.applyDataFilter();
+    this.initializeFilter();
     this.loadTransporteurs();
     this.loadFiliales();
     this.loadArticles();
     this.loadFruilleRoutes();
+    
   }
+
+  openValidationPopup(voiture: any) {
+    this.dialog.open(ValidationPopupComponent, {
+      width: '800px',
+      data: voiture
+    });
+  }
+
   getfildDisplay(article: any | null): string {
     return article || 'Non spécifié';
   }
@@ -110,13 +120,100 @@ loadFruilleRoutes(): void {
   this.feuilleRouteService.getFroutes().subscribe({
     next: (data) => {
       this.FRoutes = data;
+      this.originalData = [...data]; // sauvegarde
+      this.dataSource.data = data;   // affichage initial
       console.log(this.FRoutes)
+      this.applyFilter();
       
     },
     error: (err) => console.error('Erreur chargement des feuille', err)
   });
 }
+// initializeFilter() {
+//   this.dataSource.filterPredicate = (data: any, filter: string) => {
+//     const filterObject = JSON.parse(filter);
+    
+//     // Filtre par statut
+//     switch(filterObject.status) {
+//       case 'validated': return data.validation === true;
+//       case 'notValidated': return data.validation === false;
+//       default: return true; // 'all'
+//     }
+//   };
+// }
 
+// initializeFilter() {
+//   this.dataSource.filterPredicate = (data: any, filter: string) => {
+//     const filterObject = JSON.parse(filter);
+
+//     switch (filterObject.status) {
+//       case 'validated':
+//         return data.validation === true;
+//       case 'notValidated':
+//         return data.validation === false;
+//       default:
+//         return true; // 'all'
+//     }
+//   };
+// }
+
+initializeFilter() {
+  this.dataSource.filterPredicate = (data: any, filter: string) => {
+    if (!filter) return true;
+    
+    const filterValue = JSON.parse(filter);
+    console.log('Filtre appliqué:', filterValue); // Debug
+    
+    switch(filterValue?.status) {
+      case 'validated': return data.validation === true;
+      case 'notValidated': return data.validation === false;
+      default: return true; // Cas 'all' ou undefined
+    }
+  };
+}
+
+
+applyFilter(status?: 'all' | 'validated' | 'notValidated') {
+  // Utilise le paramètre ou la valeur courante
+  const filterToApply = status || this.filterStatus;
+  console.log('Application du filtre:', filterToApply);
+  
+  this.dataSource.filter = JSON.stringify({
+    status: filterToApply
+  });
+}
+
+
+// 4. Application du filtre
+// applyFilter() {
+//   this.dataSource.filter = JSON.stringify({
+//     status: this.filterStatus
+//   });
+// }
+// applyFilter() {
+//   this.dataSource.filterPredicate = (data: any, filter: string) => {
+//     const filterObject = JSON.parse(filter);  
+//     const matchesStatus = 
+//       filterObject.status === 'all' ||
+//       (filterObject.status === 'validated' && data.validation) ||
+//       (filterObject.status === 'notValidated' && !data.validation);
+    
+//     return matchesStatus;
+//   };
+
+//   this.dataSource.filter = JSON.stringify({
+//     searchText: this.searchText?.toLowerCase(),
+//     status: this.filterStatus
+//   });
+// }
+
+// Méthode pour changer le filtre de statut
+changeStatusFilter(status: 'all' | 'validated' | 'notValidated') {
+  this.filterStatus = status;
+  this.filterStatus = status;
+  console.log('Filtre sélectionné:', status);
+  this.applyFilter();
+}
   
 
   onTransporteurChange(): void {
@@ -381,6 +478,8 @@ async submitFR() {
   const payload: any = {
     MatriculeVoiture: formValue.voitureId,
     CoutTotal: this.calculatedPrice,
+    distanceTotal:this.getTotalDistance,
+    dateCeation:new Date().toLocaleDateString('fr-CA'),
     distancesSegment: [] // Initialiser le tableau des segments
   };
 
@@ -546,6 +645,9 @@ loadFeuillesRoute() {
       this.feuillesRoute = data;
       this.filteredFeuillesRoute = [...data];
       this.totalItems = data.length;
+      this.dataSource = new MatTableDataSource(data); // <-- AJOUT IMPORTANT
+      this.initializeFilter();
+      this.applyFilter();
       this.applyFilters();
     },
     error: (err) => console.error('Erreur chargement', err)
@@ -635,20 +737,7 @@ printFacture(): void {
   window.print();
 }
 
-downloadPDF(): void {
-  // Implémentez la génération PDF avec jsPDF ou un service similaire
-  // Exemple avec jsPDF:
-  const doc = new jsPDF();
-  // doc.html(document.getElementById('facture-content'), {
-  //   callback: (pdf) => {
-  //     pdf.save(`facture-${this.factureNumber}.pdf`);
-  //   }
-  //
-  // 
-  //  });
 
- 
-}
 // segments: any[] = [];
 // distances: number[] = [];
 // distanceTotale = 0;
@@ -880,6 +969,80 @@ getTotalDistance(): number {
   
   return total;
 }
+searchText: string = '';
+
+originalData: any[] = []; // Pour garder les données originales
+dataSource = new MatTableDataSource<any>(); // DataSource du tableau
+
+startDate: Date | null = null;
+endDate: Date | null = null;
+// exactDate: Date | null = null;
+filterType: string = 'exacte'; // valeur par défaut
+exactDate: Date | null= new Date(); // Date du jour par défaut
+
+// applyDateFilter() {
+//   if (!this.originalData) return;
+
+//   if (this.filterType === 'plage' && this.startDate && this.endDate) {
+//     const start = new Date(this.startDate).setHours(0, 0, 0, 0);
+//     const end = new Date(this.endDate).setHours(23, 59, 59, 999);
+
+//     this.dataSource.data = this.originalData.filter(item => {
+//       const date = new Date(item.dateCeation).getTime();
+//       return date >= start && date <= end;
+//     });
+//   } 
+//   else if (this.filterType === 'exacte' && this.exactDate) {
+//     const exact = new Date(this.exactDate).toDateString();
+//     this.dataSource.data = this.originalData.filter(item => {
+//       return new Date(item.dateCeation).toDateString() === exact;
+//     });
+//   } 
+//   else {
+//     this.dataSource.data = [...this.originalData]; // si champs vides
+//   }
+// }
+
+applyDataFilter() {
+  let filtered = [...this.originalData];
+   console.log('hi from onInit',filtered)
+  // Filtre date
+  if (this.filterType === 'plage' && this.startDate && this.endDate) {
+    const start = new Date(this.startDate).setHours(0, 0, 0, 0);
+    const end = new Date(this.endDate).setHours(23, 59, 59, 999);
+    filtered = filtered.filter(item => {
+      const date = new Date(item.dateCeation).getTime();
+      return date >= start && date <= end;
+    });
+  } else if (this.filterType === 'exacte' && this.exactDate) {
+    const exact = new Date(this.exactDate).toDateString();
+    filtered = filtered.filter(item => new Date(item.dateCeation).toDateString() === exact);
+  }
+
+  // Filtre par texte (matricule OU transporteur)
+  if (this.searchText.trim() !== '') {
+    const term = this.searchText.trim().toLowerCase();
+    filtered = filtered.filter(item =>
+      (item.matriculeCar?.toLowerCase().includes(term)) ||
+      (item.transporteurName?.toLowerCase().includes(term))
+    );
+  }
+
+  this.dataSource.data = filtered;
+  console.log('hi from onInit2',filtered)
+}
+
+
+
+clearDataFilter() {
+  this.startDate = null;
+  this.endDate = null;
+  this.exactDate = null;
+  this.searchText = '';
+  this.dataSource.data = [...this.originalData];
+}
+
+
 
 }
 
