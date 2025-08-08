@@ -1,29 +1,127 @@
-<!-- commandes.component.html -->
-<div class="command-container">
-    <h1>Nouvelle Commande</h1>
 
-    <!-- Sélection du type de commande -->
-    <div class="command-type-selector">
-        <mat-card (click)="selectCommandType('cotidienne')" [class.selected]="selectedType === 'cotidienne'">
-            <mat-icon>event_repeat</mat-icon>
-            <h3>Commande Cotidienne</h3>
-            <p>Planification régulière</p>
-        </mat-card>
 
-        <mat-card (click)="selectCommandType('jour-meme')" [class.selected]="selectedType === 'jour-meme'"
-            class="urgent">
-            <mat-icon>flash_on</mat-icon>
-            <h3>Commande Jour-même</h3>
-            <p>Besoin urgent pour aujourd'hui</p>
-        </mat-card>
+    <div class="page-container">
+        <div class="content">
+            <h1>Nouvelle Commande de Transport</h1>
+            <p>Créer une nouvelle commande de transport pour votre filiale</p>
+    
+            <div class="grid">
+                <mat-card class="main-form">
+                    <mat-card-header>
+                        <mat-card-title>Détails de la Commande</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <form (ngSubmit)="handleSubmit()">
+                            <!-- Type Commande -->
+                            <mat-form-field appearance="fill" class="full-width">
+                                <mat-label>Type de Commande</mat-label>
+                                <mat-select [(value)]="typeCommande">
+                                    <mat-option value="quotidienne">Commande Quotidienne</mat-option>
+                                    <mat-option value="jour_meme">Commande du Jour Même</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+    
+                            <!-- Fréquence -->
+                            <div *ngIf="typeCommande === 'quotidienne'">
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-label>Fréquence</mat-label>
+                                    <mat-select [(value)]="frequence">
+                                        <mat-option value="quotidienne">Tous les jours</mat-option>
+                                        <mat-option value="hebdomadaire">Hebdomadaire</mat-option>
+                                        <mat-option value="bi_hebdomadaire">Bi-hebdomadaire</mat-option>
+                                        <mat-option value="mensuelle">Mensuelle</mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <!-- Destination -->
+                            <label>Destination (Filiale) :</label>
+                            <mat-form-field appearance="fill" class="full-width">
+                                <mat-select [(ngModel)]="selectedFiliale">
+                                    <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
+                                        {{ f.filialName }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            
+                            <!-- Choix entre poids ou nb articles -->
+                            <mat-radio-group [(ngModel)]="choixArticleOuPoids" name="choix" class="row" style="margin-bottom: 1rem;">
+                                <mat-radio-button value="poids">Définir par Poids</mat-radio-button>
+                                <mat-radio-button value="details" style="margin-left: 2rem;">Définir par Détail d'articles</mat-radio-button>
+                            </mat-radio-group>
+                            
+                            <!-- Si poids sélectionné -->
+                            <div *ngIf="choixArticleOuPoids === 'poids'" class="row">
+                                <mat-form-field class="full-width">
+                                    <mat-label>Poids total (kg)</mat-label>
+                                    <input matInput type="number" [(ngModel)]="formData.poids" name="poids" required placeholder="Poids en kg" />
+                                </mat-form-field>
+                            </div>
+                            
+                            <!-- Si détail article sélectionné -->
+                            <div *ngIf="choixArticleOuPoids === 'details'" class="row">
+                                <label>Article :</label>
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-select [(ngModel)]="selectedArticle">
+                                        <mat-option *ngFor="let article of articles" [value]="article.id">
+                                            {{ article.name }}
+                                        </mat-option>                       
+                                    </mat-select>
+                                </mat-form-field>
+                            
+                                <mat-form-field class="half-width">
+                                    <mat-label>Nombre d’articles</mat-label>
+                                    <input matInput type="number" [(ngModel)]="formData.nbArticles" name="nbArticles" required
+                                        placeholder="Quantité" />
+                                </mat-form-field>
+                            </div>
+  
+    
+                           
+                            <p *ngIf="typeCommande === 'jour_meme'" class="urgent-text">
+                                ⚡ Commande urgente - Traitement prioritaire
+                            </p>
+    
+                            <!-- Description -->
+                            <mat-form-field class="full-width">
+                                <mat-label>Description</mat-label>
+                                <textarea matInput [(ngModel)]="formData.description" name="description" rows="4"
+                                    placeholder="Détails supplémentaires..."></textarea>
+                            </mat-form-field>
+    
+                            <!-- Submit -->
+                            <button mat-raised-button color="primary" class="full-width" type="submit">
+                                Créer la Commande
+                            </button>
+                        </form>
+                    </mat-card-content>
+                </mat-card>
+    
+                <!-- Résumé -->
+                <div class="side-column">
+                    <mat-card>
+                        <mat-card-header>
+                            <mat-card-title>Récapitulatif</mat-card-title>
+                        </mat-card-header>
+                        <mat-card-content>
+                            <p><strong>Type:</strong> {{ typeCommande || 'Non sélectionné' }}</p>
+                            <p *ngIf="typeCommande === 'quotidienne'"><strong>Fréquence:</strong> {{ frequence }}</p>
+                            <p><strong>Article:</strong> {{ formData.article || 'Non renseigné' }}</p>
+                            <p><strong>Destination:</strong> {{ formData.destination || 'Non renseignée' }}</p>
+                            <p><strong>Poids:</strong> {{ formData.poids || 'Non renseigné' }} Kg</p>
+                        </mat-card-content>
+                    </mat-card>
+    
+                    <mat-card>
+                        <mat-card-header>
+                            <mat-card-title>Types de Commandes</mat-card-title>
+                        </mat-card-header>
+                        <mat-card-content>
+                            <p><mat-chip color="primary" selected>Quotidienne</mat-chip> - Transport régulier</p>
+                            <p><mat-chip color="warn" selected>Jour Même</mat-chip> - Transport urgent</p>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <!-- Formulaire selon le type sélectionné -->
-    <div *ngIf="selectedType === 'cotidienne'">
-        <app-commande-cotidienne></app-commande-cotidienne>
-    </div>
-
-    <div *ngIf="selectedType === 'jour-meme'">
-        <app-commande-jour-meme></app-commande-jour-meme>
-    </div>
-    </div>
+      

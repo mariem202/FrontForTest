@@ -1,46 +1,48 @@
+<!-- feuille-route-validation-dialog.component.html -->
+<h2 mat-dialog-title>Validation de la feuille de route {{data.feuille.id}}</h2>
 <mat-dialog-content>
-  <h2>Validation de feuille de route</h2>
+  <div class="details-section">
+    <h3>Détails de la feuille de route</h3>
 
-  <div class="validation-grid">
-    <!-- Section Informations -->
-    <div class="info-section">
-      <h3>Informations</h3>
-      <p><strong>Matricule:</strong> {{data.matriculeCar}}</p>
-      <p><strong>Transporteur:</strong> {{data.transporteurName}}</p>
-      <p><strong>Date:</strong> {{data.dateCeation | date:'fullDate'}}</p>
+    <div class="detail-row">
+      <span class="detail-label">Transporteur:</span>
+      <span>{{data.feuille.transporteurName}}</span>
     </div>
-    <!-- Section Distances -->
-    <div class="distance-section">
-      <h3>Parcours</h3>
-      <div *ngFor="let distance of data.distances; let i = index">
-        <p><strong>Segment {{i+1}}:</strong></p>
-        <p>De <strong>{{distance.filialNamedepart}}</strong> à <strong>{{distance.filialNameArrive}}</strong></p>
-        <p>Distance: {{distance.distanceKm | number:'1.2-2'}} Km</p>
-        <mat-divider *ngIf="i < data.distances.length - 1"></mat-divider>
-      </div>
-      <p><strong>Distance totale:</strong> {{data.distanceTotal | number:'1.2-2'}} Km</p>
-    </div>
-    <!-- Section Carte -->
-    <!-- <div class="map-section">
-      <h3>Parcours sur carte</h3>
-      <div leaflet style="height: 300px; width: 100%;" [leafletOptions]="mapOptions" [leafletLayers]="mapLayers"
-        (leafletMapReady)="onMapReady($event)">
-      </div>
-    </div> -->
 
-    <!-- Section Paiement -->
-    <div class="payment-section">
-      <h3>Détails financiers</h3>
-      <p><strong>Montant total:</strong> {{data.coutTotal | currency:'DT ':'symbol':'1.2-2'}}</p>
-      <p><strong>Articles transportés:</strong> {{data.nbArticle}}</p>
-      <p><strong>Poids total:</strong> {{data.poids}} kg</p>
+    <div class="detail-row">
+      <span class="detail-label">Véhicule:</span>
+      <span>{{data.feuille.vehiculeMatricule}} - {{data.feuille.vehiculeModele}}</span>
     </div>
+
+    <h4>Itinéraire</h4>
+    <div *ngFor="let segment of data.feuille.segments" class="segment">
+      {{segment.depart}} → {{segment.arrivee}} ({{segment.distance}} km)
+    </div>
+    <div class="total-distance">
+      Distance totale: {{data.feuille.distanceTotale}} km
+    </div>
+
+    <h4>Articles transportés</h4>
+    <div *ngFor="let article of data.feuille.articles" class="article">
+      {{article.nom}} ({{article.quantite}} unités)
+    </div>
+    <div class="total-weight">
+      Poids total: {{data.feuille.poids}} kg
+    </div>
+
+    <div class="price-section">
+      <span>Prix calculé:</span>
+      <span class="price">{{data.feuille.prixCalcule.toFixed(2)}} DT</span>
+    </div>
+
+    <mat-form-field appearance="outline" class="comment-field">
+      <mat-label>Commentaire (pour rejet)</mat-label>
+      <textarea matInput [(ngModel)]="commentaire"></textarea>
+    </mat-form-field>
   </div>
 </mat-dialog-content>
-
 <mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close>Annuler</button>
-  <button mat-raised-button color="primary" (click)="validate()" [disabled]="data.validation">
-    {{data.validation ? 'Déjà validé' : 'Valider'}}
-  </button>
+  <button mat-button (click)="cancel()">Annuler</button>
+  <button mat-button color="warn" (click)="reject()" [disabled]="!commentaire.trim()">Rejeter</button>
+  <button mat-raised-button color="primary" (click)="validate()">Valider</button>
 </mat-dialog-actions>

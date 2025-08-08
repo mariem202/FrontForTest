@@ -75,6 +75,16 @@ import { MatListModule } from '@angular/material/list';
 import { MatCardModule } from '@angular/material/card';
 import { MatSortModule } from '@angular/material/sort';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { GestionRoleComponent } from './gestion-role/gestion-role.component';
+import { RoleDialogComponent } from './gestion-role/role-dialog/role-dialog.component';
+import { AssignRoleDialogComponent } from './gestion-role/assign-role-dialog/assign-role-dialog.component';
+import { RSFeuilleRouteComponent } from './rsfeuille-route/rsfeuille-route.component';
+import { FeuilleRouteListComponent } from './rsfeuille-route/feuille-route-list/feuille-route-list.component';
+import { FeuilleRouteValidationDialogComponent } from './rsfeuille-route/feuille-route-validation-dialog/feuille-route-validation-dialog.component';
+import { FactureGeneratorComponent } from './rsfeuille-route/feuille-route-validation-dialog/facture-generator/facture-generator.component';
+import { MatChipsModule } from '@angular/material/chips';
+import { AppComparisonAnalysisComponent } from './rsfeuille-route/feuille-route-validation-dialog/app-comparison-analysis/app-comparison-analysis.component';
+import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation-dialog/rejet-dialog/rejet-dialog.component';
 
 @NgModule({
   declarations: [
@@ -121,7 +131,16 @@ import { MatExpansionModule } from '@angular/material/expansion';
     ValidationPopupComponent,
     InscriptionComponent,
     AuthComponent,
-    RegisterComponent
+    RegisterComponent,
+    GestionRoleComponent,
+    RoleDialogComponent,
+    AssignRoleDialogComponent,
+    RSFeuilleRouteComponent,
+    FeuilleRouteListComponent,
+    FeuilleRouteValidationDialogComponent,
+    FactureGeneratorComponent,
+    AppComparisonAnalysisComponent,
+    RejetDialogComponent
     //PostChequeComponent,
     //PosteffetComponent,
     
@@ -140,6 +159,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
     RouterModule.forRoot(AppRoutes),
     AppSidebarComponent,
     MatTableModule,
+    MatChipsModule,
     ToastModule
 
   ],

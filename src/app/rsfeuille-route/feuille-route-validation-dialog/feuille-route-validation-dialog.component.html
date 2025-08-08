@@ -1,0 +1,96 @@
+<mat-dialog-content class="validation-dialog">
+    <h1 class="dialog-title">Validation de la feuille de route </h1>
+    <p class="dialog-subtitle">Vérifier tous les détails avant de prendre une décision</p>
+
+    <!-- Section Comparaison IA -->
+    <div class="ia-section">
+        <button mat-raised-button color="primary" (click)="compareWithAI()" [disabled]="isComparing">
+            <mat-icon>compare</mat-icon>
+            Comparer avec commande (IA)
+        </button>
+        <div class="ia-info">
+            <p class="ia-title">Validation intelligente</p>
+            <p class="ia-description">Compare automatiquement la feuille de route avec la commande originale</p>
+        </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Section Transporteur -->
+    <div class="section">
+        <h2>Transporteur</h2>
+        <p>{{data.feuille.transporteurName}}</p>
+    </div>
+
+    <!-- Section Véhicule -->
+    <div class="section">
+        <h2>Véhicule</h2>
+        <p>{{data.feuille.matriculeCar}} -{{ data.feuille.categorieNom }}</p>
+    </div>
+
+    <!-- Section Itinéraire -->
+    <!-- Affichage des distances -->
+    <div class="info-item itinerary" *ngIf="data.feuille.distances?.length > 0">
+        <mat-icon>alt_route</mat-icon>
+        <div class="itinerary-details">
+            <div *ngFor="let distance of data.feuille.distances" class="route-segment">
+                <span class="route-part">
+                    {{ distance.filialNamedepart }} → {{ distance.filialNameArrive }}
+                </span>
+                <span class="route-distance">
+                    {{ distance.distanceKm | number:'1.2-2' }} km
+                </span>
+            </div>
+            <div *ngIf="data.feuille.distanceTotal > 0" class="route-total">
+                Total: {{ data.feuille.distanceTotal | number:'1.2-2' }} km
+            </div>
+        </div>
+    </div>
+<!-- Section Articles -->
+<div class="section">
+    <h2>Chargement transporté</h2>
+
+    <!-- Cas 1: Article avec quantité -->
+    <div *ngIf="data.feuille.articleName && data.feuille.nbArticle" class="article">
+        <mat-icon>inventory</mat-icon>
+        {{data.feuille.articleName}}
+        <span *ngIf="data.feuille.nbArticle > 1">({{data.feuille.nbArticle}} unités)</span>
+    </div>
+
+    <!-- Cas 2: Poids -->
+    <div *ngIf="data.feuille.poids" class="article">
+        <mat-icon>fitness_center</mat-icon>
+        Poids total: {{data.feuille.poids}} kg
+    </div>
+
+    <!-- Cas 3: Autre spécification -->
+    <div *ngIf="data.feuille.autreValuestring" class="article">
+        <mat-icon>miscellaneous_services</mat-icon>
+        {{data.feuille.autreValuestring}}
+    </div>
+
+    <!-- Cas par défaut: Non spécifié -->
+    <div *ngIf="!(data.feuille.articleName || data.feuille.poids || data.feuille.autreValuestring)" class="article">
+        <mat-icon>help_outline</mat-icon>
+        Chargement non spécifié
+    </div>
+    </div>
+    
+
+    <!-- Section Prix -->
+    <div class="price-section">
+        <h2>Prix calculé</h2>
+        <p class="price-value">{{data.feuille.coutTotal.toFixed(2)}} DT</p>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button color="warn" (click)="openRejetDialog(data.feuille.id)" class="reject-btn">
+        <mat-icon>cancel</mat-icon>
+        Rejeter
+    </button>
+    <button mat-raised-button color="primary" (click)="valider()" [disabled]="isValidating" class="validate-btn">
+        <mat-icon>check_circle</mat-icon>
+        Valider et générer facture
+    </button>
+    </mat-dialog-actions>

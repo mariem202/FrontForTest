@@ -353,85 +353,86 @@
         <button mat-raised-button color="primary" (click)="clearDataFilter()">Réinitialiser</button></div>
     
  
-        <div class="filter-tabs">
-          <mat-button-toggle-group [(value)]="filterStatus" (change)="applyFilter(filterStatus)">
-            <mat-button-toggle value="all">Toutes</mat-button-toggle>
-            <mat-button-toggle value="validated">Validées</mat-button-toggle>
-            <mat-button-toggle value="notValidated">Non validées</mat-button-toggle>
-          </mat-button-toggle-group> 
-        </div>
-      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
-        <!-- Index Column -->
-        <!-- Nom -->
-        <ng-container matColumnDef="matricule">
-          <th mat-header-cell *matHeaderCellDef>Matricule</th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.matriculeCar }}</td>
-        </ng-container>
-        <ng-container matColumnDef="transporteurName">
-          <th mat-header-cell *matHeaderCellDef>Transporteur</th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.transporteurName }}</td>
-        </ng-container>
-        <!-- Modèle -->
-        <ng-container matColumnDef="distance">poids
-          <th mat-header-cell *matHeaderCellDef>Distance</th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.distanceTotal | number:'1.2-2'}} Km</td>
-        </ng-container>
       
-      
-        <!-- Modèle -->
-        <ng-container matColumnDef="article">
-          <th mat-header-cell *matHeaderCellDef>Article</th>
-          <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.articleName)}}</td>
-        </ng-container>
-        <ng-container matColumnDef="nbArticle">
-          <th mat-header-cell *matHeaderCellDef>Nombre d'article</th>
-          <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.nbArticle)}}</td>
-        </ng-container>
-        <ng-container matColumnDef="poids">
-          <th mat-header-cell *matHeaderCellDef>Charge </th>
-          <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.poids)}}</td>
-        </ng-container>
-        <ng-container matColumnDef="critere">
-          <th mat-header-cell *matHeaderCellDef>Autre critére </th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.autre}}--{{ voiture.autreValueInt}}</td>
-        </ng-container>
-        <ng-container matColumnDef="cout">
-          <th mat-header-cell *matHeaderCellDef>Prix</th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.coutTotal }} Dt</td>
-        </ng-container>
-        <ng-container matColumnDef="DateC">
-          <th mat-header-cell *matHeaderCellDef>Date de Creation</th>
-          <td mat-cell *matCellDef="let voiture">{{ voiture.dateCeation | date:'dd MMMM yyyy' }}</td>
-        </ng-container>
-        <ng-container matColumnDef="validationStatus">
-          <th mat-header-cell *matHeaderCellDef>Statut</th>
-          <td mat-cell *matCellDef="let item">
-            <span [class.valid]="item.validation" [class.invalid]="!item.validation">
-              {{ item.validation ? 'Validé' : 'Non validé' }}
-            </span>
-          </td>
-          </ng-container>
-
-        <!-- Actions -->
-        <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef>Action</th>
-          <td mat-cell *matCellDef="let voiture">
-            <button mat-icon-button color="primary" (click)="openValidationPopup(voiture)" [disabled]="voiture.validation">
-              <mat-icon>{{voiture.validation ? 'check_circle' : 'check_circle_outline'}}</mat-icon>
-            </button>
-      
-      
-          </td>
-        </ng-container>
-      
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-      </table>
         <!-- Pagination -->
         <mat-paginator [length]="totalItems" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]"
           (page)="onPageChange($event)">
         </mat-paginator>
     </div>
+    <div class="filter-tabs">
+      <mat-button-toggle-group [(value)]="filterStatus" (change)="applyFilter(filterStatus)">
+        <mat-button-toggle value="all">Toutes</mat-button-toggle>
+        <mat-button-toggle value="validated">Validées</mat-button-toggle>
+        <mat-button-toggle value="notValidated">Non validées</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+      <!-- Index Column -->
+      <!-- Nom -->
+      <ng-container matColumnDef="matricule">
+        <th mat-header-cell *matHeaderCellDef>Matricule</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.matriculeCar }}</td>
+      </ng-container>
+      <ng-container matColumnDef="transporteurName">
+        <th mat-header-cell *matHeaderCellDef>Transporteur</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.transporteurName }}</td>
+      </ng-container>
+      <!-- Modèle -->
+      <ng-container matColumnDef="distance">poids
+        <th mat-header-cell *matHeaderCellDef>Distance</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.distanceTotal | number:'1.2-2'}} Km</td>
+      </ng-container>
+    
+    
+      <!-- Modèle -->
+      <ng-container matColumnDef="article">
+        <th mat-header-cell *matHeaderCellDef>Article</th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.articleName)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="nbArticle">
+        <th mat-header-cell *matHeaderCellDef>Nombre d'article</th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.nbArticle)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="poids">
+        <th mat-header-cell *matHeaderCellDef>Charge </th>
+        <td mat-cell *matCellDef="let voiture">{{ getfildDisplay(voiture.poids)}}</td>
+      </ng-container>
+      <ng-container matColumnDef="critere">
+        <th mat-header-cell *matHeaderCellDef>Autre critére </th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.autre}}--{{ voiture.autreValueInt}}</td>
+      </ng-container>
+      <ng-container matColumnDef="cout">
+        <th mat-header-cell *matHeaderCellDef>Prix</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.coutTotal }} Dt</td>
+      </ng-container>
+      <ng-container matColumnDef="DateC">
+        <th mat-header-cell *matHeaderCellDef>Date de Creation</th>
+        <td mat-cell *matCellDef="let voiture">{{ voiture.dateCeation | date:'dd MMMM yyyy' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="validationStatus">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let item">
+          <span [class.valid]="item.validation" [class.invalid]="!item.validation">
+            {{ item.validation ? 'Validé' : 'Non validé' }}
+          </span>
+        </td>
+      </ng-container>
+    
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let voiture">
+          <button mat-icon-button color="primary" (click)="openValidationPopup(voiture)" [disabled]="voiture.validation">
+            <mat-icon>{{voiture.validation ? 'check_circle' : 'check_circle_outline'}}</mat-icon>
+          </button>
+    
+    
+        </td>
+      </ng-container>
+    
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
 
   </mat-expansion-panel>
   <app-facture *ngIf="showFacture" [factureData]="factureData">

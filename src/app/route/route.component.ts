@@ -1102,3 +1102,30 @@ interface FactureData {
   };
   articles?: any[];
 }
+
+//newwwwwwww affichage : 
+// interface Segment {
+//   depart: string;
+//   arrivee: string;
+//   distance: number;
+// }
+
+// interface Article {
+//   nom: string;
+//   quantite: number;
+// }
+
+// interface FeuilleRoute {
+//   id: string;
+//   transporteurName: string;
+//   vehiculeMatricule: string;
+//   vehiculeModele: string;
+//   dateCreation: string;
+//   statut: 'en_attente' | 'validee' | 'rejetee';
+//   segments: Segment[];
+//   distanceTotale: number;
+//   articles: Article[];
+//   poids: number;
+//   prixCalcule: number;
+//   commentaires?: string;
+// }

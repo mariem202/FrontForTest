@@ -1,0 +1,178 @@
+<!-- validation-feuille-route.component.html -->
+<div class="container">
+    <div class="header">
+      <div>
+        <h1>Validation des Feuilles de Route</h1>
+        <p>Gérez et validez les feuilles de route soumises par les transporteurs</p>
+      </div>
+      <div>
+        <span class="badge badge-warning">
+          {{ enAttenteCount }} en attente       
+        </span>
+      </div>
+    </div>
+  
+    <mat-tab-group [(selectedIndex)]="selectedTab">
+      <mat-tab label="En attente ({{feuillesEnAttente.length}})">
+        <div class="feuille-list">
+          <mat-card *ngFor="let feuille of  feuillesEnAttente" class="feuille-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>local_shipping</mat-icon>
+                <!-- {{ feuille.id }} - {{ feuille.transporteurName }} -->
+                 {{feuille.transporteurName }}
+              </mat-card-title>
+              <mat-card-subtitle>
+                {{ feuille.matriculeCar }} • {{ feuille.categorieNom }} • {{ feuille.dateCreation }}
+              </mat-card-subtitle>
+            </mat-card-header>
+  
+            <mat-card-content>
+              <div class="info-grid">
+                <div class="info-item">
+                  <mat-icon>map</mat-icon>
+                  <span>{{ feuille.distanceTotal | number:'1.2-2'}} km</span>
+                </div>
+                <!-- <div class="info-item">
+                  <mat-icon>inventory</mat-icon>
+                  <span>{{ feuille.nbArticle }} {{ feuille.articleName }} </span>
+                </div> -->
+                <div class="info-item" *ngIf="feuille.poids || (feuille.nbArticle && feuille.articleName)">
+                  <mat-icon>
+                    {{ feuille.poids ? 'fitness_center' :
+                    (feuille.nbArticle && feuille.articleName ? 'inventory' : 'help_outline') }}
+                  </mat-icon>
+                  <span>
+                    {{ feuille.poids ? (feuille.poids + ' kg') :
+                    (feuille.nbArticle && feuille.articleName ? (feuille.nbArticle + ' ' + feuille.articleName) : 'Non spécifié') }}
+                  </span>
+                </div>
+                
+                <div class="info-item" *ngIf="!(feuille.poids || feuille.nbArticle || feuille.articleName)">
+                  <mat-icon>help_outline</mat-icon>
+                  <span>Charge non spécifiée</span>          
+                </div>
+                <div class="info-item">
+                  <mat-icon>attach_money</mat-icon>
+                  <span>{{ feuille.coutTotal.toFixed(2) }} DT</span>
+                </div>
+              </div>
+  
+              <button mat-stroked-button (click)="openValidationDialog(feuille)" [disabled]="isLoading">
+                <mat-icon>visibility</mat-icon>
+                Voir détails et valider
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+  
+      <mat-tab label="Validées ({{feuillesValidees.length}})">
+        <div class="feuille-list">
+          <mat-card *ngFor="let feuille of feuillesValidees " class="feuille-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>local_shipping</mat-icon>
+                <!-- {{ feuille.id }} - {{ feuille.transporteurName }} -->
+                 {{feuille.transporteurName }}
+              </mat-card-title>
+              <mat-card-subtitle>
+                {{ feuille.matriculeCar }} • {{ feuille.categorieNom }} • {{ feuille.dateCreation }}
+              </mat-card-subtitle>
+            </mat-card-header>
+  
+            <mat-card-content>
+              <div class="info-grid">
+                <div class="info-item">
+                  <mat-icon>map</mat-icon>
+                  <span>{{ feuille.distanceTotal | number:'1.2-2'}} km</span>
+                </div>
+                <!-- <div class="info-item">
+                  <mat-icon>inventory</mat-icon>
+                  <span>{{ feuille.nbArticle }} {{ feuille.articleName }} </span>
+                </div> -->
+                <div class="info-item" *ngIf="feuille.poids || (feuille.nbArticle && feuille.articleName)">
+                  <mat-icon>
+                    {{ feuille.poids ? 'fitness_center' :
+                    (feuille.nbArticle && feuille.articleName ? 'inventory' : 'help_outline') }}
+                  </mat-icon>
+                  <span>
+                    {{ feuille.poids ? (feuille.poids + ' kg') :
+                    (feuille.nbArticle && feuille.articleName ? (feuille.nbArticle + ' ' + feuille.articleName) : 'Non spécifié') }}
+                  </span>
+                </div>
+                
+                <div class="info-item" *ngIf="!(feuille.poids || feuille.nbArticle || feuille.articleName)">
+                  <mat-icon>help_outline</mat-icon>
+                  <span>Charge non spécifiée</span>          
+                </div>
+                <div class="info-item">
+                  <mat-icon>attach_money</mat-icon>
+                  <span>{{ feuille.coutTotal.toFixed(2) }} DT</span>
+                </div>
+              </div>
+  
+              <button mat-stroked-button (click)="openValidationDialog(feuille)" [disabled]="isLoading">
+                <mat-icon>visibility</mat-icon>
+                Voir facture
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+  
+      <mat-tab label="Rejetées ({{feuillesRejetees.length}})">
+        <div class="feuille-list">
+          <mat-card *ngFor="let feuille of feuillesRejetees " class="feuille-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>local_shipping</mat-icon>
+                <!-- {{ feuille.id }} - {{ feuille.transporteurName }} -->
+                 {{feuille.transporteurName }}
+              </mat-card-title>
+              <mat-card-subtitle>
+                {{ feuille.matriculeCar }} • {{ feuille.categorieNom }} • {{ feuille.dateCreation }}
+              </mat-card-subtitle>
+            </mat-card-header>
+  
+            <mat-card-content>
+              <div class="info-grid">
+                <div class="info-item">
+                  <mat-icon>map</mat-icon>
+                  <span>{{ feuille.distanceTotal | number:'1.2-2'}} km</span>
+                </div>
+                <!-- <div class="info-item">
+                  <mat-icon>inventory</mat-icon>
+                  <span>{{ feuille.nbArticle }} {{ feuille.articleName }} </span>
+                </div> -->
+                <div class="info-item" *ngIf="feuille.poids || (feuille.nbArticle && feuille.articleName)">
+                  <mat-icon>
+                    {{ feuille.poids ? 'fitness_center' :
+                    (feuille.nbArticle && feuille.articleName ? 'inventory' : 'help_outline') }}
+                  </mat-icon>
+                  <span>
+                    {{ feuille.poids ? (feuille.poids + ' kg') :
+                    (feuille.nbArticle && feuille.articleName ? (feuille.nbArticle + ' ' + feuille.articleName) : 'Non spécifié') }}
+                  </span>
+                </div>
+                
+                <div class="info-item" *ngIf="!(feuille.poids || feuille.nbArticle || feuille.articleName)">
+                  <mat-icon>help_outline</mat-icon>
+                  <span>Charge non spécifiée</span>          
+                </div>
+                <div class="info-item">
+                  <mat-icon>attach_money</mat-icon>
+                  <span>{{ feuille.coutTotal.toFixed(2) }} DT</span>
+                </div>
+              </div>
+  
+              <button mat-stroked-button (click)="openValidationDialog(feuille)" [disabled]="isLoading">
+                <mat-icon>visibility</mat-icon>
+                Voir détails 
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>

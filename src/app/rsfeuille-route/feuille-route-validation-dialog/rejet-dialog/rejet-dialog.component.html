@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Rejeter la feuille de route</h2>
+<mat-dialog-content>
+    <p>Veuillez indiquer la raison du rejet :</p>
+    <mat-form-field appearance="outline" class="full-width">
+        <textarea matInput [(ngModel)]="commentaire" placeholder="Raison du rejet..." required></textarea>
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Annuler</button>
+    <button mat-raised-button color="warn" [disabled]="!commentaire" (click)="confirmRejet()">
+        Confirmer le rejet
+    </button>
+</mat-dialog-actions>

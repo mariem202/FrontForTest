@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 
@@ -16,5 +16,25 @@ export class FRouteService {
         }
         addFRoute(Voiture: any): Observable<any> {
         return this.http.post(`${this.api}/Create`, Voiture,{ responseType: 'text' });
+      }
+
+      validateFeuilleRoute(id: string): Observable<any> {
+        return this.http.put(`${this.api}/Validate/${id}` ,null, { responseType: 'text' });
+      }
+    
+      // rejectFeuilleRoute(id: string, comment: string): Observable<any> {
+      //   return this.http.put(`${this.api}/Reject/${id}`, { comment });
+      // }
+
+      rejectFeuilleRoute(id: string, commentaire: string): Observable<any> {
+        return this.http.put(
+          `${this.api}/Reject/${id}`,
+          JSON.stringify(commentaire), // Envoie directement le string
+          {
+            headers: new HttpHeaders({
+              'Content-Type': 'application/json'
+            })
+          }
+        );
       }
 }

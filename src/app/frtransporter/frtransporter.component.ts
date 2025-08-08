@@ -12,6 +12,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { PageEvent } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { FRouteService } from '../Services/froute.service';
+import { ValidationPopupComponent } from '../route/validation-popup/validation-popup.component';
 
 @Component({
   selector: 'app-frtransporter',
@@ -932,7 +933,103 @@ clearDataFilter() {
   this.searchText = '';
   this.dataSource.data = [...this.originalData];
 }
+//new affichage : 
+feuillesRout: FeuilleRoute[] = [
+  {
+    id: "FR001",
+    transporteurName: "Transport Express SARL",
+    vehiculeMatricule: "123 TUN 456",
+    vehiculeModele: "Mercedes Sprinter",
+    dateCreation: "2024-01-15",
+    statut: "en_attente",
+    segments: [
+      { depart: "Tunis", arrivee: "Sfax", distance: 270 },
+      { depart: "Sfax", arrivee: "Gabès", distance: 150 },
+    ],
+    distanceTotale: 420,
+    articles: [
+      { nom: "Colis standard", quantite: 25 },
+      { nom: "Produits fragiles", quantite: 8 },
+    ],
+    poids: 1200,
+    prixCalcule: 850.5,
+    commentaires: "Livraison urgente demandée",
+  },
+  // ... autres feuilles de route
+];
 
+activeTab: 'en_attente' | 'validee' | 'rejetee' = 'en_attente';
+getStatutBadge(statut: string) {
+  switch (statut) {
+    case "en_attente":
+      return { 
+        text: "En attente",
+        class: "badge-warning",
+        icon: "schedule"
+      };
+    case "validee":
+      return { 
+        text: "Validée",
+        class: "badge-success",
+        icon: "check_circle"
+      };
+    case "rejetee":
+      return { 
+        text: "Rejetée",
+        class: "badge-danger",
+        icon: "cancel"
+      };
+    default:
+      return { 
+        text: "Inconnu",
+        class: "badge-secondary",
+        icon: "help"
+      };
+  }
+}
+
+openValidationDialog(feuille: FeuilleRoute): void {
+  const dialogRef = this.dialog.open(ValidationPopupComponent, {
+    width: '800px',
+    data: { feuille }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result === 'validate') {
+      this.validateFeuilleRoute(feuille.id);
+    } else if (result === 'reject') {
+      this.rejectFeuilleRoute(feuille.id, result.commentaire);
+    }
+  });
+}
+
+validateFeuilleRoute(id: string): void {
+  // Simulation de validation
+  setTimeout(() => {
+    this.feuillesRoute = this.feuillesRoute.map(f => 
+      f.id === id ? { ...f, statut: 'validee' } : f
+    );
+    this.snackBar.open('Feuille de route validée', 'Fermer', {
+      duration: 3000
+    });
+  }, 2000);
+}
+
+rejectFeuilleRoute(id: string, commentaire: string): void {
+  // Simulation de rejet
+  setTimeout(() => {
+    this.feuillesRoute = this.feuillesRoute.map(f => 
+      f.id === id ? { ...f, statut: 'rejetee', commentaires: commentaire } : f
+    );
+    this.snackBar.open('Feuille de route rejetée', 'Fermer', {
+      duration: 3000
+    });
+  }, 1500);
+}
+
+getFilteredFeuilles() {
+  return this.feuillesRoute.filter(f => f.statut === this.activeTab);
+}
 
 
 }
@@ -969,4 +1066,32 @@ interface Tarif {
     nameArticle: string,
     criterionType: string,
     price: 150,
+}
+
+//new affichage : 
+
+interface Segment {
+  depart: string;
+  arrivee: string;
+  distance: number;
+}
+
+interface Article {
+  nom: string;
+  quantite: number;
+}
+
+interface FeuilleRoute {
+  id: string;
+  transporteurName: string;
+  vehiculeMatricule: string;
+  vehiculeModele: string;
+  dateCreation: string;
+  statut: 'en_attente' | 'validee' | 'rejetee';
+  segments: Segment[];
+  distanceTotale: number;
+  articles: Article[];
+  poids: number;
+  prixCalcule: number;
+  commentaires?: string;
 }

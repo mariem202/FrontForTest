@@ -137,16 +137,30 @@ export class ValidationPopupComponent {
     // });
   }
 
-  validate() {
-    // this.validationService.validate(this.data.id).subscribe({
-    //   next: () => {
-    //     this.data.validation = true;
-    //     this.loadValidationHistory(); // Rafraîchir l'historique
-    //   },
-    //   error: (err) => console.error('Erreur validation', err)
-    // });
+  // validate() {
+  //   // this.validationService.validate(this.data.id).subscribe({
+  //   //   next: () => {
+  //   //     this.data.validation = true;
+  //   //     this.loadValidationHistory(); // Rafraîchir l'historique
+  //   //   },
+  //   //   error: (err) => console.error('Erreur validation', err)
+  //   // });
+  // }
+
+  commentaire = '';
+  validate(): void {
+    this.dialogRef.close('validate');
   }
 
+  reject(): void {
+    if (this.commentaire.trim()) {
+      this.dialogRef.close('reject');
+    }
+  }
+
+  cancel(): void {
+    this.dialogRef.close();
+  }
 }
 interface DistanceSegment {
   id: string;

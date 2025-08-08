@@ -15,6 +15,8 @@ import { TarifComponent } from './tarif/tarif.component';
 import { FilialeCommandeComponent } from './filiale-commande/filiale-commande.component';
 import { FRTransporterComponent } from './frtransporter/frtransporter.component';
 import { InscriptionComponent } from './inscription/inscription.component';
+import { GestionRoleComponent } from './gestion-role/gestion-role.component';
+import { RSFeuilleRouteComponent } from './rsfeuille-route/rsfeuille-route.component';
 
 export const AppRoutes: Routes = [
   {
@@ -83,6 +85,14 @@ export const AppRoutes: Routes = [
       },{
         path: 'TRFR',
         component: FRTransporterComponent // Ajoutez cette ligne pour la route Users
+      },
+      {
+        path: 'Role',
+        component: GestionRoleComponent // Ajoutez cette ligne pour la route Users
+      },
+      {
+        path: 'resFR',
+        component: RSFeuilleRouteComponent // Ajoutez cette ligne pour la route Users
       },
     ]
   },
