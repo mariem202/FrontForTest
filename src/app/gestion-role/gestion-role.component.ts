@@ -3,6 +3,8 @@ import { FormBuilder } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { RoleDialogComponent } from './role-dialog/role-dialog.component';
 import { AssignRoleDialogComponent } from './assign-role-dialog/assign-role-dialog.component';
+import { RoleService } from '../Services/role.service';
+import { User8serviceService } from '../Services/user8service.service';
 
 @Component({
   selector: 'app-gestion-role',
@@ -12,80 +14,78 @@ import { AssignRoleDialogComponent } from './assign-role-dialog/assign-role-dial
 export class GestionRoleComponent {
   activeTabIndex = 0; 
   
-  roles: Role[] = [
-    {
-      id: '1',
-      name: 'Administrateur',
-      description: 'Accès complet au système',
-      permissions: ['users.create', 'users.read', 'users.update', 'users.delete', 'vehicles.manage', 'routes.manage', 'reports.view'],
-      userCount: 2,
-      createdAt: '2024-01-15',
-      status: 'active'
-    },
-    // ... autres rôles
-  ];
+  // roles: any[] = [
+  //   {
+  //     id: '1',
+  //     name: 'Administrateur',
+  //     description: 'Accès complet au système',
+  //     permissions: ['users.create', 'users.read', 'users.update', 'users.delete', 'vehicles.manage', 'routes.manage', 'reports.view'],
+  //     userCount: 2,
+  //     createdAt: '2024-01-15',
+  //     status: 'active'
+  //   },
+  //   // ... autres rôles
+  // ];
 
-  users: User[] = [
-    { id: '1', name: 'Jean Dupont', email: 'jean.dupont@transport.com', role: 'Administrateur', status: 'active' },
-    // ... autres utilisateurs
-  ];
 
-  permissions: Permission[] = [
-    {
-      id: 'users.create',
-      name: 'Créer des utilisateurs',
-      description: 'Permet de créer de nouveaux utilisateurs',
-      category: 'Utilisateurs'
-    },
-    // ... autres permissions
-  ];
+  users: any[] =[];
 
-  constructor(private fb: FormBuilder, private dialog: MatDialog) {}
+  roles : any[] = [];
 
-  get groupedPermissions() {
-    return this.permissions.reduce((acc, permission) => {
-      if (!acc[permission.category]) {
-        acc[permission.category] = [];
-      }
-      acc[permission.category].push(permission);
-      return acc;
-    }, {} as Record<string, Permission[]>);
+  constructor(private fb: FormBuilder, private dialog: MatDialog,private roleService: RoleService ,private userSev: User8serviceService) {}
+
+  ngOnInit(): void {
+    this.loadRoles()
+    
+    this.loadUsers()
+    
   }
+ loadRoles(): void {
+  this.userSev.getlocalusers().subscribe(roles => {
+    this.users = roles.map(user => ({
+      ...user,
+    }));
+  });
+  
+  }
+
+  loadUsers(): void {
+    this.roleService.getRoles().subscribe(roles => {
+      this.roles = roles.map(role => ({
+        ...role,
+        userCount: role.users ? role.users.length : 0
+      }));
+      
+    });
+    
+    
+    }
 
   openCreateRoleDialog(): void {
     const dialogRef = this.dialog.open(RoleDialogComponent, {
       width: '800px',
       data: { 
         mode: 'create',
-        permissions: this.permissions,
-        groupedPermissions: this.groupedPermissions
       }
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        const newRole: Role = {
-          id: Date.now().toString(),
-          name: result.name,
-          description: result.description,
-          permissions: result.permissions,
-          userCount: 0,
-          createdAt: new Date().toISOString().split('T')[0],
-          status: 'active'
-        };
-        this.roles = [...this.roles, newRole];
+      if (!result) return;
+
+      // cas legacy: si le dialog renvoie encore "true", on recharge la liste
+      if (result === true) {
+        this.loadRoles();
+        return;
       }
     });
   }
 
-  openEditRoleDialog(role: Role): void {
+  openEditRoleDialog(role: any): void {
     const dialogRef = this.dialog.open(RoleDialogComponent, {
       width: '800px',
       data: { 
         mode: 'edit',
         role: {...role},
-        permissions: this.permissions,
-        groupedPermissions: this.groupedPermissions
       }
     });
 
@@ -96,11 +96,35 @@ export class GestionRoleComponent {
     });
   }
 
-  deleteRole(roleId: string): void {
-    this.roles = this.roles.filter(role => role.id !== roleId);
+  // deleteRole(roleId: string): void {
+  //   this.roles = this.roles.filter(role => role.id !== roleId);
+  // }
+
+  
+  deleteRole(id: string) {
+    if (confirm("Voulez-vous vraiment supprimer cette catégorie ?")) {
+      this.roleService.deleteRole(id).subscribe({
+        next: () => {
+          // this.messageService.add({ 
+          //   severity: 'success', 
+          //   summary: 'Succès', 
+          //   detail: 'Catégorie supprimée avec succès !' 
+          // });
+          this.loadRoles(); // Rafraîchir la liste après suppression
+        },
+        error: (error) => {
+          console.error('Erreur lors de la suppression:', error);
+          // this.messageService.add({ 
+          //   severity: 'error', 
+          //   summary: 'Erreur', 
+          //   detail: 'Échec de la suppression' 
+          // });
+        }
+      });
+    }
   }
 
-  openAssignRoleDialog(user: User): void {
+  openAssignRoleDialog(user: any): void {
     const dialogRef = this.dialog.open(AssignRoleDialogComponent, {
       width: '500px',
       data: {
@@ -118,28 +142,7 @@ export class GestionRoleComponent {
     });
   }
 }
-interface Permission {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-}
 
-interface Role {
-  id: string;
-  name: string;
-  description: string;
-  permissions: string[];
-  userCount: number;
-  createdAt: string;
-  status: 'active' | 'inactive';
-}
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  status: 'active' | 'inactive';
-}
+
 

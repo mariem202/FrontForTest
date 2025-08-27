@@ -12,7 +12,9 @@
 }
 
 
-
+.header button {
+    margin-left: auto;
+    /* pousse le bouton à gauche */ }
 
 table {
     width: 100%;
@@ -53,3 +55,33 @@ table {
     font-size: 18px;
     /* Ajuste la taille de l'icône */
 }
+
+// .header {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     margin-bottom: 15px;
+//     gap: 20px;
+//     flex-wrap: wrap;
+// }
+
+// .search-field {
+//     width: 300px;
+//     background: #f9f9f9;
+//     border-radius: 10px;
+// }
+
+// mat-form-field {
+//     margin-left: auto;
+// }
+
+// table {
+//     width: 100%;
+//     border-radius: 10px;
+//     overflow: hidden;
+// }
+
+// .mat-header-cell {
+//     font-weight: bold;
+//     background: #f1f1f1;
+// }

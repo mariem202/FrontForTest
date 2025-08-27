@@ -31,7 +31,7 @@ import { GestionCategoriesComponent } from './gestion-categories/gestion-categor
 import { ActiverFilialComponent } from './activer-filial/activer-filial.component';
 import { AddFilialeDialogComponentComponent } from './activer-filial/add-filiale-dialog-component/add-filiale-dialog-component.component';
 import { AddEditCategoriesComponent } from './gestion-categories/add-edit-categories/add-edit-categories.component';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { DistanceComponent } from './distance/distance.component';
 import { AddDistanceComponent } from './distance/add-distance/add-distance.component';
 import { AddEditvoitureComponent } from './gestion-voiture/add-editvoiture/add-editvoiture.component';
@@ -85,6 +85,9 @@ import { FactureGeneratorComponent } from './rsfeuille-route/feuille-route-valid
 import { MatChipsModule } from '@angular/material/chips';
 import { AppComparisonAnalysisComponent } from './rsfeuille-route/feuille-route-validation-dialog/app-comparison-analysis/app-comparison-analysis.component';
 import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation-dialog/rejet-dialog/rejet-dialog.component';
+import { AffectationComponent } from './affectation/affectation.component';
+import { ForgetPasswordComponent } from './login/forget-password/forget-password.component';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 @NgModule({
   declarations: [
@@ -140,7 +143,9 @@ import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation
     FeuilleRouteValidationDialogComponent,
     FactureGeneratorComponent,
     AppComparisonAnalysisComponent,
-    RejetDialogComponent
+    RejetDialogComponent,
+    AffectationComponent,
+    ForgetPasswordComponent
     //PostChequeComponent,
     //PosteffetComponent,
     
@@ -148,6 +153,7 @@ import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
+    ConfirmDialogModule,
     DemoMaterialModule,
     MatSnackBarModule,
     ReactiveFormsModule,
@@ -155,9 +161,9 @@ import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation
     MatDatepickerModule,
     MatNativeDateModule,
     HttpClientModule,
+    AppSidebarComponent,
     SharedModule,
     RouterModule.forRoot(AppRoutes),
-    AppSidebarComponent,
     MatTableModule,
     MatChipsModule,
     ToastModule
@@ -169,7 +175,8 @@ import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation
       useClass: PathLocationStrategy,
       
     },
-    MessageService
+    MessageService,
+    ConfirmationService
   ],
   bootstrap: [AppComponent]
 })

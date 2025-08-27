@@ -164,7 +164,7 @@ activateSelected(): void {
 
     // Activer chaque transporteur
     const activationObservables = toActivate.map(transporteur => 
-        this.transporteurService.addTransporteur(transporteur)
+        this.transporteurService.ActiverUser(transporteur)
     );
 
     forkJoin(activationObservables).subscribe({
@@ -246,7 +246,7 @@ activateSelected(): void {
   }
 
   // Si l'email n'existe pas, procéder à l'activation
-  this.transporteurService.addTransporteur(transporteur).subscribe({
+  this.transporteurService.ActiverUser(transporteur).subscribe({
     next: () => {
       console.log(`Transporteur ${transporteur.name} activé avec succès !`);
       // Mettre à jour la liste après activation

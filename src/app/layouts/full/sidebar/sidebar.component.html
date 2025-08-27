@@ -1,16 +1,16 @@
 <!-- ============================================================== -->
 <!-- sidebar -->
-<!-- ============================================================== -->
-<div class="user-profile" style="background: url(assets/images/background/user-info.jpg) no-repeat;">
+<!-- =============================================================style="background: url(assets/images/background/user-info.jpg) no-repeat;"= -->
+<div class="user-profile" >
     <!-- User profile image -->
-    <div class="profile-img"> <img src="assets/images/users/profile.png" alt="user"> </div>
+    <!-- <div class="profile-img"> <img src="assets/images/users/profile.png" alt="user"> </div> -->
     <!-- User profile text-->
     <!-- ============================================================== -->
     <!-- Profile - style you can find in header.scss -->
     <!-- ============================================================== -->
-    <div class="profile-text"><a [matMenuTriggerFor]="sdprofile" class=""> Markarn Doe <i
-                class="ti-angle-down font-12 m-l-5"></i></a></div>
-    <mat-menu #sdprofile="matMenu" class="mymegamenu">
+    <!-- <div class="profile-text"><a  class=""> Markarn Doe <i
+                class="ti-angle-down font-12 m-l-5"></i></a></div> -->
+    <!-- <mat-menu #sdprofile="matMenu" class="mymegamenu">
         <button mat-menu-item>
             <mat-icon fontIcon="settings"></mat-icon> Settings </button>
         <button mat-menu-item>
@@ -19,12 +19,12 @@
             <mat-icon fontIcon="notifications_off"></mat-icon> Disable notifications </button>
         <button mat-menu-item>
             <mat-icon fontIcon="exit_to_app"></mat-icon> Sign Out </button>
-    </mat-menu>
+    </mat-menu> -->
 
 </div>
-<mat-nav-list appAccordion>
+<!-- <mat-nav-list appAccordion>
     <mat-list-item appAccordionLink *ngFor="let menuitem of menuItems.getMenuitem()" routerLinkActive="selected">
-        <a class="" appAccordionToggle [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'">
+        <a  [routerLink]="['/', menuitem.state]" *ngIf="menuitem.type === 'link'">
             <mat-icon>{{ menuitem.icon }}</mat-icon>
             <span>{{ menuitem.name }}</span>
             <span fxFlex></span>
@@ -34,4 +34,33 @@
 
     </mat-list-item>
 
+</mat-nav-list> -->
+
+<mat-nav-list>
+    <ng-container *ngFor="let menuitem of menuItems.getMenuitem()">
+
+        <!-- Lien direct -->
+        <a mat-list-item *ngIf="menuitem.type === 'link'" [routerLink]="['/', menuitem.state]"
+            routerLinkActive="selected">
+            <mat-icon>{{ menuitem.icon }}</mat-icon>
+            <span>{{ menuitem.name }}</span>
+        </a>
+
+        <!-- Sous-menu -->
+        <mat-expansion-panel *ngIf="menuitem.type === 'sub'" class="sidebar-expansion-panel">
+            <mat-expansion-panel-header class="sidebar-panel-header">
+                <mat-icon>{{ menuitem.icon }}</mat-icon>
+                <span>{{ menuitem.name }}</span>
+            </mat-expansion-panel-header>
+
+            <mat-nav-list>
+                <a mat-list-item *ngFor="let child of menuitem.children" [routerLink]="['/', child.state]"
+                    routerLinkActive="selected" class="sidebar-child-item">
+                    <mat-icon>{{ child.icon }}</mat-icon>
+                    <span>{{ child.name }}</span>
+                </a>
+            </mat-nav-list>
+        </mat-expansion-panel>
+
+    </ng-container>
 </mat-nav-list>

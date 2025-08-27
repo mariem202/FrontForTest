@@ -1,6 +1,8 @@
 import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MessageService } from 'primeng/api';
 import { CategoriesService } from 'src/app/Services/categories.service';
 import { User8serviceService } from 'src/app/Services/user8service.service';
 import { VoitureServiceService } from 'src/app/Services/voiture-service.service';
@@ -21,6 +23,8 @@ export class AddEditvoitureComponent {
 
   constructor(
     private fb: FormBuilder,
+     private snackBar: MatSnackBar,
+     private messageService: MessageService,
     private voitureService: VoitureServiceService,
     private categorieService: CategoriesService,
     private transporteurService: User8serviceService,
@@ -35,7 +39,8 @@ export class AddEditvoitureComponent {
       transporteurId: [data?.voiture?.transporteurId || '', Validators.required],
       categorieId: [data?.voiture?.categorieId || '', Validators.required],
       typeMatricule: ['', Validators.required],
-    matriculeCar: [data?.voiture?.matriculeCar, Validators.required]
+    matriculeCar: [data?.voiture?.matriculeCar, Validators.required],
+    disponible:true
     });
   }
   matriculePlaceholder = 'Ex: 123 Tunis 456';
@@ -123,17 +128,37 @@ export class AddEditvoitureComponent {
       this.voitureService.updateVoiture( this.data.voiture.matricule,updatedvoiture).subscribe({
         next: () => {
           this.successMessage = 'Voiture modifiée avec succès';
+          //  this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Voiture modifiée avec succès', life: 10000 });
+          // this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'You have accepted' });
+
+
+      this.snackBar.open('✅ Voiture modifiée avec succès', 'Fermer', {
+        duration: 3000,
+        panelClass: ['snackbar-success']
+      });
           this.dialogRef.close(true);
         },
-        error: () => (this.errorMessage = 'Erreur lors de la modification')
+        error: () => {
+          this.snackBar.open('❌ Erreur lors de l\'affectation', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-error']
+          });        }
       });
     } else {
       this.voitureService.addVoiture(voiture).subscribe({
         next: () => {
           this.successMessage = 'Voiture ajoutée avec succès';
+          this.snackBar.open('✅ Voiture ajoutée avec succès', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-success']
+          });
           this.dialogRef.close(true);
         },
-        error: () => (this.errorMessage = 'Erreur lors de l\'ajout')
+        error: () => (this.snackBar.open('❌ Erreur lors de l\'ajout', 'Fermer', {
+          duration: 3000,
+          panelClass: ['snackbar-error']
+        }))
+
       });
     }
   }

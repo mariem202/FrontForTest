@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
   standalone: true,
   imports:[DemoMaterialModule, NgFor, NgIf, RouterModule, CommonModule, MatIconModule],
   templateUrl: './sidebar.component.html',
-  styleUrls: []
+  styleUrls: ['./sidebar.component.scss']
 })
 export class AppSidebarComponent implements OnDestroy {
   mobileQuery: MediaQueryList;

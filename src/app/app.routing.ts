@@ -17,6 +17,7 @@ import { FRTransporterComponent } from './frtransporter/frtransporter.component'
 import { InscriptionComponent } from './inscription/inscription.component';
 import { GestionRoleComponent } from './gestion-role/gestion-role.component';
 import { RSFeuilleRouteComponent } from './rsfeuille-route/rsfeuille-route.component';
+import { AffectationComponent } from './affectation/affectation.component';
 
 export const AppRoutes: Routes = [
   {
@@ -94,6 +95,10 @@ export const AppRoutes: Routes = [
         path: 'resFR',
         component: RSFeuilleRouteComponent // Ajoutez cette ligne pour la route Users
       },
+      {
+        path: 'resAf',
+        component: AffectationComponent // Ajoutez cette ligne pour la route Users
+      }
     ]
   },
   {

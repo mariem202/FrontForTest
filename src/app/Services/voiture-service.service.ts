@@ -18,6 +18,10 @@ export class VoitureServiceService {
       return this.http.get<any[]>(`${this.apiUrl}/voitures-disponibles/${categorieId}`);
     }
 
+    getVoituresDispo(): Observable<any[]> {
+      return this.http.get<any[]>(`${this.apiUrl}/voitures-disponibles`);
+    }
+
     getVoituresParTransporter(transporterId: string): Observable<any[]> {
       return this.http.get<any[]>(`${this.apiUrl}/GetVoitureParTranspoteur/${transporterId}`);
     }

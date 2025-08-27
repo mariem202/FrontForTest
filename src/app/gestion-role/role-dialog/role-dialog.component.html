@@ -13,24 +13,7 @@
             </mat-form-field>
         </div>
 
-        <div>
-            <h3 class="font-medium">Permissions</h3>
-            <div class="mt-2 space-y-4 max-h-60 overflow-y-auto border rounded-lg p-4">
-                <div *ngFor="let category of objectKeys(groupedPermissions)">
-                    <h4 class="font-medium text-sm text-muted-foreground mb-2">{{category}}</h4>
-                    <div class="space-y-2 ml-4">
-                        <mat-checkbox *ngFor="let permission of groupedPermissions[category]"
-                            [checked]="form.get('permissions')?.value.includes(permission.id)"
-                            (change)="onPermissionChange(permission.id, $event)">
-                            <div class="grid gap-1.5 leading-none">
-                                <label class="text-sm font-medium">{{permission.name}}</label>
-                                <p class="text-xs text-muted-foreground">{{permission.description}}</p>
-                            </div>
-                        </mat-checkbox>
-                    </div>
-                </div>
-            </div>
-        </div>
+       
     </form>
 </mat-dialog-content>
 <mat-dialog-actions align="end">

@@ -1,0 +1,175 @@
+/* === Affectation style global === */
+:host {
+    display: block;
+    background-color: #f9fafb;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Titre principal */
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+/* === Grid layout 70%/30% === */
+.grid {
+    display: grid;
+    grid-template-columns: 70% 28%;
+    gap: 2%;
+    margin-bottom: 24px;
+}
+
+/* === Cartes === */
+mat-card {
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid #e5e7eb !important;
+    padding: 0 !important;
+    overflow: hidden;
+    height: 100%;
+}
+
+mat-card-header {
+    padding: 16px 20px !important;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+mat-card-title {
+    font-size: 1.125rem !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    margin-bottom: 0 !important;
+}
+
+mat-card-subtitle {
+    color: #6b7280 !important;
+    font-size: 0.875rem !important;
+    margin-bottom: 0 !important;
+}
+
+mat-card-content {
+    padding: 16px !important;
+}
+
+/* === Table des commandes === */
+table.mat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+
+th.mat-header-cell {
+    color: #4b5563;
+    font-weight: 600;
+    background-color: #f9fafb;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+td.mat-cell {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+tr.mat-row:hover {
+    background-color: #f3f4f6;
+}
+
+tr.selected {
+    background-color: #e0e7ff !important;
+}
+
+/* === Chips === */
+mat-chip {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    padding: 0 8px !important;
+    height: 24px !important;
+}
+
+/* === Boutons === */
+button[mat-raised-button] {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 0 12px !important;
+    height: 36px !important;
+    margin-right: 8px !important;
+}
+
+button[mat-raised-button][color="primary"] {
+    background-color: #4f46e5 !important;
+}
+
+button[mat-raised-button][color="accent"] {
+    background-color: #ec4899 !important;
+}
+
+/* === Liste des transporteurs === */
+.transporteurs mat-card-content {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+mat-list {
+    padding: 0 !important;
+}
+
+mat-list-item {
+    height: auto !important;
+    padding: 16px 0 !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+mat-list-item:last-child {
+    border-bottom: none !important;
+}
+
+.transporteur-info {
+    flex: 1;
+}
+
+.status {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    background-color: #d1fae5;
+    color: #065f46;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    margin-left: 8px;
+}
+
+.status.indispo {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+button[mat-stroked-button] {
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}

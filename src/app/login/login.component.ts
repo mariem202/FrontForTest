@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { AuthService } from '../Services/auth.service';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 
 
 @Component({
@@ -38,7 +40,7 @@ export class LoginComponent {
 showPassword = false;
 loginForm: FormGroup;
 
-constructor(private fb: FormBuilder , private authService: AuthService,
+constructor(private fb: FormBuilder , private authService: AuthService,public dialog: MatDialog,
   private router: Router) {
   this.loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -61,6 +63,22 @@ onSubmit() {
     },
     error: err => {
       alert('Email ou mot de passe invalide');
+    }
+  });
+}
+
+openAforgetMDP(): void {
+  const dialogRef = this.dialog.open(ForgetPasswordComponent, {
+    width: '500px',
+    maxWidth: '90vw',
+    panelClass: 'forget-password-dialog',
+    data: null
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      // Traitement après la fermeture du dialogue
+      console.log('Mot de passe réinitialisé avec succès');
     }
   });
 }

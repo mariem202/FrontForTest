@@ -1,6 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { RoleService } from 'src/app/Services/role.service';
 
 @Component({
   selector: 'app-role-dialog',
@@ -15,6 +16,7 @@ export class RoleDialogComponent {
   constructor(
     private fb: FormBuilder,
     public dialogRef: MatDialogRef<RoleDialogComponent>,
+    private roleService: RoleService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.mode = data.mode;
@@ -23,7 +25,6 @@ export class RoleDialogComponent {
     this.form = this.fb.group({
       name: [data.role?.name || '', Validators.required],
       description: [data.role?.description || ''],
-      permissions: [data.role?.permissions || []]
     });
   }
   objectKeys(obj: any): string[] {
@@ -39,8 +40,17 @@ export class RoleDialogComponent {
   }
 
   save(): void {
+    const role=this.form.value
+    
     if (this.form.valid) {
-      this.dialogRef.close(this.form.value);
+      console.log('role a ajouter :',role)
+      this.roleService.addRole(role).subscribe({
+        next: () => {
+          //this.successMessage = 'Voiture ajoutée avec succès';
+          this.dialogRef.close(true);
+        },
+        error: () => ('Erreur lors de l\'ajout')
+      });
     }
   }
 

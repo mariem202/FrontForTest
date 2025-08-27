@@ -1003,7 +1003,7 @@ exactDate: Date | null= new Date(); // Date du jour par défaut
 //   }
 // }
 
-applyDataFilter() {
+applyDataFilter() { 
   let filtered = [...this.originalData];
    console.log('hi from onInit',filtered)
   // Filtre date

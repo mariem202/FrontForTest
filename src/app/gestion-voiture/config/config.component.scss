@@ -1,0 +1,92 @@
+mat-dialog-content {
+    padding: 20px;
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+}
+
+h2[mat-dialog-title] {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    // color: #1976d2;
+    /* bleu Material */
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+p {
+    margin: 10px 0 20px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+mat-list {
+    background: #fafafa;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 8px;
+}
+
+mat-list-item {
+    border-bottom: 1px solid #eee;
+}
+
+mat-list-item:last-child {
+    border-bottom: none;
+}
+
+mat-icon[mat-list-icon] {
+    color: #4caf50;
+    /* vert check */
+}
+
+.description {
+    font-size: 0.85rem;
+    color: #777;
+    font-style: italic;
+}
+
+mat-selection-list {
+    display: block;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 5px 0;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+mat-list-option {
+    padding: 10px 16px;
+    transition: background 0.2s ease-in-out;
+}
+
+mat-list-option:hover {
+    background: #f0f4ff;
+}
+
+mat-dialog-actions {
+    padding: 16px 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+button[mat-button] {
+    font-weight: 500;
+}
+
+button[mat-raised-button] {
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.1s ease-in-out;
+}
+
+button[mat-raised-button]:hover {
+    transform: translateY(-1px);
+}
+
+mat-list-item .flex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

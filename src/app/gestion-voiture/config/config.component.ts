@@ -3,6 +3,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MegaMenuItem } from 'primeng/api';
 import { forkJoin } from 'rxjs';
 import { MethodeService } from 'src/app/Services/methode.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-config',
@@ -11,6 +13,7 @@ import { MethodeService } from 'src/app/Services/methode.service';
 })
 export class ConfigComponent {
 constructor(private paymentMethodService : MethodeService,
+  private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<ConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data:{ voitureId: string, paymentMethods: any[], hasExistingConfig: boolean}
   ) {}
@@ -21,6 +24,10 @@ addMethods(): void {
   
   if (selectedMethods.length === 0) {
     console.warn('Aucune méthode sélectionnée');
+    this.snackBar.open('⚠️ Aucune méthode sélectionnée', 'Fermer', {
+      duration: 3000,
+      panelClass: ['snackbar-warning']
+    });
     return;
   }
 
@@ -38,10 +45,18 @@ addMethods(): void {
   ).subscribe({
     next: (responses) => {
       console.log('Toutes les affectations réussies:', responses);
+      this.snackBar.open('✅ Méthodes affectées avec succès', 'Fermer', {
+        duration: 3000,
+        panelClass: ['snackbar-success']
+      });
       this.dialogRef.close(true);  // Fermer le dialogue avec succès
     },
     error: (err) => {
       console.error('Erreur lors de l\'affectation:', err);
+      this.snackBar.open('❌ Erreur lors de l\'affectation', 'Fermer', {
+        duration: 3000,
+        panelClass: ['snackbar-error']
+      });
       // Gérer l'erreur (message à l'utilisateur, etc.)
     }
   });

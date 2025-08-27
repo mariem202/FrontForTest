@@ -2,14 +2,19 @@
     <mat-card-content>
         <div class="header">
 
-            <mat-form-field class="search-field" appearance="outline">
-                <mat-label>Rechercher une voiture</mat-label>
-                <input matInput (keyup)="applyFilter()" class ="inputsearch">
+            <!-- Champ de recherche -->
+            <!-- <mat-form-field appearance="outline" class="search-field">
+                <mat-label>Rechercher voiture</mat-label>
+                <input matInput (keyup)="applyFilter($event)" placeholder="Ex: 351 Tunis 784 ou Clio" />
+                <button *ngIf="searchValue" matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+                    <mat-icon>close</mat-icon>
+                </button>
                 <mat-icon matSuffix>search</mat-icon>
-            </mat-form-field>
+            </mat-form-field> -->
             <button mat-raised-button color="primary"  (click)="openAddDialog()">Ajouter Voiture</button>
         </div>
-        
+        <p-toast></p-toast>
+        <!-- <p-confirmdialog></p-confirmdialog> -->
         <table mat-table [dataSource]="voitures" matSort class="mat-elevation-z8">
            
 

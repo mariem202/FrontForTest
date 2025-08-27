@@ -1,75 +1,105 @@
 import { Injectable } from '@angular/core';
+import { AuthService } from 'src/app/Services/auth.service';
 
 export interface Menu {
-  state: string;
+  state?: string;   // optionnel car un "sub" n'a pas forcément de state
   name: string;
-  type: string;
+  type: 'link' | 'sub';  // limité à "link" ou "sub"
   icon: string;
+  children?: Menu[]; 
+  roles?: string[];
 }
 
-const MENUITEMS = [
-  { state: 'dashboard', name: 'Dashboard', type: 'link', icon: 'tab' },
-  { state: 'Voitures', name: 'Voitures', type: 'link', icon: 'tab' },
-  { state: 'Filiales', name: 'Filiales', type: 'link', icon: 'tab' },
-  { state: 'Categories', name: 'Categories', type: 'link', icon: 'tab' },
-  { state: 'Dist', type: 'link', name: 'Distance', icon: 'view_list' },
-  { state: 'F-Route', type: 'link', name: 'Feuille-Route', icon: 'view_list' },
-  { state: 'Transporteur', type: 'link', name: 'Transporteur', icon: 'view_list' },
-  { state: 'Articles', type: 'link', name: 'Articles', icon: 'view_list' },
-  { state: 'Filds', type: 'link', name: 'Filds', icon: 'view_list' },
-  { state: 'Facturation', type: 'link', name: 'Facturation', icon: 'view_list' },
-  { state: 'Tarif', type: 'link', name: 'Tarif', icon: 'view_list' },
-  { state: 'Order', type: 'link', name: 'Filiale.Order', icon: 'view_list' },
-  { state: 'TRFR', type: 'link', name: 'Transportor.FR', icon: 'view_list' },
-  { state: 'resFR', type: 'link', name: 'Responsable.FR', icon: 'view_list' },
+const MENUITEMS: Menu[] = [
+  { state: 'dashboard', name: 'Dashboard', type: 'link', icon: 'tab',roles: ['Admin'] },
 
-  // { state: 'button', type: 'link', name: 'Buttons', icon: 'crop_7_5' },
-  // { state: 'grid', type: 'link', name: 'Grid List', icon: 'view_comfy' },
-  // { state: 'lists', type: 'link', name: 'Lists', icon: 'view_list' },
-  // { state: 'menu', type: 'link', name: 'Menu', icon: 'view_headline' },
-  // { state: 'Effet', type: 'link', name: 'Effet', icon: 'tab' },
-  // { state: 'Effets', type: 'link', name: 'Effets', icon: 'tab' },
-  // { state: 'stepper', type: 'link', name: 'Stepper', icon: 'web' },
-  // {
-  //   state: 'expansion',
-  //   type: 'link',
-  //   name: 'Expansion Panel',
-  //   icon: 'vertical_align_center'
-  // },
-  // { state: 'chips', type: 'link', name: 'Chips', icon: 'vignette' },
-  // { state: 'toolbar', type: 'link', name: 'Toolbar', icon: 'voicemail' },
-  // {
-  //   state: 'progress-snipper',
-  //   type: 'link',
-  //   name: 'Progress snipper',
-  //   icon: 'border_horizontal'
-  // },
-  // {
-  //   state: 'progress',
-  //   type: 'link',
-  //   name: 'Progress Bar',
-  //   icon: 'blur_circular'
-  // },
-  // {
-  //   state: 'dialog',
-  //   type: 'link',
-  //   name: 'Dialog',
-  //   icon: 'assignment_turned_in'
-  // },
-  // { state: 'tooltip', type: 'link', name: 'Tooltip', icon: 'assistant' },
-  // { state: 'snackbar', type: 'link', name: 'Snackbar', icon: 'adb' },
-  // { state: 'slider', type: 'link', name: 'Slider', icon: 'developer_mode' },
-  // {
-  //   state: 'slide-toggle',
-  //   type: 'link',
-  //   name: 'Slide Toggle',
-  //   icon: 'all_inclusive'
-  // }
+  {
+    name: 'Gestion Véhicules',
+    type: 'sub',
+    icon: 'directions_car',
+    roles: ['Administrateur'],
+    children: [
+      { state: 'Voitures', name: 'Voitures', type: 'link', icon: 'directions_car' ,roles: ['Admin'] },
+      { state: 'Categories', name: 'Catégories', type: 'link', icon: 'category',roles: ['Admin'] },
+    ],
+  },
+
+  {
+    name: 'Gestion Filiales',
+    type: 'sub',
+    icon: 'business',
+    roles: ['Résponsable','Administrateur'],
+    children: [
+      { state: 'Filiales', name: 'Filiales', type: 'link', icon: 'apartment',roles: ['Résponsable','Administrateur'] },
+      { state: 'Dist', name: 'Distance', type: 'link', icon: 'map' ,roles: ['Résponsable']},
+      { state: 'Order', name: 'Commandes', type: 'link', icon: 'shopping_cart',roles: ['Résponsable de filiale'] },
+    ],
+  },
+  {
+    name: 'Gestion Filiales',
+    type: 'sub',
+    icon: 'business',
+    roles: ['Résponsable de filiale'],
+    children: [
+      { state: 'Order', name: 'Commandes', type: 'link', icon: 'shopping_cart',roles: ['Résponsable de filiale'] },
+    ],
+  },
+
+  {
+    name: 'Gestion des comptes',
+    type: 'sub',
+    icon: 'local_shipping',
+    roles: ['Administrateur'],
+    children: [
+      { state: 'Transporteur', name: 'Utilisateurs', type: 'link', icon: 'local_shipping',roles: ['Administrateur'] },
+      { state: 'Role', name: 'Roles', type: 'link', icon: 'assignment',roles: ['Administrateur'] },
+      { state: 'TRFR', name: 'Transporteur.FR', type: 'link', icon: 'assignment',roles: ['Transporteur'] },
+
+    ],
+  },
+
+  {
+    name: 'Feuille de Route',
+    type: 'sub',
+    icon: 'supervisor_account',
+    roles: ['Résponsable'],
+    children: [
+      { state: 'resFR', name: 'Responsable.FR', type: 'link', icon: 'person' ,roles: ['Résponsable']},
+      { state: 'resAf', name: 'Responsable Affectation', type: 'link', icon: 'group_work' ,roles: ['Résponsable']},
+    ],
+  },
+
+  {
+    name: 'Opérations',
+    type: 'sub',
+    icon: 'work',
+    roles: ['Administrateur'],
+    children: [
+      // { state: 'Dist', name: 'Distance', type: 'link', icon: 'map' },
+      // { state: 'F-Route', name: 'Feuille de route', type: 'link', icon: 'assignment' },
+      { state: 'Articles', name: 'Articles', type: 'link', icon: 'inventory' ,roles: ['Administrateur']},
+      { state: 'Filds', name: 'Filds', type: 'link', icon: 'layers' ,roles: ['Administrateur']},
+      { state: 'Facturation', name: 'Methode Paiement', type: 'link', icon: 'request_quote' ,roles: ['Administrateur']},
+      { state: 'Tarif', name: 'Tarif', type: 'link', icon: 'price_change',roles: ['Administrateur'] },
+    ],
+  },
 ];
+
+
 
 @Injectable()
 export class MenuItems {
+  constructor(private authService: AuthService) {}
+  
+  // getMenuitem(): Menu[] {
+  //   const role = this.authService.getRole();
+  //   return MENUITEMS;
+  // }
   getMenuitem(): Menu[] {
-    return MENUITEMS;
+    const role = this.authService.getRole(); // ex: "Admin" ou "Transporteur"
+    // console.log('le role de user ',role)
+    if (!role) return [];
+    // filtre les menus + enfants
+    return MENUITEMS.filter(m => !m.roles || m.roles.includes(role));
   }
 }

@@ -20,7 +20,11 @@ export class User8serviceService {
         return this.http.get<any[]>(`${this.api}/GetAllTransorteurs`);
       }
       addTransporteur(transporteur: any): Observable<any> {
-    return this.http.post(this.api, transporteur,{ responseType: 'text' });
+    return this.http.post(`${this.api}/Add-with-role`, transporteur,{ responseType: 'text' });
+  }
+
+  ActiverUser(transporteur: any): Observable<any> {
+    return this.http.post(`${this.api}/activate-with-role`, transporteur,{ responseType: 'text' });
   }
   DesactifUser(SaisieCommentId: string): Observable<any> {
     return this.http.delete(`${this.api}/Delete?SaisieCommentId=${SaisieCommentId}`, { 
@@ -32,5 +36,9 @@ export class User8serviceService {
         return throwError(() => new Error('Erreur lors de la suppression'));
       })
     );
+  }
+
+  changeUserRole(id: number, role: any): Observable<any> {
+    return this.http.put<any>(`${this.api}/${id}/change-role`, { role });
   }
 }

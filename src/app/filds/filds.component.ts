@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MethodeService } from '../Services/methode.service';
 import { MatDialog } from '@angular/material/dialog';
 import { AddFildsComponent } from './add-filds/add-filds.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-filds',
@@ -11,7 +12,8 @@ import { AddFildsComponent } from './add-filds/add-filds.component';
 export class FildsComponent {
 displayedColumns: string[] = ['Nom', 'Type', 'actions'];
 
-  constructor(private articleService: MethodeService,public dialog: MatDialog ){}
+  constructor(private articleService: MethodeService,public dialog: MatDialog ,    private snackBar: MatSnackBar
+  ){}
   searchTerm: string = ''; 
   Articles : any[] = [];
  ngOnInit(): void {
@@ -25,7 +27,7 @@ displayedColumns: string[] = ['Nom', 'Type', 'actions'];
         this.Articles = data;
       },
       (error) => {
-        console.error('Erreur lors du chargement des Articles', error);
+        console.error('Erreur lors du chargement des filds', error);
       }
     );
   }
@@ -67,9 +69,16 @@ getTypeClass(fieldType: string): string {
           //   detail: 'Catégorie supprimée avec succès !' 
           // });
           this.loadVoitures(); // Rafraîchir la liste après suppression
+          this.snackBar.open('✅ supprimé avec succès', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-success']
+          });
         },
         error: (error) => {
-          console.error('Erreur lors de la suppression:', error);
+          {this.snackBar.open('❌ Erreur lors de la suppression', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-error']
+          });}
           // this.messageService.add({ 
           //   severity: 'error', 
           //   summary: 'Erreur', 

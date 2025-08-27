@@ -15,17 +15,17 @@
                             <!-- Type Commande -->
                             <mat-form-field appearance="fill" class="full-width">
                                 <mat-label>Type de Commande</mat-label>
-                                <mat-select [(value)]="typeCommande">
+                                <mat-select [(value)]="formData.typeCommande">
                                     <mat-option value="quotidienne">Commande Quotidienne</mat-option>
                                     <mat-option value="jour_meme">Commande du Jour Même</mat-option>
                                 </mat-select>
                             </mat-form-field>
     
                             <!-- Fréquence -->
-                            <div *ngIf="typeCommande === 'quotidienne'">
+                            <div *ngIf="formData.typeCommande === 'quotidienne'">
                                 <mat-form-field appearance="fill" class="full-width">
                                     <mat-label>Fréquence</mat-label>
-                                    <mat-select [(value)]="frequence">
+                                    <mat-select [(value)]="formData.frequence">
                                         <mat-option value="quotidienne">Tous les jours</mat-option>
                                         <mat-option value="hebdomadaire">Hebdomadaire</mat-option>
                                         <mat-option value="bi_hebdomadaire">Bi-hebdomadaire</mat-option>
@@ -36,12 +36,13 @@
                             <!-- Destination -->
                             <label>Destination (Filiale) :</label>
                             <mat-form-field appearance="fill" class="full-width">
-                                <mat-select [(ngModel)]="selectedFiliale">
+                                <mat-select [(ngModel)]="formData.destinationBranchId" name="destinationBranchId">
                                     <mat-option *ngFor="let f of filiales" [value]="f.filialeid">
                                         {{ f.filialName }}
                                     </mat-option>
                                 </mat-select>
                             </mat-form-field>
+                              
                             
                             <!-- Choix entre poids ou nb articles -->
                             <mat-radio-group [(ngModel)]="choixArticleOuPoids" name="choix" class="row" style="margin-bottom: 1rem;">
@@ -61,7 +62,7 @@
                             <div *ngIf="choixArticleOuPoids === 'details'" class="row">
                                 <label>Article :</label>
                                 <mat-form-field appearance="fill" class="full-width">
-                                    <mat-select [(ngModel)]="selectedArticle">
+                                    <mat-select [(ngModel)]="formData.articleId " name="articleId">
                                         <mat-option *ngFor="let article of articles" [value]="article.id">
                                             {{ article.name }}
                                         </mat-option>                       
@@ -104,9 +105,9 @@
                         </mat-card-header>
                         <mat-card-content>
                             <p><strong>Type:</strong> {{ typeCommande || 'Non sélectionné' }}</p>
-                            <p *ngIf="typeCommande === 'quotidienne'"><strong>Fréquence:</strong> {{ frequence }}</p>
-                            <p><strong>Article:</strong> {{ formData.article || 'Non renseigné' }}</p>
-                            <p><strong>Destination:</strong> {{ formData.destination || 'Non renseignée' }}</p>
+                            <p *ngIf="formData.typeCommande === 'quotidienne'"><strong>Fréquence:</strong> {{ frequence }}</p>
+                            <p><strong>Article:</strong> {{ getArticleName(formData.articleId) || 'Non renseigné' }}</p>
+                            <p><strong>Destination:</strong> {{ getFilialeName(formData.destinationBranchId) || 'Non renseignée' }}</p>
                             <p><strong>Poids:</strong> {{ formData.poids || 'Non renseigné' }} Kg</p>
                         </mat-card-content>
                     </mat-card>

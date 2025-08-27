@@ -1,17 +1,21 @@
 <h2 mat-dialog-title>Ajouter un Transporteur</h2>
 <mat-dialog-content>
     <form [formGroup]="transporteurForm">
-        <mat-form-field appearance="outline">
+
+        <!-- Nom -->
+        <mat-form-field appearance="outline" class="full-width">
             <mat-label>Nom</mat-label>
             <input matInput formControlName="name" required>
         </mat-form-field>
-        
-        <mat-form-field appearance="outline">
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
             <mat-label>Email</mat-label>
             <input matInput formControlName="email" type="email" required>
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
+        <!-- Téléphone -->
+        <mat-form-field appearance="outline" class="full-width">
             <mat-label>Téléphone</mat-label>
             <input matInput formControlName="telephone" type="tel">
             <mat-error *ngIf="transporteurForm.get('telephone')?.hasError('required')">
@@ -21,8 +25,46 @@
                 Le téléphone doit contenir exactement 8 chiffres
             </mat-error>
         </mat-form-field>
+
+        <!-- Rôle (liste déroulante) -->
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rôle</mat-label>
+            <mat-select formControlName="role" required>
+                <mat-option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+    <!-- Mot de passe -->
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" required>
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="transporteurForm.get('password')?.hasError('required')">
+            Le mot de passe est obligatoire
+        </mat-error>
+        <mat-error *ngIf="transporteurForm.get('password')?.hasError('minlength')">
+            Le mot de passe doit contenir au moins 6 caractères
+        </mat-error>
+    </mat-form-field>
+    
+    <!-- Confirmation mot de passe -->
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirmer le mot de passe</mat-label>
+        <input matInput [type]="hideConfirm ? 'password' : 'text'" formControlName="confirmPassword" required>
+        <button mat-icon-button matSuffix type="button" (click)="hideConfirm = !hideConfirm">
+            <mat-icon>{{ hideConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="transporteurForm.hasError('passwordMismatch')">
+            Les mots de passe ne correspondent pas
+        </mat-error>
+    </mat-form-field>
+  
+
     </form>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
     <button mat-button mat-dialog-close>Annuler</button>
     <button mat-raised-button color="primary" [disabled]="!transporteurForm.valid" (click)="onSubmit()">Ajouter</button>

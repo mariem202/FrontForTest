@@ -1,6 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MethodeService } from 'src/app/Services/methode.service';
 
 @Component({
@@ -23,6 +24,7 @@ fieldForm: FormGroup;
 
   constructor(
     private fb: FormBuilder,
+    private snackBar: MatSnackBar,
     public dialogRef: MatDialogRef<AddFildsComponent>,
     private Fildservice: MethodeService,
     @Inject(MAT_DIALOG_DATA) public data: any
@@ -66,15 +68,25 @@ fieldForm: FormGroup;
       this.Fildservice.updatefild( this.data.voiture.id,updatedvoiture).subscribe({
         next: () => {
           this.successMessage = 'fild modifiée avec succès';
+          this.snackBar.open('✅ Voiture modifiée avec succès', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-success']
+          });
           this.dialogRef.close(true);
         },
-        error: () => (this.errorMessage = 'Erreur lors de la modification')
+        error: () => {this.snackBar.open('❌ Erreur lors de l\'affectation', 'Fermer', {
+          duration: 3000,
+          panelClass: ['snackbar-error']
+        });}
       });
     } else {
       this.Fildservice.addArticle(filds).subscribe({
         next: () => {
           console.log("Filds ",filds)
-          this.successMessage = 'Fild  ajoutée avec succès';
+          this.snackBar.open('✅ Voitureajoutée avec succès', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-success']
+          });
           this.dialogRef.close(true);
         },
         error: () => (this.errorMessage = 'Erreur lors de l\'ajout')

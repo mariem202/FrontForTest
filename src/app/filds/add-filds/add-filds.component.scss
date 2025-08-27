@@ -1,0 +1,6 @@
+.dialog-actions-left {
+    display: flex; // active le flex
+    justify-content: flex-start; // aligne les boutons à gauche
+    gap: 8px; // espace entre les boutons
+    padding: 16px 0; // espace vertical
+}

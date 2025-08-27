@@ -5,7 +5,7 @@
         <mat-icon class="avatar-icon">account_circle</mat-icon>
       </div>
 
-      <h2 class="login-title">Sign In</h2>
+      <h2 class="login-title">Se connécter </h2>
 
       <mat-form-field appearance="outline" class="login-input" floatLabel="auto">
         <mat-label>Email</mat-label>
@@ -29,16 +29,12 @@
       </button>
 
       <div class="login-links">
-        <div class="create-account-inline">
-          <span>Vous n'avez pas de compte ?</span>
-          <a href="#">
-            <span>Créer un compte</span>
-          </a>
-        </div>
-        <a href="#" class="login-link">
+        
+        <a class="login-link" (click)="openAforgetMDP()">
           <mat-icon>lock_open</mat-icon>
           <span>Mot de passe oublié ?</span>
         </a>
+
       </div>
     </div>
   </div>

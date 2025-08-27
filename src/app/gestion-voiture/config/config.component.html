@@ -7,10 +7,16 @@
         <p>Cette voiture a déjà des méthodes de paiement configurées :</p>
         <mat-list>
             <mat-list-item *ngFor="let method of data.paymentMethods">
-                <mat-icon mat-list-icon>check_circle</mat-icon>
-                <div mat-line>{{ method.name }}</div>
-                <div *ngIf="method.description" mat-line class="description">{{ method.description }}</div>
+                <div class="flex items-center gap-2">
+                    <mat-icon color="primary">check_circle</mat-icon>
+                    <span>{{ method.name }}</span>
+                </div>
+                <div *ngIf="method.description" class="description">
+                    {{ method.description }}
+                </div>
             </mat-list-item>
+              
+              
         </mat-list>
     </div>
 
