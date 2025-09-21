@@ -116,16 +116,27 @@ table.table td i {
     font-size: 19px;
 }
 
+/* ESPACEMENT ENTRE LE TABLEAU ET LA PAGINATION */
+.table-container {
+    margin-bottom: 30px;
+    /* Espacement ajouté */
+}
+
 .pagination {
     float: right;
-    margin: 0 0 5px;
+    margin: 30px 0 5px;
+    /* Augmentation de la marge supérieure */
+    padding-top: 20px;
+    /* Espacement supplémentaire */
+    border-top: 1px  #eee;
+    /* Ligne de séparation optionnelle */
 }
 
 .pagination li a {
     border: none;
-    font-size: 13px;
-    min-width: 30px;
-    min-height: 30px;
+    font-size: 9px;
+    min-width: 15px;
+    min-height: 15px;
     padding: 0 10px;
     color: #999;
     margin: 0 2px;
@@ -163,5 +174,24 @@ table.table td i {
 
 .btnadd {
     margin-left: 450px;
+}
 
+/* Styles spécifiques pour Angular Material Paginator */
+mat-paginator {
+    margin-top: 30px !important;
+    /* Espacement important */
+    padding: 15px 0 !important;
+}
+
+/* Pour le conteneur du tableau */
+mat-card.container {
+    padding-bottom: 20px;
+    /* Espacement en bas de la carte */
+}
+
+/* Optionnel : Ajouter un espacement supplémentaire */
+.pagination-spacer {
+    height: 25px;
+    display: block;
+    content: '';
 }

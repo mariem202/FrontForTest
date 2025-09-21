@@ -11,7 +11,7 @@ export interface Menu {
 }
 
 const MENUITEMS: Menu[] = [
-  { state: 'dashboard', name: 'Dashboard', type: 'link', icon: 'tab',roles: ['Admin'] },
+  { state: 'dashboard', name: 'Dashboard', type: 'link', icon: 'tab',roles: ['Administrateur'] },
 
   {
     name: 'Gestion Véhicules',
@@ -32,7 +32,7 @@ const MENUITEMS: Menu[] = [
     children: [
       { state: 'Filiales', name: 'Filiales', type: 'link', icon: 'apartment',roles: ['Résponsable','Administrateur'] },
       { state: 'Dist', name: 'Distance', type: 'link', icon: 'map' ,roles: ['Résponsable']},
-      { state: 'Order', name: 'Commandes', type: 'link', icon: 'shopping_cart',roles: ['Résponsable de filiale'] },
+     // { state: 'Order', name: 'Commandes', type: 'link', icon: 'shopping_cart',roles: ['Résponsable de filiale'] },
     ],
   },
   {
@@ -97,7 +97,7 @@ export class MenuItems {
   // }
   getMenuitem(): Menu[] {
     const role = this.authService.getRole(); // ex: "Admin" ou "Transporteur"
-    // console.log('le role de user ',role)
+     console.log('le role de user ',role)
     if (!role) return [];
     // filtre les menus + enfants
     return MENUITEMS.filter(m => !m.roles || m.roles.includes(role));

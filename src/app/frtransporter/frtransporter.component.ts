@@ -358,7 +358,7 @@ async submitFR() {
     MatriculeVoiture: formValue.voitureId,
     CoutTotal: this.calculatedPrice,
     distanceTotal:this.getTotalDistance(),
-    validation:true,
+    validation:false,
     dateCeation:new Date().toLocaleDateString('fr-CA'),
     distancesSegment: [] // Initialiser le tableau des segments
   };

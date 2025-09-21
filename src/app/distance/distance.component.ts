@@ -27,6 +27,15 @@ distances:any []=[]
   ngOnInit(): void {
     this.loadDistances();
   }
+  contentLoaded = false;
+
+  ngAfterViewInit() {
+    // Marquer le contenu comme chargé après un délai minimal
+    setTimeout(() => {
+      this.contentLoaded = true;
+    }, 100);
+  }
+  
 
   handleFilialeChange(data: { from: string, to: string }) {
     this.fromAddress = data.from;

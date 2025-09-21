@@ -15,6 +15,6 @@ export class AppHeaderComponent {
     localStorage.clear()
 
     // Rediriger vers la page de login
-    this.router.navigate(['/auth']);
+    this.router.navigate(['/login']);
   }
 }

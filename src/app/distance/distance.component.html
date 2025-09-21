@@ -8,6 +8,7 @@
     [to]="toAddress"
     (onDistanceCalculated)="handleDistanceCalculated($event)"></app-map>
   </div>
+ 
   <!-- column -->
   <!-- column -->
   <div class="col-lg-4 col-sm-12">
@@ -26,7 +27,7 @@
     </mat-expansion-panel-header>
     <div class="fr-list-container">
 
-      <table mat-table [dataSource]="  distances" matSort class="mat-elevation-z8">
+      <table mat-table [dataSource]="  distances" matSort class="mat-elevation-z8" aria-label="Liste des distances">
         <ng-container matColumnDef="filialNamedepart">
           <th mat-header-cell *matHeaderCellDef>De filiale</th>
           <td mat-cell *matCellDef="let transporteur">{{ transporteur.filialNamedepart }}</td>

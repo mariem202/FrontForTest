@@ -17,6 +17,7 @@ interface JwtPayload {
 export class AuthService {
 
   private apiUrl = 'http://localhost:5000/api/auth'; // adapte au besoin
+  private api = 'http://localhost:5000/api/Transorteur';
 
   constructor(private http: HttpClient) {}
 
@@ -24,6 +25,17 @@ export class AuthService {
     return this.http.post<{ token: string }>(`${this.apiUrl}/login`, credentials);
   }
 
+  isAuthenticated(): boolean {
+    const token = this.getToken();
+    if (!token) return false;
+
+    try {
+      const decoded: any = jwtDecode(token);
+      return decoded.exp > Date.now() / 1000;
+    } catch {
+      return false;
+    }
+  }
   register(data: any): Observable<any> {
     return this.http.post('http://localhost:5000/api/auth', data);
   }
@@ -44,10 +56,23 @@ export class AuthService {
 
   getRole(): string | null {
     const user = this.getUser();
-    // console.log("user connected",user)
+    // console.log("user connected role",user)
     return user ? user.role : null; // simple, pas de URI compliquée
   }
- 
+
+    getUserInformation(id: string): Observable<any[]> {
+      return this.http.get<any>(`${this.apiUrl}/GetByid?id=${id}`);
+    }
+    resetPassword(email: string, newPassword: string): Observable<any> {
+      const body = { email, newPassword };
+      return this.http.post(`${this.apiUrl}/reset-password`, body);
+    }
+
+    updateUser(id: string, userData: any): Observable<any> {
+      return this.http.put(`${this.api}/${id}`, userData, { responseType: 'text' });
+    }
+
+    
 
   
 

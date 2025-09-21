@@ -1,41 +1,29 @@
 <mat-card>
   <mat-card-content>
-    <mat-card-title>Our Visitors</mat-card-title>
-    <mat-card-subtitle>Different Devices Used to Visit</mat-card-subtitle>
+    <mat-card-title>Feuilles de Route</mat-card-title>
+    <mat-card-subtitle>Statistiques des Feuilles de Route</mat-card-subtitle>
     <div class="piechart">
-      <apx-chart
-        [series]="VisitorChartOptions.series"
-        [chart]="VisitorChartOptions.chart"
-        [labels]="VisitorChartOptions.labels"
-        [responsive]="VisitorChartOptions.responsive"
-        [tooltip]="VisitorChartOptions.tooltip"
-        [legend]="VisitorChartOptions.legend"
-        [colors]="VisitorChartOptions.colors"
-        [dataLabels]="VisitorChartOptions.dataLabels"
-        [plotOptions]="VisitorChartOptions.plotOptions"
-        [stroke]="VisitorChartOptions.stroke"
-      >
+      <apx-chart #visitorChart [series]="VisitorChartOptions.series!" [chart]="VisitorChartOptions.chart"
+        [labels]="VisitorChartOptions.labels!" [colors]="VisitorChartOptions.colors!"
+        [plotOptions]="VisitorChartOptions.plotOptions" [tooltip]="VisitorChartOptions.tooltip"
+        [dataLabels]="VisitorChartOptions.dataLabels" [stroke]="VisitorChartOptions.stroke"
+        [legend]="VisitorChartOptions.legend" [responsive]="VisitorChartOptions.responsive!">
       </apx-chart>
     </div>
   </mat-card-content>
+
   <hr />
+
   <mat-card-content>
     <ul class="list-inline text-center">
-      <li>
-        <h6 class="text-success m-0">
-          <i class="mdi mdi-checkbox-blank-circle font-10 m-r-10"></i>Mobile
-        </h6>
-      </li>
-      <li>
-        <h6 class="text-info m-0">
-          <i class="mdi mdi-checkbox-blank-circle font-10 m-r-10"></i>Desktop
-        </h6>
-      </li>
-      <li>
-        <h6 class="text-purple m-0">
-          <i class="mdi mdi-checkbox-blank-circle font-10 m-r-10"></i>Tablet
+      <li *ngFor="let label of VisitorChartOptions.labels; let i = index">
+        <h6 class="m-0">
+          <i class="mdi mdi-checkbox-blank-circle font-10 m-r-10"
+            [ngStyle]="{'color': VisitorChartOptions.colors?.[i]}"></i>
+          {{ label }}
         </h6>
       </li>
     </ul>
+    
   </mat-card-content>
 </mat-card>

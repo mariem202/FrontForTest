@@ -9,6 +9,9 @@ import { forkJoin } from 'rxjs';
 import { VoitureServiceService } from '../Services/voiture-service.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VoituresTransporteurComponent } from './voitures-transporteur/voitures-transporteur.component';
+import { RoleService } from '../Services/role.service';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+
 
 @Component({
   selector: 'app-transporteur',
@@ -16,12 +19,17 @@ import { VoituresTransporteurComponent } from './voitures-transporteur/voitures-
   styleUrls: ['./transporteur.component.scss']
 })
 export class TransporteurComponent {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
 displayedColumns: string[] = [ 'select','name', 'email', 'telephone','status', 'actions'];
 displayedColumns2: string[] = [ 'name', 'email', 'telephone', 'actions'];
 
+pageSize = 10;
+pageIndex = 0;
+totalItems = 0;
   dataSource!: MatTableDataSource<Transporteur>;
   transporteurs: Transporteur[] = [];
   transloc : any[] = [];
+  filteredTransporteurs: any[] = [];
 
   // @ViewChild(MatSort) sort: MatSort;
 
@@ -35,6 +43,17 @@ displayedColumns2: string[] = [ 'name', 'email', 'telephone', 'actions'];
   ngOnInit(): void {
     this.loadTransporteurs();
     this.loadlocalTransporteurs();
+    console.log("les transp",this.transloc)
+    this.filteredTransporteurs = this.transloc;
+
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value.toLowerCase();
+    
+    this.filteredTransporteurs = this.transporteurs.filter(transporteur => 
+      transporteur.name.toLowerCase().includes(filterValue)
+    );
   }
 
   loadTransporteurs(): void {
@@ -89,8 +108,15 @@ displayedColumns2: string[] = [ 'name', 'email', 'telephone', 'actions'];
 }
    loadlocalTransporteurs(): void {
     this.transporteurService.getlocalusers().subscribe({
-      next: (data) => {
+      next: (data:any) => {
         this.transloc = data;
+        this.dataSource.data = data.items; // Les éléments de la page courante
+      this.totalItems = data.totalCount; // Le nombre total d'éléments
+      this.totalItems = this.filteredTransporteurs.length;
+    this.updatePaginatedData();
+        
+    this.filteredTransporteurs = this.transloc;
+    console.log("les transp",this.filteredTransporteurs)
         //this.dataSource.sort = this.sort;
       },
       error: (err) => {
@@ -99,10 +125,35 @@ displayedColumns2: string[] = [ 'name', 'email', 'telephone', 'actions'];
     });
   }
 
-  applyFilter(event: Event): void {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+
+  updatePaginatedData() {
+    const startIndex = this.pageIndex * this.pageSize;
+    const endIndex = startIndex + this.pageSize;
+    this.dataSource.data = this.filteredTransporteurs.slice(startIndex, endIndex);
   }
+
+  onPageChange(event: PageEvent) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.updatePaginatedData();
+  }
+
+
+  // onPageChange(event: PageEvent) {
+  //   this.pageIndex = event.pageIndex;
+  //   this.pageSize = event.pageSize;
+  //   this.loadTransporteurs();
+  // }
+  
+  // Dans le ngOnInit ou après l'initialisation
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator; // Si vous utilisez une référence avec ViewChild
+  }
+
+  // applyFilter(event: Event): void {
+  //   const filterValue = (event.target as HTMLInputElement).value;
+  //   this.dataSource.filter = filterValue.trim().toLowerCase();
+  // }
 
   openAddDialog(): void {
     const dialogRef = this.dialog.open(AddTransporteurComponent, {

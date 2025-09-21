@@ -5,36 +5,40 @@
         <mat-icon class="avatar-icon">account_circle</mat-icon>
       </div>
 
-      <h2 class="login-title">Se connécter </h2>
+      <h2 class="login-title">Se connecter</h2>
 
       <mat-form-field appearance="outline" class="login-input" floatLabel="auto">
         <mat-label>Email</mat-label>
         <mat-icon matPrefix>person</mat-icon>
-        <input matInput formControlName="email" placeholder="Enter your email">
+        <input matInput formControlName="email" placeholder="Entrez votre email" type="email">
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          L'email est obligatoire
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="login-input" floatLabel="auto">
-        <mat-label>Password</mat-label>
+        <mat-label>Mot de passe</mat-label>
         <mat-icon matPrefix>lock</mat-icon>
-        <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password"
-          placeholder="Enter your password">
-        <button mat-icon-button matSuffix (click)="togglePasswordVisibility()"
+        <input matInput [type]="showPassword ? 'text' : 'password'" data-cy="password" formControlName="password"
+          placeholder="Entrez votre mot de passe">
+        <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()"
           [attr.aria-label]="'Toggle password visibility'">
           <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          Le mot de passe est obligatoire
+        </mat-error>
       </mat-form-field>
 
-      <button mat-flat-button color="primary" class="login-button" type="submit">
+      <button mat-flat-button color="primary" class="login-button" type="submit" [disabled]="loginForm.invalid">
         <mat-icon>login</mat-icon>&nbsp;&nbsp;Se connecter
       </button>
 
       <div class="login-links">
-        
         <a class="login-link" (click)="openAforgetMDP()">
           <mat-icon>lock_open</mat-icon>
           <span>Mot de passe oublié ?</span>
         </a>
-
       </div>
     </div>
   </div>

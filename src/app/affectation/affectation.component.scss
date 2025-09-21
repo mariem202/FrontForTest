@@ -1,175 +1,212 @@
-/* === Affectation style global === */
-:host {
-    display: block;
-    background-color: #f9fafb;
-    min-height: 100vh;
-    padding: 24px;
-    font-family: 'Inter', sans-serif;
-}
-
+/* Container principal */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
+    padding: 20px;
+    max-width: 100%;
+    overflow-x: hidden; }
+
+/* Filtres modernes alignés */
+.filters-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
-/* Titre principal */
-h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 0.5rem;
+.filter-field {
+    min-width: 180px;
+    flex: 1; }
+
+.reset-btn {
+    height: 56px;
+    /* Même hauteur que les champs de filtre */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    margin-top: 5px;
+    /* Compensation pour l'alignement vertical */ }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filters-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+    
+            .filter-field {
+                width: 100%;
+            }
+    
+            .reset-btn {
+                width: 100%;
+                margin-top: 0;
+            } }
+
+/* Contenu principal */
+.main-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
 }
 
-p {
-    color: #6b7280;
-    margin-bottom: 2rem;
+.commandes-section {
+    flex: 2;
+    min-width: 0;
+    /* Important pour le responsive */
 }
 
-/* === Grid layout 70%/30% === */
-.grid {
-    display: grid;
-    grid-template-columns: 70% 28%;
-    gap: 2%;
-    margin-bottom: 24px;
+.transporteurs-section {
+    flex: 1;
+    min-width: 300px;
+    position: sticky;
+    top: 20px;
 }
 
-/* === Cartes === */
+.transporteurs-section.hidden {
+    opacity: 0.5;
+}
+
+/* Container pour le tableau avec défilement horizontal */
+.table-container {
+    overflow-x: auto;
+    width: 100%;
+    max-height: 600px;
+}
+
+/* Tableau personnalisé */
+.custom-table {
+    min-width: 900px;
+    width: 100%;
+}
+
+/* Ajustement des colonnes */
+.custom-table th,
+.custom-table td {
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+/* Cartes */
 mat-card {
-    border-radius: 12px !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
-    border: 1px solid #e5e7eb !important;
-    padding: 0 !important;
-    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.commandes-card {
     height: 100%;
 }
 
-mat-card-header {
-    padding: 16px 20px !important;
-    background-color: #f9fafb;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-mat-card-title {
-    font-size: 1.125rem !important;
-    font-weight: 600 !important;
-    color: #111827 !important;
-    margin-bottom: 0 !important;
-}
-
-mat-card-subtitle {
-    color: #6b7280 !important;
-    font-size: 0.875rem !important;
-    margin-bottom: 0 !important;
-}
-
-mat-card-content {
-    padding: 16px !important;
-}
-
-/* === Table des commandes === */
-table.mat-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.875rem;
-}
-
-th.mat-header-cell {
-    color: #4b5563;
-    font-weight: 600;
-    background-color: #f9fafb;
-    padding: 12px 16px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-td.mat-cell {
-    padding: 12px 16px;
-    border-bottom: 1px solid #e5e7eb;
-    vertical-align: middle;
-}
-
-tr.mat-row:hover {
-    background-color: #f3f4f6;
-}
-
-tr.selected {
-    background-color: #e0e7ff !important;
-}
-
-/* === Chips === */
-mat-chip {
-    font-size: 0.75rem !important;
-    font-weight: 500 !important;
-    padding: 0 8px !important;
-    height: 24px !important;
-}
-
-/* === Boutons === */
-button[mat-raised-button] {
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    padding: 0 12px !important;
-    height: 36px !important;
-    margin-right: 8px !important;
-}
-
-button[mat-raised-button][color="primary"] {
-    background-color: #4f46e5 !important;
-}
-
-button[mat-raised-button][color="accent"] {
-    background-color: #ec4899 !important;
-}
-
-/* === Liste des transporteurs === */
-.transporteurs mat-card-content {
-    max-height: 500px;
+.transporteurs-card {
+    max-height: 600px;
     overflow-y: auto;
 }
 
-mat-list {
-    padding: 0 !important;
+/* Boutons d'action */
+.action-buttons {
+    display: flex;
+    gap: 8px;
 }
 
-mat-list-item {
+.action-buttons button {
+    font-size: 12px;
+    padding: 0 8px;
+}
+
+/* Liste des transporteurs */
+.transporteurs-list {
+    padding: 0;
+}
+
+.transporteur-item {
     height: auto !important;
-    padding: 16px 0 !important;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-mat-list-item:last-child {
-    border-bottom: none !important;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .transporteur-info {
     flex: 1;
 }
 
+.transporteur-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.transporteur-details,
+.transporteur-matricule {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
 .status {
-    display: inline-block;
-    padding: 0.125rem 0.5rem;
-    background-color: #d1fae5;
-    color: #065f46;
-    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
     font-weight: 500;
-    border-radius: 9999px;
-    margin-left: 8px;
+}
+
+.status.dispo {
+    background-color: #e8f5e9;
+    color: #2e7d32;
 }
 
 .status.indispo {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #ffebee;
+    color: #c62828;
 }
 
-button[mat-stroked-button] {
-    border-radius: 6px !important;
-    font-weight: 500 !important;
+.affecter-btn {
+    white-space: nowrap;
 }
 
-/* === Responsive === */
-@media (max-width: 768px) {
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .transporteurs-section {
+        position: static;
+        width: 100%;
     }
 }
+
+@media (max-width: 768px) {
+    .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .filter-field {
+        width: 100%;
+    }
+
+    .reset-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .transporteur-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .affecter-btn {
+        align-self: flex-end;
+    } }

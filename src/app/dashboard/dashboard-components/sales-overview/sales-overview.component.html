@@ -1,4 +1,4 @@
-<mat-card>
+<!-- <mat-card>
   <mat-card-content>
     <div class="d-flex flex-wrap">
       <div>
@@ -36,6 +36,53 @@
         [grid]="chartOptions.grid"
       >
       </apx-chart>
+    </div>
+  </mat-card-content>
+</mat-card> -->
+<mat-card >
+  <mat-card-content>
+    <div>
+      <!-- Titres -->
+      <mat-card-title>Évolution mensuelle des distances parcourues</mat-card-title>
+      <mat-card-subtitle>Par transporteur</mat-card-subtitle>
+
+      <!-- Filtres côte à côte -->
+      <form [formGroup]="form" style="display: flex; gap: 16px; margin: 20px 0; align-items: center;">
+        <!-- Sélecteur année -->
+        <mat-form-field appearance="outline" style="min-width: 120px;">
+          <mat-label>Année</mat-label>
+          <mat-select formControlName="year" (selectionChange)="loadDistanceData()">
+            <mat-option *ngFor="let year of years" [value]="year">
+              {{ year }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Sélecteur transporteur -->
+        <mat-form-field appearance="outline" style="min-width: 200px;">
+          <mat-label>Transporteur</mat-label>
+          <mat-select formControlName="transporteurId" (selectionChange)="loadDistanceData()">
+            <mat-option *ngFor="let t of transporteurs" [value]="t.id">
+              {{ t.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+
+      <!-- Chart -->
+      <div style="width: 100%; min-height: 400px;">
+        <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
+          [yaxis]="chartOptions.yaxis" [stroke]="chartOptions.stroke" [dataLabels]="chartOptions.dataLabels"
+          [markers]="chartOptions.markers" [colors]="chartOptions.colors" [grid]="chartOptions.grid"
+          [tooltip]="chartOptions.tooltip">
+        </apx-chart>
+      </div>
+
+      <!-- Indicateur de chargement -->
+      <div *ngIf="isLoading" style="text-align: center; margin: 20px;">
+        <mat-spinner diameter="40" style="margin: 0 auto;"></mat-spinner>
+        <p>Chargement des données...</p>
+      </div>
     </div>
   </mat-card-content>
 </mat-card>

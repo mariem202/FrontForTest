@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../Services/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -40,12 +41,20 @@ export class LoginComponent {
 showPassword = false;
 loginForm: FormGroup;
 
-constructor(private fb: FormBuilder , private authService: AuthService,public dialog: MatDialog,
-  private router: Router) {
+constructor(private fb: FormBuilder , private authService: AuthService,public dialog: MatDialog,     private snackBar: MatSnackBar,
+
+  private router: Router , private route: ActivatedRoute)    
+  {
   this.loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required]
   });
+}
+
+ngOnInit(): void {
+  if (this.authService.isAuthenticated()) {
+    this.router.navigate(['/dashboard']);
+  }
 }
 
 togglePasswordVisibility(): void {
@@ -53,18 +62,58 @@ togglePasswordVisibility(): void {
 }
 
 onSubmit() {
-  if (this.loginForm.invalid) return;
+  this.markFormGroupTouched(this.loginForm);
+
+    if (this.loginForm.invalid) {
+      this.showFormErrors();
+      return;
+    }
   console.log("login deb")
   this.authService.login(this.loginForm.value).subscribe({
     next: (res: any) => {
       console.log("login")
       localStorage.setItem('token', res.token); // store the token
-      this.router.navigate(['/dashboard']); // redirect after login
+      //this.router.navigate(['/dashboard']); // redirect after login
+      this.snackBar.open('✅ Bienvenue, connexion réussie', 'Fermer', {
+        duration: 3000,
+        panelClass: ['snackbar-success']
+      });
+      const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+      this.router.navigate([returnUrl]);
     },
     error: err => {
-      alert('Email ou mot de passe invalide');
+      this.snackBar.open('❌ Vérifiez votre email ou mot de passe', 'Fermer', {
+        duration: 3000,
+        panelClass: ['snackbar-error']
+      });
     }
   });
+}
+
+private markFormGroupTouched(formGroup: FormGroup): void {
+  Object.keys(formGroup.controls).forEach(key => {
+    const control = formGroup.get(key);
+    if (control instanceof FormGroup) {
+      this.markFormGroupTouched(control);
+    } else {
+      control?.markAsTouched();
+    }
+  });
+}
+
+// Afficher un message d'erreur général si le formulaire est invalide
+private showFormErrors(): void {
+  if (this.loginForm.get('email')?.hasError('required')) {
+    this.snackBar.open('❌ L\'email est obligatoire', 'Fermer', {
+      duration: 3000,
+      panelClass: ['snackbar-error']
+    });
+  } else if (this.loginForm.get('password')?.hasError('required')) {
+    this.snackBar.open('❌ Le mot de passe est obligatoire', 'Fermer', {
+      duration: 3000,
+      panelClass: ['snackbar-error']
+    });
+  }
 }
 
 openAforgetMDP(): void {

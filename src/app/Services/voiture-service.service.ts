@@ -22,6 +22,15 @@ export class VoitureServiceService {
       return this.http.get<any[]>(`${this.apiUrl}/voitures-disponibles`);
     }
 
+    affecterVoiture(matricule: string): Observable<any> {
+      return this.http.put(`${this.apiUrl}/affecter/${matricule}`,{}, { responseType: 'text' });
+    }
+  
+    // ✅ Libérer une voiture (Disponible = true)
+    libererVoiture(matricule: string): Observable<any> {
+      return this.http.put(`${this.apiUrl}/liberer/${matricule}`, {},{ responseType: 'text' });
+    }
+
     getVoituresParTransporter(transporterId: string): Observable<any[]> {
       return this.http.get<any[]>(`${this.apiUrl}/GetVoitureParTranspoteur/${transporterId}`);
     }

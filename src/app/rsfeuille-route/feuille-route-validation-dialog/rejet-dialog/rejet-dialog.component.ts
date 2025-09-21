@@ -21,10 +21,13 @@ export class RejetDialogComponent {
       return;
     }
 
+    
+
     this.feuilleRouteService.rejectFeuilleRoute(this.data.feuilleId, this.commentaire).subscribe({
       next: () => {
         this.snackBar.open('Feuille rejetée avec succès', 'Fermer', { duration: 3000 });
-        this.dialogRef.close(true); // Ferme le dialogue et retourne true
+        this.dialogRef.close(this.commentaire);
+        // Ferme le dialogue et retourne true
       },
       error: (err) => {
         console.error('Erreur:', err);

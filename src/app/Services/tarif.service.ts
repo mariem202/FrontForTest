@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -27,4 +27,15 @@ export class TarifService {
         updateTarif(id: number, Voiture: any): Observable<any> {
         return this.http.put(`${this.apiUrl}/${id}`, Voiture, { responseType: 'text' });
       }
+
+       deleteTarif(id: string): Observable<any> {
+            return this.http.delete(`${this.apiUrl}/Delete/${id}`, { 
+              responseType: 'text'  // Permet d'accepter une réponse texte au lieu d'un objet vide
+            }).pipe(
+              catchError((error) => {
+                console.error('Erreur lors de la suppression:', error);
+                return throwError(() => new Error('Erreur lors de la suppression'));
+              })
+            );
+          }
 }

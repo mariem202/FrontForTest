@@ -20,9 +20,9 @@ export class FilialeCommandeComponent {
   console.log("fil",this.filiales)
   this.filialService.getFilialeslocal().subscribe(data => this.filiales = data);
 }
-  selectedType: 'cotidienne' | 'jour-meme' | null = null;
+  selectedType: 'Quotidienne' | 'jour-meme' | null = null;
 
-  selectCommandType(type: 'cotidienne' | 'jour-meme') {
+  selectCommandType(type: 'Quotidienne' | 'jour-meme') {
     this.selectedType = type;
   }
 
@@ -71,7 +71,7 @@ export class FilialeCommandeComponent {
     };
     this.orderService.addCommande(orderPayload).subscribe({
       next: (res) => {
-        console.log('Commande créée:', res);
+        console.log('Commande créée:', orderPayload);
         alert('Commande créée avec succès !');
       },
       error: (err) => {

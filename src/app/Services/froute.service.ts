@@ -26,15 +26,49 @@ export class FRouteService {
       //   return this.http.put(`${this.api}/Reject/${id}`, { comment });
       // }
 
-      rejectFeuilleRoute(id: string, commentaire: string): Observable<any> {
+      // rejectFeuilleRoute(id: string, commentaire: string): Observable<any> {
+      //   return this.http.put(
+      //     `${this.api}/Reject/${id}`,
+      //     JSON.stringify(commentaire), // Envoie directement le string
+      //     {
+      //       headers: new HttpHeaders({
+      //         'Content-Type': 'application/json'
+      //       })
+      //     },{ responseType: 'text' }
+      //   );
+      // }
+
+      rejectFeuilleRoute(id: string, commentaire: string): Observable<string> {
         return this.http.put(
           `${this.api}/Reject/${id}`,
-          JSON.stringify(commentaire), // Envoie directement le string
+          JSON.stringify(commentaire),
           {
             headers: new HttpHeaders({
               'Content-Type': 'application/json'
-            })
+            }),
+            responseType: 'text' // Important: spécifier que la réponse est du texte
           }
         );
+      }
+
+      // enregistrerFacturePDF(formData: FormData): Observable<any> {
+      //   return this.http.post(`${this.api}/EnregistrerFacture`, formData);
+      // }
+
+      // enregistrerFacturePDF(feuilleId: number, pdfBlob: Blob, numeroFacture: string): Observable<any> {
+      //   const formData = new FormData();
+      //   formData.append('file', pdfBlob, `facture_${numeroFacture}.pdf`);
+      //   formData.append('numeroFacture', numeroFacture);
+      //    console.log("formData ",formData)
+      //   return this.http.put(`${this.api}/EnregistrerFacture/${feuilleId}`, formData);
+      // }
+
+      enregistrerFacturePDF(feuilleId: number, pdfBlob: Blob, numeroFacture: string): Observable<any> {
+        const formData = new FormData();
+        formData.append('file', pdfBlob, `facture_${numeroFacture}.pdf`);
+        formData.append('numeroFacture', numeroFacture);
+        
+        console.log("Envoi de la facture pour la feuille ID:", feuilleId);
+        return this.http.put(`${this.api}/EnregistrerFacture/${feuilleId}`, formData);
       }
 }

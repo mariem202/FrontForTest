@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { HttpClient } from '@angular/common/http';
 import { RejetDialogComponent } from './rejet-dialog/rejet-dialog.component';
 import { FRouteService } from 'src/app/Services/froute.service';
+import { FactureGeneratorComponent } from './facture-generator/facture-generator.component';
 
 @Component({
   selector: 'app-feuille-route-validation-dialog',
@@ -218,10 +219,32 @@ valider(): void {
       data: { feuilleId: feuilleId }
     });
   
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        // Rafraîchir la liste ou faire une action si nécessaire
-        this.loadFeuillesRoute();
+    dialogRef.afterClosed().subscribe(commentaire => {
+      if (commentaire) {
+        // Si un commentaire a été saisi, procéder au rejet
+        this.rejeter(commentaire);
+      }
+    });
+  
+  }
+
+  rejeter(commentaire: string): void {
+   
+    
+    this.feuilleRouteService.rejectFeuilleRoute(this.data.feuille.id, commentaire).subscribe({
+      next: (response: any) => {
+        // Fermer le dialogue principal AVEC les informations de rejet
+        this.dialogRef.close({ 
+          action: 'reject', 
+          feuilleId: this.data.feuille.id,
+          commentaire: commentaire
+        });
+        
+        this.snackBar.open('Feuille rejetée avec succès', 'Fermer', { duration: 3000 });
+      },
+      error: (err) => {
+        console.error('Erreur rejet', err);
+        this.snackBar.open('Erreur lors du rejet', 'Fermer', { duration: 3000 });
         
       }
     });
@@ -242,7 +265,7 @@ valider(): void {
     });
   }
   
-  
+ 
   
   get enAttenteCount(): number {
     return this.FRoutes.filter(f => f.validation === false && f.estRejetee === false).length;

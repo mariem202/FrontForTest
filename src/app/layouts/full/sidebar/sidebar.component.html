@@ -38,29 +38,27 @@
 
 <mat-nav-list>
     <ng-container *ngFor="let menuitem of menuItems.getMenuitem()">
-
         <!-- Lien direct -->
-        <a mat-list-item *ngIf="menuitem.type === 'link'" [routerLink]="['/', menuitem.state]"
-            routerLinkActive="selected">
-            <mat-icon>{{ menuitem.icon }}</mat-icon>
-            <span>{{ menuitem.name }}</span>
+        <a mat-list-item *ngIf="menuitem.type === 'link'" [routerLink]="['/', menuitem.state]" routerLinkActive="selected"
+            class="sidebar-item">
+            <mat-icon class="sidebar-icon">{{ menuitem.icon }}</mat-icon>
+            <span class="sidebar-text">{{ menuitem.name }}</span>
         </a>
-
+    
         <!-- Sous-menu -->
         <mat-expansion-panel *ngIf="menuitem.type === 'sub'" class="sidebar-expansion-panel">
             <mat-expansion-panel-header class="sidebar-panel-header">
-                <mat-icon>{{ menuitem.icon }}</mat-icon>
-                <span>{{ menuitem.name }}</span>
+                <mat-icon class="sidebar-icon">{{ menuitem.icon }}</mat-icon>
+                <span class="sidebar-text">{{ menuitem.name }}</span>
             </mat-expansion-panel-header>
-
-            <mat-nav-list>
+    
+            <mat-nav-list class="submenu-list">
                 <a mat-list-item *ngFor="let child of menuitem.children" [routerLink]="['/', child.state]"
                     routerLinkActive="selected" class="sidebar-child-item">
-                    <mat-icon>{{ child.icon }}</mat-icon>
-                    <span>{{ child.name }}</span>
+                    <mat-icon class="sidebar-icon">{{ child.icon }}</mat-icon>
+                    <span class="sidebar-text">{{ child.name }}</span>
                 </a>
             </mat-nav-list>
         </mat-expansion-panel>
-
-    </ng-container>
+        </ng-container>
 </mat-nav-list>

@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { LocationStrategy, PathLocationStrategy } from '@angular/common';
 import { AppRoutes } from './app.routing';
 import { AppComponent } from './app.component';
@@ -88,6 +88,11 @@ import { RejetDialogComponent } from './rsfeuille-route/feuille-route-validation
 import { AffectationComponent } from './affectation/affectation.component';
 import { ForgetPasswordComponent } from './login/forget-password/forget-password.component';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { AccessDeniedComponent } from './access-denied/access-denied.component';
+import { authGuard } from './guards/auth.guard';
+import { roleGuard } from './guards/role.guard';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @NgModule({
   declarations: [
@@ -145,12 +150,15 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
     AppComparisonAnalysisComponent,
     RejetDialogComponent,
     AffectationComponent,
-    ForgetPasswordComponent
+    ForgetPasswordComponent,
+    AccessDeniedComponent
     //PostChequeComponent,
     //PosteffetComponent,
     
   ],
   imports: [
+    MatPaginatorModule,
+    MatSortModule,
     BrowserModule,
     BrowserAnimationsModule,
     ConfirmDialogModule,
@@ -175,6 +183,12 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
       useClass: PathLocationStrategy,
       
     },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    },
+
     MessageService,
     ConfirmationService
   ],

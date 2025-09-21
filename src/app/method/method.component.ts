@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { MethodeService } from '../Services/methode.service';
 import { MatDialog } from '@angular/material/dialog';
 import { AdMethodeComponent } from './ad-methode/ad-methode.component';
 import { EditMethodeComponent } from './edit-methode/edit-methode.component';
 import { FieldsDialogComponentComponent } from './fields-dialog-component/fields-dialog-component.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 @Component({
   selector: 'app-method',
@@ -12,22 +16,35 @@ import { FieldsDialogComponentComponent } from './fields-dialog-component/fields
 })
 export class MethodComponent {
 displayedColumns: string[] = ['Nom', 'Description', 'actions'];
+dataSource = new MatTableDataSource<any>();
+  
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
 
-  constructor(private articleService: MethodeService,public dialog: MatDialog ){}
+  constructor(private articleService: MethodeService,public dialog: MatDialog,    private snackBar: MatSnackBar){}
   searchTerm: string = ''; 
   Methodes : any[] = [];
  ngOnInit(): void {
     this.loadMethodes()
   }
 
+  
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
   loadMethodes(): void {
     this.articleService.getMethodes().subscribe(
       (data) => {
-
+        this.dataSource.data = data;
         this.Methodes = data;
       },
       (error) => {
         console.error('Erreur lors du chargement des methodes', error);
+        {this.snackBar.open('❌ Erreur lors du chargement des methodes', 'Fermer', {
+          duration: 3000,
+          panelClass: ['snackbar-error']
+        });}
       }
     );
   }
@@ -61,6 +78,10 @@ displayedColumns: string[] = ['Nom', 'Description', 'actions'];
         },
         error: (error) => {
           console.error('Erreur lors de la suppression:', error);
+          {this.snackBar.open('❌ Erreur lors de la suppression', 'Fermer', {
+            duration: 3000,
+            panelClass: ['snackbar-error']
+          });}
           // this.messageService.add({ 
           //   severity: 'error', 
           //   summary: 'Erreur', 
@@ -69,6 +90,38 @@ displayedColumns: string[] = ['Nom', 'Description', 'actions'];
         }
       });
     }
+  }
+
+  deleteMethode(id: string) {
+    const snackBarRef = this.snackBar.open(
+      'Voulez-vous vraiment supprimer cette methode ?',
+      'Confirmer',
+      {
+        duration: 5000, // 5 secondes pour répondre
+        verticalPosition: 'top',
+        horizontalPosition: 'center',
+        panelClass: ['confirmation-snackbar']
+      }
+    );
+  
+    snackBarRef.onAction().subscribe(() => {
+      this.articleService.deleteMethode(id).subscribe({
+        next: () => {
+          this.snackBar.open('Méthode supprimé avec succès !', 'Fermer', {
+            duration: 3000,
+            panelClass: ['success-snackbar']
+          });
+          this.loadMethodes(); // Rafraîchir la liste après suppression
+        },
+        error: (error) => {
+          console.error('Erreur lors de la suppression:', error);
+          this.snackBar.open('Échec de la suppression', 'Fermer', {
+            duration: 3000,
+            panelClass: ['error-snackbar']
+          });
+        }
+      });
+    });
   }
 
 

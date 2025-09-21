@@ -120,3 +120,36 @@
   background-color: #ddd;
   margin: 10px 0;
 }
+
+/* Styles pour les erreurs de formulaire */
+.mat-form-field .mat-error {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Animation pour les messages d'erreur */
+.snackbar-error {
+  background-color: #f44336;
+  color: white;
+}
+
+.snackbar-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+/* Styles responsives */
+@media (max-width: 600px) {
+  .login-card {
+    padding: 20px;
+  }
+
+  .mat-form-field {
+    width: 100%;
+  }
+}

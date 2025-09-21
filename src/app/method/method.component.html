@@ -9,8 +9,8 @@
                     </div>
                 </div>
             </div>
-            <mat-card class="container">
-                <table mat-table [dataSource]="Methodes" matSort class="mat-elevation-z8">
+            
+                <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
                     <!-- Nom -->
                     <ng-container matColumnDef="Nom">
                         <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
@@ -34,7 +34,7 @@
                             <button mat-icon-button color="primary" matTooltip="Modifier" (click)="openEditDialog(field)">
                                 <mat-icon>edit</mat-icon>
                             </button>
-                            <button mat-icon-button color="warn" matTooltip="Supprimer">
+                            <button mat-icon-button color="warn" matTooltip="Supprimer" (click)="deleteMethode(field.id)">
                                 <mat-icon>delete</mat-icon>
                             </button>
                             <!-- 👁️ Voir Détails -->
@@ -47,7 +47,10 @@
                     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
                 </table>
-            </mat-card>
+
+                <mat-paginator [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons aria-label="Select page of articles">
+                </mat-paginator>
+           
         </div>
     </div>
 </div>

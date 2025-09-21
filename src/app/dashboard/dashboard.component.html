@@ -1,16 +1,89 @@
 <!-- ============================================================== -->
 <!-- Simple four boxes Row -->
 <!-- ============================================================== -->
-<div class="row">
+
+<!-- ============================================================== -->
+<!-- Top 3 Cards Row -->
+<!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- Top 3 Cards Row -->
+<!-- ============================================================== -->
+<div class="row g-3 mb-4">
+
+  <!-- Carte 1 : % utilisateurs actifs -->
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm h-100"
+      style="border-radius: 10px; background: linear-gradient(135deg,#e3f2fd,#bbdefb); min-height: 120px;">
+  
+      <div class="card-body d-flex flex-column justify-content-center align-items-center py-3 px-3">
+        <h5 class="fw-bold mb-2">
+          {{ activeUsersPercentage }}% des utilisateurs sont actifs
+        </h5>
+  
+        <p class="text-muted small mb-0">
+          🚚 Transporteurs actifs : {{ activeTransportersCount }}
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  
+
+<!-- Carte 2 : Statistiques catégories -->
+<div class="col-md-4">
+  <div class="card shadow-sm h-100" style="border-radius: 10px; min-height: 120px;">
+    <div class="card-body py-3 px-3">
+
+      <!-- Total catégories -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold text-muted mb-0">Total des Categories</h6>
+        <span class="fw-bold">{{ categoriesCount }}</span>
+      </div>
+
+      <!-- Sélecteur de mois -->
+      <h6 class="fw-bold text-muted mb-1">Sélectionner un mois</h6>
+      <input type="month" class="form-control form-control-sm mb-3"
+        [value]="selectedYear + '-' + (selectedMonth | number:'2.0')" (change)="onMonthChange($event)">
+
+      <!-- Catégorie la plus utilisée -->
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="fw-bold text-muted mb-0">Catégorie la plus utilisée</h6>
+        <span class="small fw-bold">{{ mostUsedCategory?.categorie || 'N/A' }}</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+  <!-- Carte 3 : Autre statistique -->
+  <div class="col-md-4">
+    <div class="card text-center shadow-sm h-100"
+      style="border-radius: 10px; background: linear-gradient(135deg,#f3e5f5,#e1bee7); min-height: 120px;">
+      <div class="card-body py-3 px-3 d-flex align-items-center justify-content-center">
+        <p class="mb-0 small">Autre statistique</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+<div class="row d-flex align-items-stretch">
   <!-- column -->
-  <div class="col-lg-8 col-sm-12">
-    <app-sales-overview></app-sales-overview>
+  <div class="col-lg-4 col-sm-12">
+    <app-our-visiter class="h-100"></app-our-visiter>
+    <app-profile></app-profile>
+    
+
   </div>
   <!-- column -->
   <!-- column -->
-  <div class="col-lg-4 col-sm-12">
-    <!-- <app-our-visiter></app-our-visiter> -->
-    <app-contacts></app-contacts>
+  <div class="col-lg-8 col-sm-12">
+    <app-sales-overview class="h-100"></app-sales-overview>
+    <app-activity-timeline></app-activity-timeline>
   </div>
   <!-- column -->
 </div>
@@ -18,15 +91,13 @@
 <!-- ============================================================== -->
 <!-- Image Card row-->
 <!-- ============================================================== -->
-<div class="row">
-  <!-- Card column -->
+<!-- <div class="row">
   <div class="col-lg-3 col-sm-12">
-    <!-- <app-profile></app-profile> -->
-    <app-contacts></app-contacts>
+    <app-profile></app-profile>
+     <app-contacts></app-contacts> 
   </div>
-  <!-- Card column -->
-  <!-- Card column -->
+
   <div class="col-lg-9 col-sm-12">
-    <!-- <app-activity-timeline></app-activity-timeline> -->
+    <app-activity-timeline></app-activity-timeline>
   </div>
-</div>
+</div> -->

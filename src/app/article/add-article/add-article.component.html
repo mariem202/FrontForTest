@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Ajouter une nouveau article</h2>
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifier un' : 'Ajouter un' }}  article</h2>
 <mat-dialog-content>
     <form [formGroup]="ArticleForm">
         <mat-form-field appearance="fill">

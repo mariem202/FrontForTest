@@ -165,3 +165,17 @@ table.table td i {
     margin-left: 450px;
 
 }
+
+/* Optionnel : Ajouter un espacement supplémentaire */
+.pagination-spacer {
+    height: 25px;
+    display: block;
+    content: '';
+}
+
+/* Styles spécifiques pour Angular Material Paginator */
+mat-paginator {
+    margin-top: 30px !important;
+    /* Espacement important */
+    padding: 15px 0 !important;
+}

@@ -1,0 +1,248 @@
+/* facture-dialog.component.css */
+.facture-container {
+    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.facture-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #3f51b5;
+    padding-bottom: 25px;
+    align-items: flex-start;
+}
+
+.entreprise-info h2 {
+    color: #3f51b5;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.entreprise-info p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.facture-info {
+    text-align: right;
+}
+
+.facture-info h1 {
+    color: #3f51b5;
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.facture-info p {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+.client-info {
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    border-left: 4px solid #3f51b5;
+}
+
+.client-info h3 {
+    color: #3f51b5;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.client-info p {
+    margin: 6px 0;
+}
+
+.client-info strong {
+    color: #2c387e;
+}
+
+.details-facture {
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background-color: #3f51b5;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #f1f3f5;
+}
+
+.total-facture {
+    text-align: right;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+}
+
+.montants p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+.montants span {
+    display: inline-block;
+    min-width: 120px;
+    text-align: right;
+    font-weight: 500;
+}
+
+.total-ttc {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #3f51b5;
+    border-top: 2px solid #ddd;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.conditions-paiement {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.conditions-paiement p {
+    margin: 8px 0;
+    font-style: italic;
+    color: #555;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles pour l'impression */
+@media print {
+    .actions {
+        display: none;
+    }
+
+    body,
+    html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .facture-container {
+        width: 100%;
+        padding: 15px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .facture-header {
+        border-bottom: 2px solid #3f51b5;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .client-info,
+    .total-facture,
+    .conditions-paiement {
+        background-color: transparent !important;
+        border: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9 !important;
+    }
+
+    th {
+        background-color: #3f51b5 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Éviter les coupures de lignes dans les tableaux */
+    table {
+        page-break-inside: avoid;
+    }
+
+    /* Éviter les coupures entre les sections importantes */
+    .facture-header,
+    .client-info,
+    .total-facture {
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive design pour les petits écrans */
+@media (max-width: 768px) {
+    .facture-container {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .facture-header {
+        flex-direction: column;
+    }
+
+    .facture-info {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        justify-content: center;
+    } }

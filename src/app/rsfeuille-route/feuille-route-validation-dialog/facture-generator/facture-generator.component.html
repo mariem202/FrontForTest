@@ -1,1 +1,68 @@
-<p>facture-generator works!</p>
+<div class="facture-container" id="facture-a-imprimer">
+    <div class="facture-header">
+        <div class="entreprise-info">
+            <h2>Votre Entreprise</h2>
+            <p>Adresse: 123 Rue Principale, Ville</p>
+            <p>Tél: +216 72 345 678</p>
+            <p>Email: contact@PoulinaHoldingGroup.tn</p>
+        </div>
+        <div class="facture-info">
+            <h1>FACTURE</h1>
+            <p>N°: {{facture.numeroFacture}}</p>
+            <p>Date: {{facture.dateEmission | date:'dd/MM/yyyy'}}</p>
+        </div>
+    </div>
+
+    <div class="client-info">
+        <h3>Client</h3>
+        <p><strong>{{facture.transporteurName}}</strong></p>
+        <p>Véhicule: {{facture.matriculeCar}}</p>
+        <p>Catégorie: {{facture.categorieNom}}</p>
+    </div>
+
+    <div class="details-facture">
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let ligne of lignesFacture">
+                    <td>{{ ligne.description }}</td>
+                    <td>{{ ligne.quantite | number:'1.2-2' }}</td>
+                    <td>{{ ligne.prixUnitaire | number:'1.2-2' }} DT</td>
+                    <td>{{ ligne.total | number:'1.2-2' }} DT</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="total-facture">
+        <div class="montants">
+            <p>Total HT: <span>{{facture.montantHT | number:'1.2-2'}} DT</span></p>
+            <p>TVA ({{facture.tauxTVA * 100}}%): <span>{{facture.tva | number:'1.2-2'}} DT</span></p>
+            <p class="total-ttc">Total TTC: <span>{{facture.montantTTC | number:'1.2-2'}} DT</span></p>
+        </div>
+    </div>
+
+    <div class="conditions-paiement">
+        <p>Conditions de paiement: {{facture.conditionsPaiement}}</p>
+        <p>Statut: {{facture.statut}}</p>
+    </div>
+
+    <div class="actions">
+        <button mat-raised-button color="primary" (click)="onImprimer()">
+            <mat-icon>print</mat-icon>
+            Imprimer
+        </button>
+        <button mat-raised-button color="accent" (click)="onEnregistrer()" [disabled]="isLoading">
+            <mat-icon>save</mat-icon>
+            {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+            </button>
+        <button mat-button (click)="onFermer()">Fermer</button> 
+    </div>
+</div>

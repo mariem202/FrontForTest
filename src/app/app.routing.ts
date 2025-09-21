@@ -18,6 +18,9 @@ import { InscriptionComponent } from './inscription/inscription.component';
 import { GestionRoleComponent } from './gestion-role/gestion-role.component';
 import { RSFeuilleRouteComponent } from './rsfeuille-route/rsfeuille-route.component';
 import { AffectationComponent } from './affectation/affectation.component';
+import { authGuard } from './guards/auth.guard';
+import { roleGuard } from './guards/role.guard';
+import { AccessDeniedComponent } from './access-denied/access-denied.component';
 
 export const AppRoutes: Routes = [
   {
@@ -36,77 +39,110 @@ export const AppRoutes: Routes = [
       // },
       {
         path: 'dashboard',
-        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule)
+        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+        canActivate: [authGuard],
+        data: { roles: ['Administrateur'] }
       },
       {
         path: 'F-Route',
-        component: RouteComponent // Ajoutez cette ligne pour la route Users
+        component: RouteComponent, // Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable', 'Administrateur'] }
       }
       ,{
         path: 'Dist',
-        component: DistanceComponent // Ajoutez cette ligne pour la route Users
-      },
+        component: DistanceComponent,
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable', 'Administrateur'] }
+      }
+      ,
       {
         path: 'Transporteur',
-        component: TransporteurComponent // Ajoutez cette ligne pour la route Users
+        component: TransporteurComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       }
       ,
       {
         path: 'Articles',
-        component: ArticleComponent // Ajoutez cette ligne pour la route Users
+        component: ArticleComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },
       {
         path: 'Filds',
-        component: FildsComponent // Ajoutez cette ligne pour la route Users
+        component: FildsComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },
       {
         path: 'Facturation',
-        component: MethodComponent // Ajoutez cette ligne pour la route Users
+        component: MethodComponent, // Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },{
         path: 'Tarif',
-        component: TarifComponent // Ajoutez cette ligne pour la route Users
+        component: TarifComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },
       
 
       {
         path: 'Voitures',
-        component: GestionVoitureComponent // Ajoutez cette ligne pour la route Users
+        component: GestionVoitureComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       }    ,  
       {
         path: 'Filiales',
-        component:  ActiverFilialComponent// Ajoutez cette ligne pour la route Users
+        component:  ActiverFilialComponent,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable', 'Administrateur'] }
       }  ,   
       {
         path: 'Categories',
-        component: GestionCategoriesComponent // Ajoutez cette ligne pour la route Users
+        component: GestionCategoriesComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },
       {
         path: 'Order',
-        component: FilialeCommandeComponent // Ajoutez cette ligne pour la route Users
+        component: FilialeCommandeComponent, // Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable de filiale'] }
       },{
         path: 'TRFR',
         component: FRTransporterComponent // Ajoutez cette ligne pour la route Users
       },
       {
         path: 'Role',
-        component: GestionRoleComponent // Ajoutez cette ligne pour la route Users
+        component: GestionRoleComponent, // Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Administrateur'] }
       },
       {
         path: 'resFR',
-        component: RSFeuilleRouteComponent // Ajoutez cette ligne pour la route Users
+        component: RSFeuilleRouteComponent ,// Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable'] }
       },
       {
         path: 'resAf',
-        component: AffectationComponent // Ajoutez cette ligne pour la route Users
+        component: AffectationComponent, // Ajoutez cette ligne pour la route Users
+        canActivate: [authGuard, roleGuard],
+        data: { expectedRoles: ['Résponsable'] }
       }
+      
     ]
   },
   {
-    path: 'auth',
+    path: 'login',
     component: AuthComponent // Ajoutez cette ligne pour le chemin de connexion
-  },{
-    path: 'inscription',
-    component: InscriptionComponent // Ajoutez cette ligne pour le chemin de connexion
   },
+  { path: 'access-denied', component: AccessDeniedComponent },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '**', redirectTo: '/dashboard' }
+  ,
 
 ];

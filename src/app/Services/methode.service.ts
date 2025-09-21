@@ -24,6 +24,10 @@ private apiUrlMethVs = 'http://localhost:5000/api/VoitureMethod';
       return this.http.put(`${this.apiUrlFilds}/update/${id}`, Voiture, { responseType: 'text' });
     }
 
+    updateMethod(id: number, Voiture: any): Observable<any> {
+      return this.http.put(`${this.apiUrlMeth}/${id}`, Voiture, { responseType: 'text' });
+    }
+
     getFieldsByMethod(methodId: string): Observable<any> {
       return this.http.get<any[]>(`${this.apiUrlMethfilds}/ByMethod/${methodId}`);
     }
@@ -38,6 +42,17 @@ private apiUrlMethVs = 'http://localhost:5000/api/VoitureMethod';
     
     deletefilds(id: string): Observable<any> {
       return this.http.delete(`${this.apiUrlFilds}/Delete/${id}`, { 
+        responseType: 'text'  // Permet d'accepter une réponse texte au lieu d'un objet vide
+      }).pipe(
+        catchError((error) => {
+          console.error('Erreur lors de la suppression:', error);
+          return throwError(() => new Error('Erreur lors de la suppression'));
+        })
+      );
+    }
+
+    deleteMethode(id: string): Observable<any> {
+      return this.http.delete(`${this.apiUrlMeth}/Delete?SaisieCommentId=${id}`, { 
         responseType: 'text'  // Permet d'accepter une réponse texte au lieu d'un objet vide
       }).pipe(
         catchError((error) => {

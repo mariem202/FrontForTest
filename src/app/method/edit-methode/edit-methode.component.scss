@@ -1,0 +1,81 @@
+/* Version minimaliste */
+.mat-dialog-container {
+    border-radius: 8px !important;
+}
+
+.mat-dialog-title {
+    background: #f8f9fa;
+    color: #333 !important;
+    padding: 20px 24px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+    text-align: center;
+    /* Centre le texte */
+    display: flex;
+    justify-content: center;
+    /* Centre horizontalement */
+    align-items: center;
+    /* Centre verticalement */
+}
+
+.mat-dialog-content {
+    padding: 24px !important;
+    background: white;
+}
+
+.mat-form-field {
+    width: 100%;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.mat-dialog-actions {
+    padding: 16px 24px 24px 24px !important;
+    background: white;
+    border-top: 1px solid #e9ecef;
+    gap: 8px;
+    display: flex;
+    justify-content: flex-end;
+    /* Aligne les boutons à droite */
+    align-items: center;
+    /* Aligne verticalement au centre */
+}
+
+button {
+    border-radius: 4px;
+    padding: 6px 20px;
+    margin: 0;
+    /* Supprime les marges par défaut */
+}
+
+/* Option pour espacer les boutons */
+.mat-dialog-actions button:not(:last-child) {
+    margin-right: 8px;
+    /* Espace entre les boutons */
+}
+
+/* Responsive pour les petits écrans */
+@media (max-width: 480px) {
+    .mat-dialog-actions {
+        flex-direction: column;
+        /* Empile les boutons verticalement */
+        align-items: stretch;
+        /* Étire les boutons sur toute la largeur */
+    }
+
+    .mat-dialog-actions button {
+        width: 100%;
+        /* Boutons pleine largeur */
+        margin: 4px 0;
+        /* Espacement vertical */
+    }
+
+    .mat-dialog-actions button:not(:last-child) {
+        margin-right: 0;
+        /* Supprime l'espacement horizontal */
+    }
+}
